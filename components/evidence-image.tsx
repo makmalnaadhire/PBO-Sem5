@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const FALLBACK = "/images/seed/accessibility-audit.svg";
 
@@ -18,8 +18,11 @@ export function EvidenceImage({
   width?: number;
   height?: number;
 }) {
-  const [imageSrc, setImageSrc] = useState(src || FALLBACK);
-  useEffect(() => setImageSrc(src || FALLBACK), [src]);
+  // Simpan hanya URL yang gagal dimuat; sumber gambar diturunkan saat render
+  // sehingga perubahan prop `src` langsung terpakai tanpa effect.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const wantedSrc = src || FALLBACK;
+  const imageSrc = failedSrc === wantedSrc ? FALLBACK : wantedSrc;
 
   return (
     <Image
@@ -30,7 +33,7 @@ export function EvidenceImage({
       unoptimized
       className={className}
       onError={() => {
-        if (imageSrc !== FALLBACK) setImageSrc(FALLBACK);
+        if (imageSrc !== FALLBACK) setFailedSrc(wantedSrc);
       }}
     />
   );

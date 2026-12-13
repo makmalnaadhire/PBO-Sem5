@@ -93,7 +93,6 @@ export function CampusBuildingActions({ id, active }: { id: number; active: bool
 
 export function AuditZonesForm({ zones }: { zones: { id: number; name: string; description: string; weight: number; stage: number }[] }) {
   const [state, action, pending] = useActionState(saveAuditZones, initialState);
-  const { language } = useUiPreferences();
   return (
     <form action={action} className="space-y-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
       <p className="text-sm text-gray-700"><T id="Bobot zona harus berjumlah tepat 100%. Gunakan hapus hanya untuk zona yang belum dipakai indikator atau laporan." en="Zone weights must total 100%. A zone can be removed only if no indicator or report uses it." /></p>

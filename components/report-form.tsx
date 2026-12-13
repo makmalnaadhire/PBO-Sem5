@@ -20,11 +20,10 @@ export function ReportForm({
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
 
+  // clientErrors sudah dikosongkan di validateBeforeSubmit sebelum form terkirim,
+  // jadi effect ini cukup me-reset isi form (DOM) setelah laporan berhasil.
   useEffect(() => {
-    if (state.success) {
-      formRef.current?.reset();
-      setClientErrors({});
-    }
+    if (state.success) formRef.current?.reset();
   }, [state]);
 
   function validateBeforeSubmit(event: React.FormEvent<HTMLFormElement>) {
