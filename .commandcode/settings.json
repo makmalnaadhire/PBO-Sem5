@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(npx --yes create-next-app@latest edutrax-tmp --ts --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --use-npm --yes --disable-git)",
+      "Shell(npm:*)",
+      "Shell(type:*)",
+      "Shell(dir:*)",
+      "Shell(rmdir:*)",
+      "Shell(del:*)",
+      "Shell(findstr:*)",
+      "Shell(set:*)",
+      "Shell(node -e \"const {SignJWT}=require('jose');const k=new TextEncoder().encode(process.env.S);(async()=>{for(const [id,role] of [[1,'super_admin'],[2,'auditor'],[3,'public_user']]){const t=await new SignJWT({userId:id,role}).setProtectedHeader({alg:'HS256'}).setExpirationTime('1h').sign(k);const paths=['/dashboard/admin','/dashboard/auditor','/saved','/login'];for(const p of paths){const r=await fetch('http://localhost:3100'+p,{redirect:'manual',headers:{cookie:'edutrax_session='+t}});console.log(role,p,r.status,r.headers.get('location')||'')}}})()\")",
+      "Shell(node \"%COMMANDCODE_SCRATCHPAD%\\rbac.mjs\")",
+      "Shell(powershell -NoProfile -Command (Get-Content :COMMANDCODE_SCRATCHPAD\\rbac.mjs -Raw).Replace('\"D:/EduTrax/node_modules/jose/dist/webapi/index.js\"','\"file:///D:/EduTrax/node_modules/jose/dist/webapi/index.js\"') | Set-Content :COMMANDCODE_SCRATCHPAD\\rbac.mjs)",
+      "Shell(node %COMMANDCODE_SCRATCHPAD%\\rbac.mjs)",
+      "Shell(node \"%COMMANDCODE_SCRATCHPAD%\\check.mjs\")",
+      "Shell(kill:*)",
+      "Shell(netstat:*)",
+      "Shell(node -e \"const fs=require('fs');const s=require('crypto').randomBytes(48).toString('base64url');let e=fs.readFileSync('.env','utf8');e=e.replace(/SESSION_SECRET=.*/,'SESSION_SECRET=\\\"'+s+'\\\"');fs.writeFileSync('.env',e);console.log('secret length',s.length)\" && printf \"\\n# sqlite local database\\n*.db\\n*.db-journal\\n*.db-wal\\n*.db-shm\\n\\n# uploads\\n/public/uploads/*\\n!/public/uploads/.gitkeep\\n\" >> .gitignore && git init -b main && git add -A && git status --short | findstr /i \"env .db node_modules\" & git status --short | find /c /v \"\")",
+      "Shell(git:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

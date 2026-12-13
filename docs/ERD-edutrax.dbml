@@ -1,0 +1,153 @@
+// ERD EduTrax — Platform Audit & Transparansi Aksesibilitas Infrastruktur Fisik
+// Paste langsung ke https://dbdiagram.io/d
+
+Enum user_role {
+  super_admin
+  auditor
+  public_user
+}
+
+Enum account_status {
+  pending
+  active
+  rejected
+  nonaktif
+}
+
+Enum institution_type {
+  sekolah
+  kampus
+  pelatihan
+  layanan_publik
+}
+
+Enum compliance_status {
+  patuh
+  perlu_perbaikan
+  kritis
+}
+
+Enum audit_status {
+  draft
+  published
+}
+
+Enum response_status {
+  memenuhi
+  sebagian
+  tidak_memenuhi
+  na
+}
+
+Enum report_status {
+  menunggu
+  ditinjau
+  terjadwal
+  selesai
+  ditolak
+  arsip
+}
+
+Table users {
+  id_user int [pk, increment]
+  nama varchar(100) [not null]
+  email varchar(100) [unique, not null]
+  password varchar(255) [not null]
+  role user_role [not null, default: 'public_user']
+  kredensial_url varchar(255) [null, note: 'Lampiran kredensial khusus calon auditor']
+  status_akun account_status [not null, default: 'active']
+  created_at datetime [default: `now()`]
+}
+
+Table institutions {
+  id_institution int [pk, increment]
+  id_admin int [not null, ref: > users.id_user]
+  nama_institusi varchar(150) [not null]
+  jenis_institusi institution_type [not null]
+  lokasi_wilayah varchar(150) [not null]
+  alamat_lengkap text [not null]
+  skor_terakhir decimal(5,2) [default: 0]
+  status_kepatuhan compliance_status [default: 'perlu_perbaikan']
+  status_aktif boolean [not null, default: true]
+  updated_at datetime [default: `now()`]
+}
+
+Table saved_institutions {
+  id_saved int [pk, increment]
+  id_user int [not null, ref: > users.id_user]
+  id_institution int [not null, ref: > institutions.id_institution]
+  created_at datetime [default: `now()`]
+
+  indexes {
+    (id_user, id_institution) [unique]
+  }
+}
+
+Table audit_zones {
+  id_zone int [pk, increment]
+  nama_zona varchar(100) [not null]
+  deskripsi text
+  bobot_zona decimal(5,2) [not null]
+  urutan_tahap int [not null]
+}
+
+Table checklist_indicators {
+  id_indicator int [pk, increment]
+  id_zone int [not null, ref: > audit_zones.id_zone]
+  nama_indikator varchar(150) [not null]
+  deskripsi text
+  bobot_indikator decimal(5,2) [not null]
+  status_aktif boolean [not null, default: true]
+}
+
+Table audits {
+  id_audit int [pk, increment]
+  id_institution int [not null, ref: > institutions.id_institution]
+  id_auditor int [not null, ref: > users.id_user]
+  area_cakupan varchar(150) [not null]
+  periode_audit varchar(50) [not null]
+  skor_total decimal(5,2) [default: 0]
+  status_audit audit_status [not null, default: 'draft']
+  rekomendasi text
+  published_at datetime [null]
+}
+
+Table audit_responses {
+  id_response int [pk, increment]
+  id_audit int [not null, ref: > audits.id_audit]
+  id_indicator int [not null, ref: > checklist_indicators.id_indicator]
+  status_nilai response_status [not null]
+  skor_item decimal(5,2) [not null]
+  foto_bukti_url varchar(255) [null]
+  catatan_temuan text
+
+  indexes {
+    (id_audit, id_indicator) [unique]
+  }
+}
+
+Table public_reports {
+  id_report int [pk, increment]
+  id_user int [not null, ref: > users.id_user]
+  id_institution int [not null, ref: > institutions.id_institution]
+  id_zone int [not null, ref: > audit_zones.id_zone]
+  id_audit int [null, ref: > audits.id_audit, note: 'Diisi saat laporan ditautkan ke sesi audit resmi']
+  judul_kendala varchar(200) [not null]
+  detail_lokasi varchar(150) [not null]
+  deskripsi text [not null]
+  foto_bukti_url varchar(255) [not null]
+  status_laporan report_status [not null, default: 'menunggu']
+  alasan_tolak text [null]
+  created_at datetime [default: `now()`]
+}
+
+Table report_confirmations {
+  id_confirmation int [pk, increment]
+  id_report int [not null, ref: > public_reports.id_report]
+  id_user int [not null, ref: > users.id_user]
+  created_at datetime [default: `now()`]
+
+  indexes {
+    (id_report, id_user) [unique, note: '1 akun maksimal 1 konfirmasi per laporan']
+  }
+}

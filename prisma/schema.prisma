@@ -1,0 +1,205 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  super_admin
+  auditor
+  public_user
+}
+
+enum AccountStatus {
+  pending
+  active
+  rejected
+  nonaktif
+}
+
+enum InstitutionType {
+  sekolah
+  kampus
+  pelatihan
+  layanan_publik
+}
+
+enum ComplianceStatus {
+  patuh
+  perlu_perbaikan
+  kritis
+}
+
+enum AuditStatus {
+  draft
+  published
+}
+
+enum ResponseStatus {
+  memenuhi
+  sebagian
+  tidak_memenuhi
+  na
+}
+
+enum ReportStatus {
+  menunggu
+  ditinjau
+  terjadwal
+  selesai
+  ditolak
+  arsip
+}
+
+model User {
+  id_user        Int           @id @default(autoincrement())
+  nama           String
+  email          String        @unique
+  password       String
+  role           UserRole      @default(public_user)
+  kredensial_url String?
+  status_akun    AccountStatus @default(active)
+  created_at     DateTime      @default(now())
+
+  institutions         Institution[]
+  saved_institutions   SavedInstitution[]
+  audits               Audit[]
+  public_reports       PublicReport[]
+  report_confirmations ReportConfirmation[]
+
+  @@map("users")
+}
+
+model Institution {
+  id_institution   Int              @id @default(autoincrement())
+  id_admin         Int
+  nama_institusi   String
+  jenis_institusi  InstitutionType
+  lokasi_wilayah   String
+  alamat_lengkap   String
+  skor_terakhir    Decimal          @default(0)
+  status_kepatuhan ComplianceStatus @default(perlu_perbaikan)
+  status_aktif     Boolean          @default(true)
+  updated_at       DateTime         @default(now()) @updatedAt
+
+  admin              User               @relation(fields: [id_admin], references: [id_user])
+  saved_institutions SavedInstitution[]
+  audits             Audit[]
+  public_reports     PublicReport[]
+
+  @@map("institutions")
+}
+
+model SavedInstitution {
+  id_saved       Int      @id @default(autoincrement())
+  id_user        Int
+  id_institution Int
+  created_at     DateTime @default(now())
+
+  user        User        @relation(fields: [id_user], references: [id_user])
+  institution Institution @relation(fields: [id_institution], references: [id_institution])
+
+  @@unique([id_user, id_institution])
+  @@map("saved_institutions")
+}
+
+model AuditZone {
+  id_zone      Int     @id @default(autoincrement())
+  nama_zona    String
+  deskripsi    String?
+  bobot_zona   Decimal
+  urutan_tahap Int
+
+  indicators     ChecklistIndicator[]
+  public_reports PublicReport[]
+
+  @@map("audit_zones")
+}
+
+model ChecklistIndicator {
+  id_indicator    Int     @id @default(autoincrement())
+  id_zone         Int
+  nama_indikator  String
+  deskripsi       String?
+  bobot_indikator Decimal
+  status_aktif    Boolean @default(true)
+
+  zone      AuditZone       @relation(fields: [id_zone], references: [id_zone])
+  responses AuditResponse[]
+
+  @@map("checklist_indicators")
+}
+
+model Audit {
+  id_audit       Int         @id @default(autoincrement())
+  id_institution Int
+  id_auditor     Int
+  area_cakupan   String
+  periode_audit  String
+  skor_total     Decimal     @default(0)
+  status_audit   AuditStatus @default(draft)
+  rekomendasi    String?
+  published_at   DateTime?
+
+  institution    Institution     @relation(fields: [id_institution], references: [id_institution])
+  auditor        User            @relation(fields: [id_auditor], references: [id_user])
+  responses      AuditResponse[]
+  public_reports PublicReport[]
+
+  @@map("audits")
+}
+
+model AuditResponse {
+  id_response    Int            @id @default(autoincrement())
+  id_audit       Int
+  id_indicator   Int
+  status_nilai   ResponseStatus
+  skor_item      Decimal
+  foto_bukti_url String?
+  catatan_temuan String?
+
+  audit     Audit              @relation(fields: [id_audit], references: [id_audit])
+  indicator ChecklistIndicator @relation(fields: [id_indicator], references: [id_indicator])
+
+  @@unique([id_audit, id_indicator])
+  @@map("audit_responses")
+}
+
+model PublicReport {
+  id_report      Int          @id @default(autoincrement())
+  id_user        Int
+  id_institution Int
+  id_zone        Int
+  id_audit       Int?
+  judul_kendala  String
+  detail_lokasi  String
+  deskripsi      String
+  foto_bukti_url String
+  status_laporan ReportStatus @default(menunggu)
+  alasan_tolak   String?
+  created_at     DateTime     @default(now())
+
+  user          User                 @relation(fields: [id_user], references: [id_user])
+  institution   Institution          @relation(fields: [id_institution], references: [id_institution])
+  zone          AuditZone            @relation(fields: [id_zone], references: [id_zone])
+  audit         Audit?               @relation(fields: [id_audit], references: [id_audit])
+  confirmations ReportConfirmation[]
+
+  @@map("public_reports")
+}
+
+model ReportConfirmation {
+  id_confirmation Int      @id @default(autoincrement())
+  id_report       Int
+  id_user         Int
+  created_at      DateTime @default(now())
+
+  report PublicReport @relation(fields: [id_report], references: [id_report])
+  user   User         @relation(fields: [id_user], references: [id_user])
+
+  @@unique([id_report, id_user])
+  @@map("report_confirmations")
+}
