@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { NewAuditForm } from "@/components/new-audit-form";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
+import { T } from "@/components/ui-preferences";
 
 async function NewAuditSetup() {
   await requireRole(["auditor"], "/dashboard/auditor/audits/new");
@@ -17,10 +18,10 @@ async function NewAuditSetup() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← Kembali ke workspace</Link>
-      <p className="mt-4 text-sm text-gray-600">Tahap 1 dari 4</p>
-      <h1 className="text-2xl font-extrabold">Setup Audit</h1>
-      <p className="mt-1 text-sm text-gray-700">Pilih institusi, cakupan, periode, dan laporan publik yang akan ditindaklanjuti.</p>
+      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← <T id="Kembali ke workspace" en="Back to workspace" /></Link>
+      <p className="mt-4 text-sm text-gray-600"><T id="Tahap 1 dari 4" en="Step 1 of 4" /></p>
+      <h1 className="text-2xl font-extrabold"><T id="Setup Audit" en="Audit Setup" /></h1>
+      <p className="mt-1 text-sm text-gray-700"><T id="Pilih institusi, cakupan, periode, dan laporan publik yang akan ditindaklanjuti." en="Choose the institution, scope, period, and public reports to address." /></p>
       <NewAuditForm
         institutions={institutions.map((item) => ({ id: item.id_institution, name: item.nama_institusi, location: item.lokasi_wilayah }))}
         reports={reports.map((item) => ({
@@ -38,5 +39,5 @@ async function NewAuditSetup() {
 }
 
 export default function NewAuditPage() {
-  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status">Memuat form audit...</p></main>}><NewAuditSetup /></Suspense>;
+  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status"><T id="Memuat form audit..." en="Loading audit form..." /></p></main>}><NewAuditSetup /></Suspense>;
 }

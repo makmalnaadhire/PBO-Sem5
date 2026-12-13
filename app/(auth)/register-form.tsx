@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
+import { T, useUiPreferences } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
 
@@ -43,6 +44,7 @@ function Field({
 
 export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
   const [state, action, pending] = useActionState(register, initial);
+  const { language } = useUiPreferences();
   const [tipe, setTipe] = useState<"public_user" | "auditor">("public_user");
   const errors = state.fieldErrors ?? {};
   const loginHref = callbackUrl ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/login";
@@ -54,7 +56,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
           {state.success}
         </p>
         <Link href="/" className="font-semibold text-blue-800 underline">
-          Kembali ke beranda
+          <T id="Kembali ke beranda" en="Back to home" />
         </Link>
       </div>
     );
@@ -64,7 +66,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
     <form action={action} className="space-y-4" noValidate>
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
       <fieldset>
-        <legend className="text-sm font-semibold">Daftar sebagai</legend>
+        <legend className="text-sm font-semibold"><T id="Daftar sebagai" en="Register as" /></legend>
         <div className="mt-1 flex gap-4">
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -74,7 +76,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
               checked={tipe === "public_user"}
               onChange={() => setTipe("public_user")}
             />
-            Pengguna Umum
+            <T id="Pengguna Umum" en="Public User" />
           </label>
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -84,23 +86,23 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
               checked={tipe === "auditor"}
               onChange={() => setTipe("auditor")}
             />
-            Auditor
+            <T id="Auditor" en="Auditor" />
           </label>
         </div>
       </fieldset>
 
-      <Field id="nama" label="Nama lengkap" autoComplete="name" error={errors.nama} />
+      <Field id="nama" label={language === "en" ? "Full name" : "Nama lengkap"} autoComplete="name" error={errors.nama} />
       <Field id="email" label="Email" type="email" autoComplete="email" error={errors.email} />
       <Field
         id="password"
-        label="Kata sandi (min. 8 karakter)"
+        label={language === "en" ? "Password (min. 8 characters)" : "Kata sandi (min. 8 karakter)"}
         type="password"
         autoComplete="new-password"
         error={errors.password}
       />
       <Field
         id="konfirmasi"
-        label="Konfirmasi kata sandi"
+        label={language === "en" ? "Confirm password" : "Konfirmasi kata sandi"}
         type="password"
         autoComplete="new-password"
         error={errors.konfirmasi}
@@ -110,13 +112,13 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
         <div>
           <Field
             id="kredensial_url"
-            label="Tautan identitas & kredensial penugasan"
+            label={language === "en" ? "Identity and assignment credentials link" : "Tautan identitas & kredensial penugasan"}
             type="url"
             placeholder="https://..."
             error={errors.kredensial_url}
           />
           <p className="mt-1 text-xs text-gray-700">
-            Akun auditor berstatus pending hingga disetujui Super Admin.
+            {language === "en" ? "Auditor accounts remain pending until approved by a Super Admin." : "Akun auditor berstatus pending hingga disetujui Super Admin."}
           </p>
         </div>
       )}
@@ -127,12 +129,12 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
         disabled={pending}
         className="w-full rounded bg-blue-800 px-4 py-2 font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
       >
-        {pending ? "Memproses..." : tipe === "auditor" ? "Ajukan Pendaftaran Auditor" : "Daftar"}
+        {pending ? (language === "en" ? "Processing..." : "Memproses...") : tipe === "auditor" ? (language === "en" ? "Submit Auditor Application" : "Ajukan Pendaftaran Auditor") : <T id="Daftar" en="Register" />}
       </button>
       <p className="text-sm">
-        Sudah punya akun?{" "}
+        <T id="Sudah punya akun?" en="Already have an account?" />{" "}
         <Link href={loginHref} className="font-semibold text-blue-800 underline">
-          Masuk
+          <T id="Masuk" en="Sign in" />
         </Link>
       </p>
     </form>

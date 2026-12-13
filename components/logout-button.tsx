@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { logout } from "@/app/actions/auth";
+import { T } from "./ui-preferences";
 
 export function LogoutButton() {
   const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export function LogoutButton() {
         aria-haspopup="dialog"
         className="rounded border border-gray-700 px-3 py-1.5 text-sm font-semibold hover:bg-gray-100"
       >
-        Keluar
+        <T id="Keluar" en="Sign out" />
       </button>
 
       {open && (
@@ -73,7 +74,7 @@ export function LogoutButton() {
             className="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl"
           >
             <h2 id={titleId} className="text-lg font-bold text-gray-900">
-              Apakah Anda yakin ingin keluar?
+              <T id="Apakah Anda yakin ingin keluar?" en="Are you sure you want to sign out?" />
             </h2>
             <div className="mt-6 flex justify-end gap-3">
               <button
@@ -82,14 +83,14 @@ export function LogoutButton() {
                 onClick={() => setOpen(false)}
                 className="rounded border border-gray-700 px-4 py-2 text-sm font-semibold hover:bg-gray-100"
               >
-                Batal
+                <T id="Batal" en="Cancel" />
               </button>
               <form action={logout}>
                 <button
                   type="submit"
                   className="rounded bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
                 >
-                  Ya, Keluar
+                  <T id="Ya, Keluar" en="Yes, Sign Out" />
                 </button>
               </form>
             </div>

@@ -4,7 +4,8 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { ReportReviewForm } from "@/components/report-review-form";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { formatDate, formatScore, REPORT_STATUS_LABEL, TYPE_LABEL } from "@/lib/labels";
+import { formatDate, formatScore, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { T } from "@/components/ui-preferences";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const REPORT_STATUSES = ["menunggu", "ditinjau", "terjadwal", "selesai", "ditolak", "arsip"] as const;
@@ -53,20 +54,20 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
     <main className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-600">Workspace Auditor</p>
-          <h1 className="text-3xl font-extrabold">Selamat datang, {user.nama}</h1>
-          <p className="mt-1 text-gray-700">Kelola laporan publik dan audit aksesibilitas fisik.</p>
+          <p className="text-sm text-gray-600"><T id="Workspace Auditor" en="Auditor Workspace" /></p>
+          <h1 className="text-3xl font-extrabold"><T id="Selamat datang," en="Welcome," /> {user.nama}</h1>
+          <p className="mt-1 text-gray-700"><T id="Kelola laporan publik dan audit aksesibilitas fisik." en="Manage public reports and physical accessibility audits." /></p>
         </div>
-        <Link href="/dashboard/auditor/audits/new" className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">Buat Audit Baru</Link>
+        <Link href="/dashboard/auditor/audits/new" className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900"><T id="Buat Audit Baru" en="Create New Audit" /></Link>
       </div>
 
       <section aria-label="Ringkasan audit" className="mt-6 grid gap-4 sm:grid-cols-2">
         <article className="rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
-          <p className="text-sm font-semibold text-gray-700">Audit Draft</p>
+          <p className="text-sm font-semibold text-gray-700"><T id="Audit Draft" en="Draft Audits" /></p>
           <p className="mt-1 text-3xl font-extrabold">{draftCount}</p>
         </article>
         <article className="rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
-          <p className="text-sm font-semibold text-gray-700">Audit Published</p>
+          <p className="text-sm font-semibold text-gray-700"><T id="Audit Published" en="Published Audits" /></p>
           <p className="mt-1 text-3xl font-extrabold">{publishedCount}</p>
         </article>
       </section>
@@ -74,12 +75,12 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
       <section aria-labelledby="audit-terakhir" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="audit-terakhir" className="text-xl font-bold">Audit Saya</h2>
-            <p className="text-sm text-gray-700">Draft dapat dilanjutkan, audit terbit dapat diekspor.</p>
+            <h2 id="audit-terakhir" className="text-xl font-bold"><T id="Audit Saya" en="My Audits" /></h2>
+            <p className="text-sm text-gray-700"><T id="Draft dapat dilanjutkan, audit terbit dapat diekspor." en="Drafts can be resumed; published audits can be exported." /></p>
           </div>
         </div>
         {audits.length === 0 ? (
-          <p className="mt-3 rounded border border-dashed border-gray-400 p-5 text-gray-700">Belum ada sesi audit.</p>
+          <p className="mt-3 rounded border border-dashed border-gray-400 p-5 text-gray-700"><T id="Belum ada sesi audit." en="No audit sessions yet." /></p>
         ) : (
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {audits.map((audit) => (
@@ -90,13 +91,13 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                     <p className="mt-1 text-sm text-gray-700">{audit.area_cakupan} · {audit.periode_audit}</p>
                   </div>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${audit.status_audit === "published" ? STATUS_STYLES.selesai : STATUS_STYLES.menunggu}`}>
-                    {audit.status_audit === "published" ? "Published" : "Draft"}
+                    {audit.status_audit === "published" ? <T id="Terbit" en="Published" /> : "Draft"}
                   </span>
                 </div>
-                <p className="mt-2 text-sm">Skor {formatScore(Number(audit.skor_total))}/100{audit.published_at && ` · ${formatDate(audit.published_at)}`}</p>
+                <p className="mt-2 text-sm"><T id="Skor" en="Score" /> {formatScore(Number(audit.skor_total))}/100{audit.published_at && ` · ${formatDate(audit.published_at)}`}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50">{audit.status_audit === "draft" ? "Lanjutkan Draft" : "Lihat Audit"}</Link>
-                  {audit.status_audit === "published" && <Link href={`/dashboard/auditor/audits/${audit.id_audit}/export/csv`} className="rounded border border-gray-600 px-3 py-1.5 text-sm font-semibold hover:bg-gray-100">Unduh CSV</Link>}
+                  <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50">{audit.status_audit === "draft" ? <T id="Lanjutkan Draft" en="Resume Draft" /> : <T id="Lihat Audit" en="View Audit" />}</Link>
+                  {audit.status_audit === "published" && <Link href={`/dashboard/auditor/audits/${audit.id_audit}/export/csv`} className="rounded border border-gray-600 px-3 py-1.5 text-sm font-semibold hover:bg-gray-100"><T id="Unduh CSV" en="Download CSV" /></Link>}
                 </div>
               </li>
             ))}
@@ -107,20 +108,20 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
       <section aria-labelledby="antrean-laporan" className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="antrean-laporan" className="text-xl font-bold">Antrean Laporan Publik</h2>
-            <p className="text-sm text-gray-700">Prioritas berdasarkan jumlah konfirmasi terbanyak.</p>
+            <h2 id="antrean-laporan" className="text-xl font-bold"><T id="Antrean Laporan Publik" en="Public Report Queue" /></h2>
+            <p className="text-sm text-gray-700"><T id="Prioritas berdasarkan jumlah konfirmasi terbanyak." en="Prioritized by most confirmations." /></p>
           </div>
           <form method="get" action="/dashboard/auditor" className="flex items-center gap-2">
-            <label htmlFor="report-status" className="text-sm font-semibold">Filter status</label>
+            <label htmlFor="report-status" className="text-sm font-semibold"><T id="Filter status" en="Filter status" /></label>
             <select id="report-status" name="status" defaultValue={validStatus} className="rounded border border-gray-500 bg-white px-3 py-2 text-sm">
-              <option value="">Semua kecuali arsip</option>
-              {REPORT_STATUSES.map((status) => <option key={status} value={status}>{REPORT_STATUS_LABEL[status]}</option>)}
+              <option value=""><T id="Semua kecuali arsip" en="All except archived" /></option>
+              {REPORT_STATUSES.map((status) => <option key={status} value={status}><T id={REPORT_STATUS_LABEL[status]} en={REPORT_STATUS_LABEL_EN[status]} /></option>)}
             </select>
-            <button type="submit" className="rounded border border-gray-700 px-3 py-2 text-sm font-semibold hover:bg-gray-100">Filter</button>
+            <button type="submit" className="rounded border border-gray-700 px-3 py-2 text-sm font-semibold hover:bg-gray-100"><T id="Filter" en="Apply" /></button>
           </form>
         </div>
         {reports.length === 0 ? (
-          <p className="mt-3 rounded border border-dashed border-gray-400 p-6 text-center text-gray-700">Tidak ada laporan pada status ini.</p>
+          <p className="mt-3 rounded border border-dashed border-gray-400 p-6 text-center text-gray-700"><T id="Tidak ada laporan pada status ini." en="No reports with this status." /></p>
         ) : (
           <ul className="mt-4 space-y-4">
             {reports.map((report) => (
@@ -132,19 +133,19 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <h3 className="text-lg font-bold">{report.judul_kendala}</h3>
                     <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLES[report.status_laporan]}`}>
-                      {REPORT_STATUS_LABEL[report.status_laporan]}
+                      <T id={REPORT_STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} />
                     </span>
                   </div>
                   <p className="mt-1 text-sm">
                     <Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">{report.institution.nama_institusi}</Link>
-                    {" · "}{TYPE_LABEL[report.institution.jenis_institusi]}
+                    {" · "}<T id={TYPE_LABEL[report.institution.jenis_institusi]} en={TYPE_LABEL_EN[report.institution.jenis_institusi]} />
                   </p>
                   <p className="mt-1 text-sm text-gray-700">{report.zone.nama_zona} · {report.detail_lokasi}</p>
-                  <p className="mt-1 text-xs text-gray-600">{formatDate(report.created_at)} · {report._count.confirmations} konfirmasi</p>
+                  <p className="mt-1 text-xs text-gray-600">{formatDate(report.created_at)} · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /></p>
                   <p className="mt-3 text-sm">{report.deskripsi}</p>
                   {report.id_audit && <p className="mt-2 text-sm">Tertaut ke <Link className="font-semibold text-blue-800 underline" href={`/dashboard/auditor/audits/${report.id_audit}`}>Audit #{report.id_audit}</Link></p>}
                   {["menunggu", "ditinjau", "terjadwal"].includes(report.status_laporan) && <ReportReviewForm reportId={report.id_report} currentStatus={report.status_laporan} />}
-                  {report.status_laporan === "ditolak" && report.alasan_tolak && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-900">Alasan: {report.alasan_tolak}</p>}
+                  {report.status_laporan === "ditolak" && report.alasan_tolak && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-900"><T id="Alasan:" en="Reason:" /> {report.alasan_tolak}</p>}
                 </div>
               </li>
             ))}
@@ -156,5 +157,5 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
 }
 
 export default function AuditorDashboard({ searchParams }: PageProps<"/dashboard/auditor">) {
-  return <Suspense fallback={<main className="mx-auto max-w-6xl px-4 py-8"><p role="status">Memuat workspace auditor...</p></main>}><AuditorWorkspace searchParams={searchParams as SearchParams} /></Suspense>;
+  return <Suspense fallback={<main className="mx-auto max-w-6xl px-4 py-8"><p role="status"><T id="Memuat workspace auditor..." en="Loading auditor workspace..." /></p></main>}><AuditorWorkspace searchParams={searchParams as SearchParams} /></Suspense>;
 }

@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { login, type AuthState } from "@/app/actions/auth";
+import { T, useUiPreferences } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
 
 export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
   const [state, action, pending] = useActionState(login, initial);
+  const { language } = useUiPreferences();
   const registerHref = callbackUrl
     ? `/register?callbackUrl=${encodeURIComponent(callbackUrl)}`
     : "/register";
@@ -37,7 +39,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       </div>
       <div>
         <label htmlFor="password" className="block text-sm font-semibold">
-          Kata sandi
+          <T id="Kata sandi" en="Password" />
         </label>
         <input
           id="password"
@@ -57,12 +59,12 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
         disabled={pending}
         className="w-full rounded bg-blue-800 px-4 py-2 font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
       >
-        {pending ? "Memproses..." : "Masuk"}
+        {pending ? (language === "en" ? "Signing in..." : "Memproses...") : <T id="Masuk" en="Sign in" />}
       </button>
       <p className="text-sm">
-        Belum punya akun?{" "}
+        <T id="Belum punya akun?" en="Don't have an account?" />{" "}
         <Link href={registerHref} className="font-semibold text-blue-800 underline">
-          Daftar
+          <T id="Daftar" en="Register" />
         </Link>
       </p>
     </form>

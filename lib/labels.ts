@@ -6,16 +6,29 @@ export const INSTITUTION_TYPES: InstitutionType[] = ["sekolah", "kampus", "pelat
 export const COMPLIANCE_VALUES: Compliance[] = ["patuh", "perlu_perbaikan", "kritis"];
 
 export const TYPE_LABEL: Record<InstitutionType, string> = {
-  sekolah: "Sekolah",
-  kampus: "Kampus",
-  pelatihan: "Pusat Pelatihan",
-  layanan_publik: "Layanan Publik",
+  sekolah: "Gedung Utama & Fakultas",
+  kampus: "Fakultas",
+  pelatihan: "Gedung Serbaguna & Akademik",
+  layanan_publik: "Layanan Kampus",
+};
+
+export const TYPE_LABEL_EN: Record<InstitutionType, string> = {
+  sekolah: "Main Building & Faculty",
+  kampus: "Faculty Building",
+  pelatihan: "Multipurpose & Academic Building",
+  layanan_publik: "Campus Service Building",
 };
 
 export const COMPLIANCE_LABEL: Record<Compliance, string> = {
   patuh: "Patuh",
   perlu_perbaikan: "Perlu Perbaikan",
   kritis: "Kritis",
+};
+
+export const COMPLIANCE_LABEL_EN: Record<Compliance, string> = {
+  patuh: "Compliant",
+  perlu_perbaikan: "Needs Improvement",
+  kritis: "Critical",
 };
 
 export const COMPLIANCE_CLASS: Record<Compliance, string> = {
@@ -37,6 +50,13 @@ export const RESPONSE_LABEL: Record<ResponseValue, string> = {
   na: "Tidak berlaku",
 };
 
+export const RESPONSE_LABEL_EN: Record<ResponseValue, string> = {
+  memenuhi: "Meets standard",
+  sebagian: "Partially meets",
+  tidak_memenuhi: "Does not meet",
+  na: "Not applicable",
+};
+
 export const RESPONSE_CLASS: Record<ResponseValue, string> = {
   memenuhi: "border-green-800 bg-green-100 text-green-900",
   sebagian: "border-amber-800 bg-amber-100 text-amber-950",
@@ -51,6 +71,15 @@ export const REPORT_STATUS_LABEL: Record<string, string> = {
   selesai: "Selesai",
   ditolak: "Ditolak",
   arsip: "Diarsipkan",
+};
+
+export const REPORT_STATUS_LABEL_EN: Record<string, string> = {
+  menunggu: "Pending Review",
+  ditinjau: "Reviewed by Auditor",
+  terjadwal: "Scheduled for Audit",
+  selesai: "Completed",
+  ditolak: "Rejected",
+  arsip: "Archived",
 };
 
 export function formatDate(date: Date | null | undefined) {

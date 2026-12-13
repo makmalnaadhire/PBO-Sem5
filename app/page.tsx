@@ -6,6 +6,7 @@ import { getDirectory, type DirectoryFilters } from "@/lib/institutions";
 import { COMPLIANCE_VALUES, INSTITUTION_TYPES, type InstitutionType } from "@/lib/labels";
 import type { Compliance } from "@/lib/scoring";
 import { getCurrentUser } from "@/lib/dal";
+import { T } from "@/components/ui-preferences";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -33,20 +34,20 @@ async function Directory({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[20rem_1fr]">
       <aside className="h-fit rounded-lg border border-gray-300 bg-gray-50 p-4 lg:sticky lg:top-4">
-        <h2 className="mb-3 text-lg font-bold">Cari &amp; Filter</h2>
+        <h2 className="mb-3 text-lg font-bold"><T id="Cari & Filter" en="Search & Filters" /></h2>
         <DirectoryFiltersForm filters={filters} />
       </aside>
 
       <section aria-labelledby="hasil">
         <h2 id="hasil" className="text-lg font-bold">
-          Direktori Institusi
+          <T id="Gedung Kampus Universitas Mulia" en="Universitas Mulia Campus Buildings" />
         </h2>
         <p className="mb-4 text-sm text-gray-700" role="status">
-          {items.length} institusi ditemukan
+          {items.length} <T id="gedung ditemukan" en="buildings found" />
         </p>
         {items.length === 0 ? (
           <p className="rounded-lg border border-dashed border-gray-400 p-8 text-center text-gray-700">
-            Tidak ada institusi yang cocok dengan pencarian atau filter Anda.
+            <T id="Tidak ada gedung yang cocok dengan pencarian atau filter Anda." en="No buildings match your search or filters." />
           </p>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
@@ -64,10 +65,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <section className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight">Audit Aksesibilitas Fasilitas Fisik Kota Balikpapan</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight"><T id="Audit & Transparansi Aksesibilitas Infrastruktur Fisik — Universitas Mulia Balikpapan" en="Physical Infrastructure Accessibility Audit & Transparency — Universitas Mulia Balikpapan" /></h1>
         <p className="mt-2 max-w-2xl text-gray-700">
-          Temukan skor audit resmi, fasilitas ramah disabilitas, dan laporan kendala di sekolah, kampus,
-          pusat pelatihan, serta layanan publik di berbagai kecamatan Kota Balikpapan.
+          <T id="Lihat kondisi aksesibilitas empat gedung kampus, hasil audit resmi, fasilitas, dan laporan kendala sebelum beraktivitas di Universitas Mulia Balikpapan." en="Explore accessibility conditions, official audit results, facilities, and reported barriers across four campus buildings at Universitas Mulia Balikpapan." />
         </p>
       </section>
       <Suspense fallback={<p role="status">Memuat direktori...</p>}>

@@ -38,7 +38,7 @@ const ZONES: ZoneSeed[] = [
     urutan_tahap: 3,
     indicators: [
       ["Lebar koridor", "Lebar bersih min. 150 cm tanpa hambatan.", 30],
-      ["Akses lift", "Lift tersedia dengan tombol braille dan audio.", 30],
+      ["Lift / akses vertikal lantai atas", "Lift aksesibel untuk mencapai lantai atas; bila tidak tersedia, sediakan layanan prioritas di lantai dasar.", 30],
       ["Akses ruang layanan/kelas", "Ambang pintu rata dan ruang manuver kursi roda.", 25],
       ["Tangga & pegangan rambat", "Pegangan di kedua sisi dan permukaan anti-slip.", 15],
     ],
@@ -67,43 +67,32 @@ const ZONES: ZoneSeed[] = [
     ],
   },
 ];
+const INDICATOR_NAMES = ZONES.flatMap((zone) => zone.indicators.map(([name]) => name));
 
 const INSTITUTIONS = [
   {
-    nama_institusi: "Institut Teknologi Kalimantan (ITK)",
-    jenis_institusi: "kampus",
-    lokasi_wilayah: "Balikpapan Utara, Kota Balikpapan",
-    alamat_lengkap: "Kampus ITK, Jl. Soekarno-Hatta Km 15, Karang Joang, Balikpapan Utara",
-  },
-  {
-    nama_institusi: "Universitas Balikpapan (UNIBA)",
-    jenis_institusi: "kampus",
-    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
-    alamat_lengkap: "Kampus UNIBA, Jl. Pupuk Raya, Gn. Bahagia, Balikpapan Selatan",
-  },
-  {
-    nama_institusi: "SMA Negeri 1 Balikpapan",
+    nama_institusi: "Gedung Putih (Main Office & FIKOM)",
     jenis_institusi: "sekolah",
-    lokasi_wilayah: "Balikpapan Kota, Kota Balikpapan",
-    alamat_lengkap: "Jl. Kapten Piere Tendean No. 1, Balikpapan Kota",
+    lokasi_wilayah: "4 Lantai · Tanpa Lift (Tangga)",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung 4 lantai; akses vertikal hanya tangga.",
   },
   {
-    nama_institusi: "SMK Negeri 1 Balikpapan",
-    jenis_institusi: "sekolah",
-    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
-    alamat_lengkap: "Jl. Marsma R. Iswahyudi, Sepinggan, Balikpapan Selatan",
+    nama_institusi: "Gedung FEB",
+    jenis_institusi: "kampus",
+    lokasi_wilayah: "2 Lantai · Tanpa Lift (Tangga)",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung FEB 2 lantai; akses vertikal hanya tangga.",
   },
   {
-    nama_institusi: "Balai Latihan Kerja (BLK) Balikpapan",
+    nama_institusi: "Gedung ChengHo",
     jenis_institusi: "pelatihan",
-    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
-    alamat_lengkap: "Balai Latihan Kerja Balikpapan, kawasan Sepinggan, Balikpapan Selatan",
+    lokasi_wilayah: "3 Lantai (2 Utama) · Tanpa Lift",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Dua lantai utama aktif; lantai 3 berupa lantai kosong tanpa fasilitas.",
   },
   {
-    nama_institusi: "Mal Pelayanan Publik (MPP) Kota Balikpapan",
-    jenis_institusi: "layanan_publik",
-    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
-    alamat_lengkap: "Mal Pelayanan Publik Kota Balikpapan, Jl. Ruhui Rahayu I, Balikpapan Selatan",
+    nama_institusi: "Gedung Teknik",
+    jenis_institusi: "kampus",
+    lokasi_wilayah: "3 Lantai · Tanpa Lift (Tangga)",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung Teknik 3 lantai; akses vertikal hanya tangga.",
   },
 ] as const;
 
@@ -138,6 +127,16 @@ async function main() {
   const extraUser = await prisma.user.create({
     data: { nama: "Pengguna Kedua", email: "user2@edutrax.id", password: hash, role: "public_user", status_akun: "active" },
   });
+  await prisma.user.create({
+    data: {
+      nama: "Auditor Baru",
+      email: "auditor.baru@edutrax.id",
+      password: hash,
+      role: "auditor",
+      status_akun: "pending",
+      kredensial_url: "https://example.com/kredensial/auditor-baru",
+    },
+  });
 
   const zones: { id_zone: number; bobot: number; indicators: { id: number; bobot: number }[] }[] = [];
   for (const z of ZONES) {
@@ -169,19 +168,24 @@ async function main() {
     institutions.push(await prisma.institution.create({ data: { ...inst, id_admin: admin.id_user } }));
   }
 
-  const patterns: Record<number, ResponseValue[]> = {
-    0: ["memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "sebagian"],
-    1: ["sebagian", "tidak_memenuhi", "sebagian", "memenuhi", "memenuhi", "tidak_memenuhi", "sebagian", "memenuhi", "sebagian", "sebagian", "sebagian", "na", "memenuhi", "tidak_memenuhi", "sebagian", "memenuhi", "sebagian"],
-    2: ["memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi"],
-  };
+  const patterns: ResponseValue[][] = [
+    ["sebagian", "memenuhi", "sebagian", "memenuhi", "memenuhi", "tidak_memenuhi", "sebagian", "sebagian", "sebagian", "sebagian", "sebagian", "memenuhi", "na", "sebagian", "memenuhi"],
+    ["memenuhi", "na", "memenuhi", "memenuhi", "memenuhi", "tidak_memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "sebagian", "memenuhi", "na", "memenuhi", "memenuhi"],
+    ["memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "tidak_memenuhi", "sebagian", "sebagian", "na", "na", "na", "memenuhi", "na", "sebagian", "memenuhi"],
+  ];
+  const recommendations = [
+    "Karena Gedung Putih memiliki empat lantai tanpa lift, prioritaskan layanan dan kelas FIKOM yang aksesibel di lantai dasar. Pasang informasi layanan lantai dasar, perbaiki handrail pada seluruh tangga, dan tingkatkan akses ramp di pintu masuk.",
+    "Tempatkan layanan akademik FEB yang dapat diakses di lantai dasar, lengkapi handrail di kedua sisi tangga, dan benahi ramp masuk serta penanda arah menuju layanan prioritas.",
+    "Batasi cakupan audit pada dua lantai utama yang aktif. Lantai 3 kosong dan tidak dihitung sebagai area layanan. Sediakan layanan lantai dasar, perbaiki handrail, dan pastikan jalur evakuasi serta penandanya jelas.",
+  ];
 
-  for (const [instIndex, values] of Object.entries(patterns)) {
-    const institution = institutions[Number(instIndex)];
+  for (const instIndex of [0, 1, 2]) {
+    const institution = institutions[instIndex];
     const flat = zones.flatMap((z) => z.indicators.map((i) => ({ zoneId: z.id_zone, ...i })));
     const items: ScoredItem[] = flat.map((f, idx) => ({
       zoneId: f.zoneId,
       bobot: f.bobot,
-      status: values[idx % values.length],
+      status: /lift|akses vertikal/i.test(INDICATOR_NAMES[idx]) ? "tidak_memenuhi" : patterns[instIndex][idx],
     }));
     const skor = totalScore(items, zones.map((z) => ({ zoneId: z.id_zone, bobot: z.bobot })));
 
@@ -189,19 +193,28 @@ async function main() {
       data: {
         id_institution: institution.id_institution,
         id_auditor: auditor.id_user,
-        area_cakupan: "Seluruh gedung utama",
+        area_cakupan: instIndex === 2 ? "Gedung ChengHo, dua lantai utama aktif" : `Seluruh area aktif ${institution.nama_institusi}`,
         periode_audit: "2026-S1",
         skor_total: skor,
         status_audit: "published",
         published_at: new Date(),
-        rekomendasi: "Perbaiki jalur pemandu dan lengkapi perlengkapan toilet disabilitas.",
+        rekomendasi: recommendations[instIndex],
         responses: {
-          create: flat.map((f, idx) => ({
-            id_indicator: f.id,
-            status_nilai: items[idx].status,
-            skor_item: ITEM_SCORE[items[idx].status] ?? 0,
-            catatan_temuan: items[idx].status === "memenuhi" ? null : "Perlu perbaikan sesuai standar.",
-          })),
+          create: flat.map((f, idx) => {
+            const indicatorName = INDICATOR_NAMES[idx];
+            return {
+              id_indicator: f.id,
+              status_nilai: items[idx].status,
+              skor_item: ITEM_SCORE[items[idx].status] ?? 0,
+              catatan_temuan: /lift|akses vertikal/i.test(indicatorName)
+                ? `${institution.nama_institusi} tidak memiliki lift; akses lantai atas hanya melalui tangga.`
+                : items[idx].status === "memenuhi"
+                  ? null
+                  : /handrail|tangga/i.test(indicatorName)
+                    ? "Handrail perlu diperiksa dan dilengkapi pada sisi tangga yang belum memiliki pegangan menerus."
+                    : "Temuan perlu ditindaklanjuti agar jalur dan fasilitas dapat digunakan secara mandiri.",
+            };
+          }),
         },
       },
     });
@@ -212,10 +225,10 @@ async function main() {
   }
 
   const reports = [
-    { inst: 0, zone: 0, judul: "Ramp terhalang kendaraan parkir", lokasi: "Gedung Laboratorium Terpadu, pintu utama", status: "ditinjau" as const },
-    { inst: 1, zone: 2, judul: "Toilet aksesibel belum dapat digunakan", lokasi: "Gedung Rektorat, lantai 1", status: "terjadwal" as const },
-    { inst: 2, zone: 1, judul: "Koridor menuju ruang kelas memiliki hambatan", lokasi: "Gedung sekolah, lantai 1", status: "selesai" as const },
-    { inst: 4, zone: 3, judul: "Penanda jalur evakuasi belum terlihat jelas", lokasi: "Area ruang pelatihan", status: "menunggu" as const },
+    { inst: 0, zone: 1, judul: "Ruang FIKOM di lantai atas tidak memiliki akses lift", lokasi: "Gedung Putih, lantai 2–4", status: "ditinjau" as const },
+    { inst: 1, zone: 2, judul: "Jalur toilet dan akses masuk perlu diperbaiki", lokasi: "Gedung FEB, pintu masuk dan lantai dasar", status: "terjadwal" as const },
+    { inst: 2, zone: 3, judul: "Penanda jalur evakuasi kurang terlihat", lokasi: "Gedung ChengHo, lantai 2", status: "ditinjau" as const },
+    { inst: 3, zone: 1, judul: "Handrail tangga belum menerus di semua lantai", lokasi: "Gedung Teknik, lantai 1–3", status: "menunggu" as const },
   ];
   const created = [];
   for (const r of reports) {

@@ -10,8 +10,9 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { getCurrentUser } from "@/lib/dal";
 import { FACILITIES } from "@/lib/facilities";
 import { getInstitutionDetail } from "@/lib/institutions";
-import { formatDate, formatScore, RESPONSE_CLASS, RESPONSE_LABEL, REPORT_STATUS_LABEL, TYPE_LABEL } from "@/lib/labels";
+import { formatDate, formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
 import { complianceFor } from "@/lib/scoring";
+import { T } from "@/components/ui-preferences";
 
 type Params = Promise<{ id: string }>;
 
@@ -32,7 +33,7 @@ async function Detail({ params }: { params: Params }) {
     <>
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
         <Link href="/" className="text-blue-800 underline">
-          Direktori
+          <T id="Gedung Kampus" en="Campus Buildings" />
         </Link>
         <span aria-hidden="true"> / </span>
         <span>{data.nama}</span>
@@ -41,7 +42,7 @@ async function Detail({ params }: { params: Params }) {
       <header className="rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-600">{TYPE_LABEL[data.jenis]}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-600"><T id={TYPE_LABEL[data.jenis]} en={TYPE_LABEL_EN[data.jenis]} /></p>
             <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{data.nama}</h1>
             <p className="mt-1 text-gray-800">{data.wilayah}</p>
             <p className="text-sm text-gray-700">{data.alamat}</p>
@@ -49,7 +50,7 @@ async function Detail({ params }: { params: Params }) {
           <div className="flex flex-wrap gap-2">
             {user?.role === "public_user" ? (
               <a href="#form-laporan" className="inline-flex items-center justify-center rounded border border-blue-800 bg-blue-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-900">
-                Lapor Kendala
+              <T id="Lapor Kendala" en="Report a Barrier" />
               </a>
             ) : (
               <InteractionButton viewer={viewer} callbackUrl={`${path}#form-laporan`} variant="primary">
@@ -59,22 +60,22 @@ async function Detail({ params }: { params: Params }) {
             {user?.role === "public_user" ? (
               <SavedInstitutionButton institutionId={data.id} initialSaved={data.saved} />
             ) : (
-              <InteractionButton viewer={viewer} callbackUrl={path}>Simpan Institusi</InteractionButton>
+              <InteractionButton viewer={viewer} callbackUrl={path}><T id="Simpan Gedung" en="Save Building" /></InteractionButton>
             )}
           </div>
         </div>
 
         {!user && (
           <p className="mt-4 rounded bg-blue-50 px-3 py-2 text-sm text-blue-950">
-            Anda melihat halaman ini sebagai tamu (hanya baca).{" "}
+            <T id="Anda melihat halaman ini sebagai tamu (hanya baca)." en="You are viewing this page as a guest (read-only)." />{" "}
             <Link href={`/login?callbackUrl=${encodeURIComponent(path)}`} className="font-semibold underline">
-              Masuk
+              <T id="Masuk" en="Sign in" />
             </Link>{" "}
             atau{" "}
             <Link href={`/register?callbackUrl=${encodeURIComponent(path)}`} className="font-semibold underline">
-              daftar
+              <T id="daftar" en="register" />
             </Link>{" "}
-            untuk melapor, mengonfirmasi laporan, dan menyimpan institusi.
+            <T id="untuk melapor, mengonfirmasi laporan, dan menyimpan gedung kampus." en="to report barriers, confirm reports, and save campus buildings." />
           </p>
         )}
       </header>
@@ -88,7 +89,7 @@ async function Detail({ params }: { params: Params }) {
 
       <section aria-labelledby="skor" className="mt-6 rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
         <h2 id="skor" className="text-xl font-bold">
-          Skor Kepatuhan
+          <T id="Skor Kepatuhan" en="Compliance Score" />
         </h2>
         {data.audit ? (
           <>
@@ -131,7 +132,7 @@ async function Detail({ params }: { params: Params }) {
           </>
         ) : (
           <p className="mt-3 rounded bg-gray-100 px-3 py-2 text-gray-700">
-            Institusi ini belum memiliki audit resmi yang dipublikasikan.
+            <T id="Gedung ini belum memiliki audit resmi yang dipublikasikan." en="This building has no published official audit yet." />
           </p>
         )}
       </section>
@@ -139,7 +140,7 @@ async function Detail({ params }: { params: Params }) {
       {data.audit && (
         <section aria-labelledby="zona" className="mt-6">
           <h2 id="zona" className="text-xl font-bold">
-            Rincian Skor per Zona
+            <T id="Rincian Skor per Zona" en="Score by Zone" />
           </h2>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {data.zones.map((zone) => (
@@ -165,7 +166,7 @@ async function Detail({ params }: { params: Params }) {
                         <span
                           className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-bold ${RESPONSE_CLASS[item.status]}`}
                         >
-                          {RESPONSE_LABEL[item.status]}
+                          <T id={RESPONSE_LABEL[item.status]} en={RESPONSE_LABEL_EN[item.status]} />
                         </span>
                       </div>
                       {item.catatan && item.status !== "memenuhi" && (
@@ -186,7 +187,7 @@ async function Detail({ params }: { params: Params }) {
       {data.audit && (
         <section aria-labelledby="fasilitas" className="mt-6 rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
           <h2 id="fasilitas" className="text-xl font-bold">
-            Fasilitas yang Memenuhi Standar
+            <T id="Fasilitas yang Memenuhi Standar" en="Facilities Meeting Standards" />
           </h2>
           {fasilitas.length > 0 ? (
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -197,21 +198,21 @@ async function Detail({ params }: { params: Params }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-gray-700">Belum ada fasilitas utama yang memenuhi standar pada audit terakhir.</p>
+            <p className="mt-3 text-gray-700"><T id="Belum ada fasilitas utama yang memenuhi standar pada audit terakhir." en="No key facilities met standards in the latest audit." /></p>
           )}
         </section>
       )}
 
       <section aria-labelledby="laporan" className="mt-6">
         <h2 id="laporan" className="text-xl font-bold">
-          Laporan Publik Terverifikasi
+          <T id="Laporan Publik Terverifikasi" en="Verified Public Reports" />
         </h2>
         <p className="text-sm text-gray-700">
-          Laporan kendala dari pengunjung yang sudah ditinjau auditor, diurutkan dari konfirmasi terbanyak.
+          <T id="Laporan kendala dari pengunjung yang sudah ditinjau auditor, diurutkan dari konfirmasi terbanyak." en="Visitor reports reviewed by auditors, ordered by most confirmations." />
         </p>
         {data.reports.length === 0 ? (
           <p className="mt-3 rounded-lg border border-dashed border-gray-400 p-6 text-center text-gray-700">
-            Belum ada laporan terverifikasi untuk institusi ini.
+            <T id="Belum ada laporan terverifikasi untuk gedung ini." en="No verified reports for this building yet." />
           </p>
         ) : (
           <ul className="mt-3 space-y-4">
@@ -224,7 +225,7 @@ async function Detail({ params }: { params: Params }) {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h3 className="font-bold">{r.judul}</h3>
                   <span className="rounded-full border border-blue-800 bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-900">
-                    {REPORT_STATUS_LABEL[r.status] ?? r.status}
+                    <T id={REPORT_STATUS_LABEL[r.status] ?? r.status} en={REPORT_STATUS_LABEL_EN[r.status] ?? r.status} />
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-gray-600">
@@ -270,7 +271,7 @@ async function Detail({ params }: { params: Params }) {
 export default function InstitutionPage({ params }: PageProps<"/institutions/[id]">) {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <Suspense fallback={<p role="status">Memuat detail institusi...</p>}>
+      <Suspense fallback={<p role="status"><T id="Memuat detail gedung..." en="Loading building details..." /></p>}>
         <Detail params={params as Params} />
       </Suspense>
     </main>

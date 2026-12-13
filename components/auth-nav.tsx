@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/dal";
 import { homeForRole } from "@/lib/session";
 import { LogoutButton } from "./logout-button";
+import { T } from "./ui-preferences";
 
 const navLink = "rounded px-2 py-1 text-sm font-semibold underline-offset-4 hover:underline";
 
@@ -12,10 +13,10 @@ export async function AuthNav() {
     return (
       <div className="flex items-center gap-2">
         <Link href="/login" className={navLink}>
-          Masuk
+          <T id="Masuk" en="Sign in" />
         </Link>
         <Link href="/register" className="rounded bg-blue-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-900">
-          Daftar
+          <T id="Daftar" en="Register" />
         </Link>
       </div>
     );
@@ -26,16 +27,16 @@ export async function AuthNav() {
       {user.role === "public_user" && (
         <>
           <Link href="/saved" className={navLink}>
-            Tersimpan
+            <T id="Gedung Tersimpan" en="Saved Buildings" />
           </Link>
           <Link href="/my-reports" className={navLink}>
-            Laporan Saya
+            <T id="Laporan Saya" en="My Reports" />
           </Link>
         </>
       )}
       {user.role !== "public_user" && (
         <Link href={homeForRole(user.role)} className={navLink}>
-          Dashboard
+          <T id="Dashboard" en="Dashboard" />
         </Link>
       )}
       <span className="hidden max-w-32 truncate text-sm text-gray-700 sm:inline">{user.nama}</span>

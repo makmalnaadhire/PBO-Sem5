@@ -4,6 +4,8 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/labels";
+import { T } from "@/components/ui-preferences";
+import { REPORT_STATUS_LABEL_EN } from "@/lib/labels";
 
 const STATUS_STYLE: Record<string, string> = {
   menunggu: "border-gray-500 bg-gray-100 text-gray-900",
@@ -36,11 +38,11 @@ async function ReportHistory() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-extrabold">Laporan Saya</h1>
-      <p className="mt-1 text-sm text-gray-700">Pantau perkembangan laporan kendala yang pernah Anda kirim.</p>
+      <h1 className="text-2xl font-extrabold"><T id="Laporan Saya" en="My Reports" /></h1>
+      <p className="mt-1 text-sm text-gray-700"><T id="Pantau perkembangan laporan kendala yang pernah Anda kirim." en="Track the progress of barriers you have reported." /></p>
       {reports.length === 0 ? (
         <p className="mt-6 rounded-lg border border-dashed border-gray-400 p-8 text-center text-gray-700">
-          Anda belum mengirim laporan kendala. Buka halaman detail institusi untuk membuat laporan.
+          <T id="Anda belum mengirim laporan kendala. Buka halaman detail gedung untuk membuat laporan." en="You have not submitted a report yet. Open a campus building detail page to create one." />
         </p>
       ) : (
         <ul className="mt-6 space-y-4">
@@ -59,7 +61,7 @@ async function ReportHistory() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-lg font-bold">{report.judul_kendala}</h2>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[report.status_laporan]}`}>
-                    {STATUS_LABEL[report.status_laporan]}
+                    <T id={STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} />
                   </span>
                 </div>
                 <p className="mt-1 text-sm">
@@ -68,11 +70,11 @@ async function ReportHistory() {
                   </Link>
                 </p>
                 <p className="mt-1 text-sm text-gray-700">{report.zone.nama_zona} · {report.detail_lokasi}</p>
-                <p className="mt-1 text-xs text-gray-600">Dilaporkan {formatDate(report.created_at)}</p>
+                <p className="mt-1 text-xs text-gray-600"><T id="Dilaporkan" en="Reported" /> {formatDate(report.created_at)}</p>
                 <p className="mt-3 text-sm">{report.deskripsi}</p>
                 {report.status_laporan === "ditolak" && report.alasan_tolak && (
                   <p className="mt-3 rounded border-l-4 border-red-700 bg-red-50 p-3 text-sm text-red-950">
-                    <span className="font-bold">Alasan penolakan:</span> {report.alasan_tolak}
+                    <span className="font-bold"><T id="Alasan penolakan:" en="Reason for rejection:" /></span> {report.alasan_tolak}
                   </p>
                 )}
               </div>
@@ -85,5 +87,5 @@ async function ReportHistory() {
 }
 
 export default function MyReportsPage() {
-  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status">Memuat riwayat laporan...</p></main>}><ReportHistory /></Suspense>;
+  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status"><T id="Memuat riwayat laporan..." en="Loading report history..." /></p></main>}><ReportHistory /></Suspense>;
 }
