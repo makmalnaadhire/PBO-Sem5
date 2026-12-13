@@ -1,42 +1,79 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { formatDate } from "@/lib/labels";
 import { localizeCampusText, type UiLanguage } from "@/lib/localization";
 
 export type Language = UiLanguage;
-type UiPreferences = { language: Language; highContrast: boolean; setLanguage: (language: Language) => void; setHighContrast: (enabled: boolean) => void };
-const UiContext = createContext<UiPreferences | null>(null);
+
+// Preferensi disimpan di store eksternal (localStorage) dan dibaca lewat useSyncExternalStore.
+// Selama hydration, setiap komponen — termasuk yang berada di dalam <Suspense> dan hydrate belakangan —
+// memakai snapshot server ("id", kontras normal) sehingga cocok dengan HTML dari server,
+// lalu React otomatis merender ulang dengan nilai tersimpan. Ini mencegah hydration mismatch.
+const LANGUAGE_KEY = "edutrax-language";
+const CONTRAST_KEY = "edutrax-high-contrast";
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === LANGUAGE_KEY || event.key === CONTRAST_KEY) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function readLanguage(): Language {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === "en" ? "en" : "id";
+  } catch {
+    return "id";
+  }
+}
+
+function readHighContrast(): boolean {
+  try {
+    return localStorage.getItem(CONTRAST_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function write(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // localStorage tidak tersedia (mis. mode privat); preferensi tidak disimpan.
+  }
+  listeners.forEach((listener) => listener());
+}
+
+function setLanguage(language: Language) {
+  write(LANGUAGE_KEY, language);
+}
+
+function setHighContrast(enabled: boolean) {
+  write(CONTRAST_KEY, String(enabled));
+}
 
 export function UiPreferencesProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("id");
-  const [highContrast, setHighContrast] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("edutrax-language");
-    const savedContrast = localStorage.getItem("edutrax-high-contrast");
-    if (savedLanguage === "id" || savedLanguage === "en") setLanguage(savedLanguage);
-    if (savedContrast === "true") setHighContrast(true);
-    setReady(true);
-  }, []);
+  const { language, highContrast } = useUiPreferences();
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dataset.highContrast = highContrast ? "true" : "false";
-    if (ready) {
-      localStorage.setItem("edutrax-language", language);
-      localStorage.setItem("edutrax-high-contrast", String(highContrast));
-    }
-  }, [language, highContrast, ready]);
+  }, [language, highContrast]);
 
-  return <UiContext.Provider value={{ language, highContrast, setLanguage, setHighContrast }}>{children}</UiContext.Provider>;
+  return children;
 }
 
 export function useUiPreferences() {
-  const value = useContext(UiContext);
-  if (!value) throw new Error("useUiPreferences harus berada di dalam UiPreferencesProvider");
-  return value;
+  const language = useSyncExternalStore(subscribe, readLanguage, () => "id" as Language);
+  const highContrast = useSyncExternalStore(subscribe, readHighContrast, () => false);
+  return { language, highContrast, setLanguage, setHighContrast };
 }
 
 export function T({ id, en }: { id: string; en: string }) {
