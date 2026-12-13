@@ -10,9 +10,10 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { getCurrentUser } from "@/lib/dal";
 import { FACILITIES } from "@/lib/facilities";
 import { getInstitutionDetail } from "@/lib/institutions";
-import { formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { localizeCampusText } from "@/lib/localization";
+import { COMPLIANCE_LABEL, COMPLIANCE_LABEL_EN, formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
 import { complianceFor } from "@/lib/scoring";
-import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
+import { LocalizedDate, LocalizedNote, LocalizedText, T } from "@/components/ui-preferences";
 
 type Params = Promise<{ id: string }>;
 
@@ -31,7 +32,8 @@ async function Detail({ params }: { params: Params }) {
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm">
+      <nav aria-labelledby="breadcrumb-label" className="mb-4 text-sm">
+        <span id="breadcrumb-label" className="sr-only"><T id="Jejak navigasi" en="Breadcrumb" /></span>
         <Link href="/" className="text-blue-800 underline">
           <T id="Gedung Kampus" en="Campus Buildings" />
         </Link>
@@ -101,7 +103,7 @@ async function Detail({ params }: { params: Params }) {
               <ComplianceBadge status={data.status} />
             </div>
             <div className="mt-3 max-w-xl">
-              <ScoreBar score={data.skor} label="Skor kepatuhan total" />
+              <ScoreBar score={data.skor} label={{ id: "Skor kepatuhan total", en: "Total compliance score" }} />
             </div>
 
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -155,7 +157,7 @@ async function Detail({ params }: { params: Params }) {
                 <p className="text-xs text-gray-600"><T id="Bobot zona" en="Zone weight" /> {formatScore(zone.bobot)}%</p>
                 {zone.skor !== null && (
                   <div className="mt-2">
-                    <ScoreBar score={zone.skor} label={`Skor zona ${zone.nama}`} />
+                    <ScoreBar score={zone.skor} label={{ id: `Skor zona ${zone.nama}`, en: `Zone score ${localizeCampusText(zone.nama, "en")}` }} />
                   </div>
                 )}
                 <ul className="mt-3 space-y-2 text-sm">
@@ -170,13 +172,13 @@ async function Detail({ params }: { params: Params }) {
                         </span>
                       </div>
                       {item.catatan && item.status !== "memenuhi" && (
-                        <p className="mt-0.5 text-xs text-gray-600"><T id="Catatan:" en="Note:" /> {item.catatan}</p>
+                        <p className="mt-0.5 text-xs text-gray-600"><T id="Catatan:" en="Note:" /> <LocalizedNote text={item.catatan} /></p>
                       )}
                     </li>
                   ))}
                 </ul>
                 {zone.skor !== null && (
-                  <p className="sr-only">Kategori zona: {complianceFor(zone.skor)}</p>
+                  <p className="sr-only"><T id="Kategori zona:" en="Zone category:" /> <T id={COMPLIANCE_LABEL[complianceFor(zone.skor)]} en={COMPLIANCE_LABEL_EN[complianceFor(zone.skor)]} /></p>
                 )}
               </article>
             ))}
@@ -234,7 +236,7 @@ async function Detail({ params }: { params: Params }) {
                 <p className="mt-2 text-sm">{r.deskripsi}</p>
                 <EvidenceImage
                   src={r.foto}
-                  alt={`Foto bukti: ${r.judul}`}
+                  alt={{ id: `Foto bukti: ${r.judul}`, en: `Evidence photo: ${r.judul}` }}
                   width={560}
                   height={360}
                   className="mt-3 max-h-64 w-full rounded object-contain object-left"

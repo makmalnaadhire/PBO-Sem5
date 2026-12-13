@@ -37,7 +37,7 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
                 <span className="text-sm font-semibold text-gray-600">/100</span>
               </span>
             </div>
-            <ScoreBar score={item.skor} label={`Skor kepatuhan ${item.nama}`} />
+            <ScoreBar score={item.skor} label={{ id: `Skor kepatuhan ${item.nama}`, en: `Compliance score ${item.nama}` }} />
             <p className="mt-1 text-xs text-gray-600"><T id="Audit terakhir:" en="Last audit:" /> <LocalizedDate date={item.auditTerakhir} /></p>
           </>
         ) : (
@@ -46,13 +46,16 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
       </div>
 
       {facilityLabels.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Fasilitas yang memenuhi standar">
-          {facilityLabels.map((f) => (
-            <li key={f.key} className="rounded border border-gray-400 px-2 py-0.5 text-xs text-gray-800">
-              <T id={f.label} en={f.labelEn} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <span id={`fasilitas-${item.id}`} className="sr-only"><T id="Fasilitas yang memenuhi standar" en="Facilities meeting standards" /></span>
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-labelledby={`fasilitas-${item.id}`}>
+            {facilityLabels.map((f) => (
+              <li key={f.key} className="rounded border border-gray-400 px-2 py-0.5 text-xs text-gray-800">
+                <T id={f.label} en={f.labelEn} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <Link

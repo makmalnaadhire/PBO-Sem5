@@ -70,7 +70,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <T id="Lihat kondisi aksesibilitas empat gedung kampus, hasil audit resmi, fasilitas, dan laporan kendala sebelum beraktivitas di Universitas Mulia Balikpapan." en="Explore accessibility conditions, official audit results, facilities, and reported barriers across four campus buildings at Universitas Mulia Balikpapan." />
         </p>
       </section>
-      <Suspense fallback={<p role="status">Memuat direktori...</p>}>
+      <Suspense fallback={<p role="status"><T id="Memuat direktori..." en="Loading directory..." /></p>}>
         <Directory searchParams={searchParams as SearchParams} />
       </Suspense>
     </main>

@@ -6,8 +6,9 @@ import { saveAudit, type AuditActionState } from "@/app/actions/audits";
 import { EvidenceImage } from "@/components/evidence-image";
 import { complianceFor, totalScore, zoneScore, type ResponseValue, type ScoredItem } from "@/lib/scoring";
 import { COMPLIANCE_LABEL, COMPLIANCE_LABEL_EN, RESPONSE_LABEL, RESPONSE_LABEL_EN } from "@/lib/labels";
-import { LocalizedText, Msg, T } from "@/components/ui-preferences";
+import { LocalizedText, Msg, T, useUiPreferences } from "@/components/ui-preferences";
 import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, ZONE_STAGES } from "@/lib/labels";
+import { localizeCampusText } from "@/lib/localization";
 
 type Indicator = {
   id: number;
@@ -52,6 +53,7 @@ export function AuditWizard({
   published: boolean;
 }) {
   const [stage, setStage] = useState(1);
+  const { language } = useUiPreferences();
   const [state, action, pending] = useActionState(saveAudit, initialState);
   const [statuses, setStatuses] = useState<Record<number, ResponseValue | "">>(() => Object.fromEntries(zones.flatMap((zone) => zone.indicators.map((item) => [item.id, item.status]))));
   const formRef = useRef<HTMLFormElement>(null);
@@ -88,7 +90,7 @@ export function AuditWizard({
     <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <form ref={formRef} action={action} className="min-w-0 space-y-5">
         <input type="hidden" name="auditId" value={auditId} />
-        <nav aria-label="Tahapan audit" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <nav aria-label={language === "en" ? "Audit steps" : "Tahapan audit"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[["Setup Audit", "Audit Setup"], ["Akses Masuk", "Entrance Access"], ["Sirkulasi & Sanitasi", "Circulation & Sanitation"], ["Informasi & Evakuasi", "Information & Evacuation"]].map(([label, english], index) => (
             <button key={label} type="button" onClick={() => setStage(index + 1)} aria-current={stage === index + 1 ? "step" : undefined} className={`rounded border px-3 py-2 text-left text-xs font-semibold sm:text-sm ${stage === index + 1 ? "border-blue-800 bg-blue-50 text-blue-950" : "border-gray-400 bg-white text-gray-700"}`}>
               <span className="block text-xs"><T id={`Tahap ${index + 1}`} en={`Step ${index + 1}`} /></span><T id={label} en={english} />
@@ -160,7 +162,7 @@ export function AuditWizard({
                       <div className="mt-3">
                         <label htmlFor={`photo-${indicator.id}`} className="block text-sm font-semibold"><T id="Foto bukti (opsional, JPG/PNG/WebP maks. 5 MB)" en="Evidence photo (optional, JPG/PNG/WebP max. 5 MB)" /></label>
                         <input id={`photo-${indicator.id}`} name={`photo_${indicator.id}`} type="file" accept="image/jpeg,image/png,image/webp" className="mt-1 block w-full text-sm" />
-                        {indicator.photo && <EvidenceImage src={indicator.photo} alt={`Foto bukti ${indicator.name}`} width={320} height={200} className="mt-2 max-h-40 w-auto rounded object-contain" />}
+                        {indicator.photo && <EvidenceImage src={indicator.photo} alt={{ id: `Foto bukti ${indicator.name}`, en: `Evidence photo ${localizeCampusText(indicator.name, "en")}` }} width={320} height={200} className="mt-2 max-h-40 w-auto rounded object-contain" />}
                       </div>
                     </li>
                   ))}
@@ -191,7 +193,7 @@ export function AuditWizard({
         </div>
       </form>
 
-      <aside aria-label="Ringkasan skor sementara" className="h-fit rounded-lg border border-gray-300 bg-gray-50 p-4 lg:sticky lg:top-4">
+      <aside aria-label={language === "en" ? "Provisional score summary" : "Ringkasan skor sementara"} className="h-fit rounded-lg border border-gray-300 bg-gray-50 p-4 lg:sticky lg:top-4">
         <h2 className="text-lg font-bold"><T id="Skor Real-Time" en="Live Scores" /></h2>
         <p className="mt-3 text-sm text-gray-700"><T id="Skor total sementara" en="Projected total score" /></p>
         <p className="text-3xl font-extrabold">{score === null ? "–" : score.toFixed(2)}<span className="text-sm font-semibold text-gray-600">/100</span></p>

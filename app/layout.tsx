@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "EduTrax",
-  description: "Platform audit & transparansi aksesibilitas infrastruktur fisik",
+  description: "Platform audit & transparansi aksesibilitas infrastruktur fisik | Physical infrastructure accessibility audit & transparency platform",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

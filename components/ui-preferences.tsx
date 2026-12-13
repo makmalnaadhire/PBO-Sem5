@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { formatDate } from "@/lib/labels";
-import { localizeCampusText, type UiLanguage } from "@/lib/localization";
+import { localizeCampusText, localizeKnownSentence, type UiLanguage } from "@/lib/localization";
 import { localizeMessage } from "@/lib/messages";
 
 export type Language = UiLanguage;
@@ -91,6 +91,12 @@ export function LocalizedText({ text }: { text: string }) {
 export function Msg({ text }: { text: string }) {
   const { language } = useUiPreferences();
   return localizeMessage(text, language);
+}
+
+/** Catatan temuan: hanya kalimat seed yang dikenal yang diterjemahkan; catatan auditor tetap utuh. */
+export function LocalizedNote({ text }: { text: string }) {
+  const { language } = useUiPreferences();
+  return localizeKnownSentence(text, language);
 }
 
 export function LocalizedDate({ date }: { date: Date | null | undefined }) {

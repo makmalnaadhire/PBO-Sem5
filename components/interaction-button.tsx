@@ -34,16 +34,7 @@ export function InteractionButton({
     );
   }
 
-  if (viewer.role !== "public_user") return null;
-
-  return (
-    <button
-      type="button"
-      disabled
-      title="Fitur ini akan aktif pada pembaruan berikutnya"
-      className={`${base} cursor-not-allowed border-gray-400 bg-gray-100 text-gray-600`}
-    >
-      {children}
-    </button>
-  );
+  // Pengguna yang sudah login dilayani komponen interaksi aslinya
+  // (ReportForm, ConfirmationButton, SavedInstitutionButton); tombol ini hanya Auth Gate untuk Guest.
+  return null;
 }

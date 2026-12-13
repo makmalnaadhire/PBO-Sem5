@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { pickLanguage, type Bilingual } from "@/lib/localization";
+import { useUiPreferences } from "./ui-preferences";
 
 const FALLBACK = "/images/seed/accessibility-audit.svg";
 
@@ -13,13 +15,14 @@ export function EvidenceImage({
   height = 420,
 }: {
   src: string | null | undefined;
-  alt: string;
+  alt: string | Bilingual;
   className?: string;
   width?: number;
   height?: number;
 }) {
   // Simpan hanya URL yang gagal dimuat; sumber gambar diturunkan saat render
   // sehingga perubahan prop `src` langsung terpakai tanpa effect.
+  const { language } = useUiPreferences();
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const wantedSrc = src || FALLBACK;
   const imageSrc = failedSrc === wantedSrc ? FALLBACK : wantedSrc;
@@ -27,7 +30,7 @@ export function EvidenceImage({
   return (
     <Image
       src={imageSrc}
-      alt={alt}
+      alt={typeof alt === "string" ? alt : pickLanguage(alt, language)}
       width={width}
       height={height}
       unoptimized

@@ -61,7 +61,8 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
         <Link href="/dashboard/auditor/audits/new" className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900"><T id="Buat Audit Baru" en="Create New Audit" /></Link>
       </div>
 
-      <section aria-label="Ringkasan audit" className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section aria-labelledby="audit-summary-label" className="mt-6 grid gap-4 sm:grid-cols-2">
+        <span id="audit-summary-label" className="sr-only"><T id="Ringkasan audit" en="Audit summary" /></span>
         <article className="rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
           <p className="text-sm font-semibold text-gray-700"><T id="Audit Draft" en="Draft Audits" /></p>
           <p className="mt-1 text-3xl font-extrabold">{draftCount}</p>
@@ -91,7 +92,7 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                     <p className="mt-1 text-sm text-gray-700"><LocalizedText text={audit.area_cakupan} /> · {audit.periode_audit}</p>
                   </div>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${audit.status_audit === "published" ? STATUS_STYLES.selesai : STATUS_STYLES.menunggu}`}>
-                    {audit.status_audit === "published" ? <T id="Terbit" en="Published" /> : "Draft"}
+                    {audit.status_audit === "published" ? <T id="Terbit" en="Published" /> : <T id="Draft" en="Draft" />}
                   </span>
                 </div>
                 <p className="mt-2 text-sm"><T id="Skor" en="Score" /> {formatScore(Number(audit.skor_total))}/100{audit.published_at && <> · <LocalizedDate date={audit.published_at} /></>}</p>
@@ -127,7 +128,7 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
             {reports.map((report) => (
               <li key={report.id_report} className="grid gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm md:grid-cols-[15rem_1fr]">
                 <div className="overflow-hidden rounded bg-gray-100">
-                  <EvidenceImage src={report.foto_bukti_url} alt={`Foto bukti: ${report.judul_kendala}`} width={480} height={320} className="h-48 w-full object-cover" />
+                  <EvidenceImage src={report.foto_bukti_url} alt={{ id: `Foto bukti: ${report.judul_kendala}`, en: `Evidence photo: ${report.judul_kendala}` }} width={480} height={320} className="h-48 w-full object-cover" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-2">

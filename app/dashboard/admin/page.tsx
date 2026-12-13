@@ -64,13 +64,15 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
         <p className="text-sm text-gray-700"><T id="Masuk sebagai" en="Signed in as" /> <strong>{user.nama}</strong></p>
       </header>
 
-      <section aria-label="Ringkasan administrasi" className="mt-6 grid gap-3 sm:grid-cols-3">
+      <section aria-labelledby="admin-summary-label" className="mt-6 grid gap-3 sm:grid-cols-3">
+        <span id="admin-summary-label" className="sr-only"><T id="Ringkasan administrasi" en="Administration summary" /></span>
         <SummaryCard label="Gedung aktif" en="Active buildings" value={buildingCount} />
         <SummaryCard label="Auditor menunggu persetujuan" en="Auditors pending approval" value={pendingAuditorCount} />
         <SummaryCard label="Laporan terbuka" en="Open reports" value={openReportCount} />
       </section>
 
-      <nav aria-label="Bagian administrasi" className="mt-7 flex flex-wrap gap-2 border-b border-gray-400 pb-3">
+      <nav aria-labelledby="admin-sections-label" className="mt-7 flex flex-wrap gap-2 border-b border-gray-400 pb-3">
+        <span id="admin-sections-label" className="sr-only"><T id="Bagian administrasi" en="Administration sections" /></span>
         {TABS.map((item) => (
           <Link key={item} href={`/dashboard/admin?tab=${item}`} aria-current={tab === item ? "page" : undefined} className={`rounded border px-3 py-2 text-sm font-semibold ${tab === item ? "border-blue-800 bg-blue-50 text-blue-950" : "border-gray-500 hover:bg-gray-100"}`}>
             <T id={TAB_LABELS[item].id} en={TAB_LABELS[item].en} />
@@ -145,7 +147,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
           <h2 id="reports-title" className="text-2xl font-bold"><T id="Moderasi Laporan Publik" en="Public Report Moderation" /></h2>
           <p className="mt-1 text-sm text-gray-700"><T id="Arsipkan laporan spam atau pulihkan laporan yang diarsipkan. Pemulihan mengembalikan status ke Menunggu Tinjauan." en="Archive spam reports or restore archived reports. Restored reports return to Pending Review." /></p>
           {reports.length ? <ul className="mt-4 space-y-3">{reports.map((report) => <li key={report.id_report} className="grid gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm md:grid-cols-[10rem_1fr_auto]">
-            <EvidenceImage src={report.foto_bukti_url} alt={`Foto bukti ${report.judul_kendala}`} width={320} height={220} className="h-36 w-full rounded object-cover" />
+            <EvidenceImage src={report.foto_bukti_url} alt={{ id: `Foto bukti: ${report.judul_kendala}`, en: `Evidence photo: ${report.judul_kendala}` }} width={320} height={220} className="h-36 w-full rounded object-cover" />
             <div><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{report.judul_kendala}</h3><span className="rounded-full border px-2 py-0.5 text-xs font-bold"><T id={REPORT_STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} /></span></div><p className="mt-1 text-sm text-gray-700"><Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">{report.institution.nama_institusi}</Link> · <LocalizedText text={report.zone.nama_zona} /></p><p className="mt-1 text-xs text-gray-600"><LocalizedDate date={report.created_at} /> · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /> · <LocalizedText text={report.detail_lokasi} /></p><p className="mt-2 text-sm">{report.deskripsi}</p>{report.alasan_tolak && <p className="mt-2 text-sm text-red-900">{report.alasan_tolak}</p>}</div>
             <div className="self-center"><ReportModeration id={report.id_report} archived={report.status_laporan === "arsip"} /></div>
           </li>)}</ul> : <p className="mt-4 rounded border border-dashed p-6 text-gray-700"><T id="Belum ada laporan publik." en="No public reports yet." /></p>}

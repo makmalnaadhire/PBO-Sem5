@@ -23,7 +23,8 @@ export async function AuthNav() {
   }
 
   return (
-    <nav aria-label="Navigasi akun" className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+    <nav aria-labelledby="account-nav-label" className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+      <span id="account-nav-label" className="sr-only"><T id="Navigasi akun" en="Account navigation" /></span>
       {user.role === "public_user" && (
         <>
           <Link href="/saved" className={navLink}>

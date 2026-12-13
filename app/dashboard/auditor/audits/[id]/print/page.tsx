@@ -6,7 +6,7 @@ import { PrintButton } from "@/components/print-button";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { COMPLIANCE_LABEL, COMPLIANCE_LABEL_EN, formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN } from "@/lib/labels";
-import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
+import { LocalizedDate, LocalizedNote, LocalizedText, T } from "@/components/ui-preferences";
 import { complianceFor } from "@/lib/scoring";
 
 type Params = Promise<{ id: string }>;
@@ -66,8 +66,8 @@ async function PrintableAudit({ params }: { params: Params }) {
                   <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${RESPONSE_CLASS[response.status_nilai]}`}><T id={RESPONSE_LABEL[response.status_nilai]} en={RESPONSE_LABEL_EN[response.status_nilai]} /></span>
                 </div>
                 <p className="mt-1 text-sm"><T id="Skor item" en="Item score" />: {formatScore(Number(response.skor_item))} · <T id="Bobot indikator" en="Indicator weight" />: {formatScore(Number(response.indicator.bobot_indikator))}%</p>
-                {response.catatan_temuan && <p className="mt-2 text-sm"><T id="Catatan:" en="Note:" /> {response.catatan_temuan}</p>}
-                {response.foto_bukti_url && <EvidenceImage src={response.foto_bukti_url} alt={`Bukti ${response.indicator.nama_indikator}`} width={480} height={320} className="mt-2 max-h-56 w-auto rounded object-contain" />}
+                {response.catatan_temuan && <p className="mt-2 text-sm"><T id="Catatan:" en="Note:" /> <LocalizedNote text={response.catatan_temuan} /></p>}
+                {response.foto_bukti_url && <EvidenceImage src={response.foto_bukti_url} alt={{ id: `Foto bukti ${response.indicator.nama_indikator}`, en: `Evidence photo ${response.indicator.nama_indikator}` }} width={480} height={320} className="mt-2 max-h-56 w-auto rounded object-contain" />}
               </li>
             ))}
           </ul>

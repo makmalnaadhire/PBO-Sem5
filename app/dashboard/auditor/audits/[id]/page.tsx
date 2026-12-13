@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuditWizard } from "@/components/audit-wizard";
+import { T } from "@/components/ui-preferences";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 
@@ -37,8 +38,8 @@ async function AuditEditor({ params }: { params: Params }) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← Workspace auditor</Link>
-      <p className="mt-4 text-sm text-gray-600">Audit #{audit.id_audit} · {audit.status_audit === "draft" ? "Draft" : "Published"}</p>
+      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← <T id="Workspace auditor" en="Auditor workspace" /></Link>
+      <p className="mt-4 text-sm text-gray-600">Audit #{audit.id_audit} · {audit.status_audit === "draft" ? <T id="Draft" en="Draft" /> : <T id="Terbit" en="Published" />}</p>
       <AuditWizard
         auditId={audit.id_audit}
         institutionId={audit.institution.id_institution}
@@ -87,5 +88,5 @@ async function AuditEditor({ params }: { params: Params }) {
 }
 
 export default function AuditPage({ params }: PageProps<"/dashboard/auditor/audits/[id]">) {
-  return <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8"><p role="status">Memuat sesi audit...</p></main>}><AuditEditor params={params as Params} /></Suspense>;
+  return <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8"><p role="status"><T id="Memuat sesi audit..." en="Loading audit session..." /></p></main>}><AuditEditor params={params as Params} /></Suspense>;
 }

@@ -4,7 +4,7 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
-import { REPORT_STATUS_LABEL_EN } from "@/lib/labels";
+import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN } from "@/lib/labels";
 
 const STATUS_STYLE: Record<string, string> = {
   menunggu: "border-gray-500 bg-gray-100 text-gray-900",
@@ -13,15 +13,6 @@ const STATUS_STYLE: Record<string, string> = {
   selesai: "border-green-800 bg-green-100 text-green-900",
   ditolak: "border-red-800 bg-red-100 text-red-900",
   arsip: "border-gray-600 bg-gray-200 text-gray-900",
-};
-
-const STATUS_LABEL: Record<string, string> = {
-  menunggu: "Menunggu Tinjauan",
-  ditinjau: "Ditinjau Auditor",
-  terjadwal: "Masuk Jadwal Audit",
-  selesai: "Selesai",
-  ditolak: "Ditolak",
-  arsip: "Diarsipkan",
 };
 
 async function ReportHistory() {
@@ -50,7 +41,7 @@ async function ReportHistory() {
               <div className="relative aspect-[3/2] overflow-hidden rounded bg-gray-100">
                 <EvidenceImage
                   src={report.foto_bukti_url}
-                  alt={`Foto bukti: ${report.judul_kendala}`}
+                  alt={{ id: `Foto bukti: ${report.judul_kendala}`, en: `Evidence photo: ${report.judul_kendala}` }}
                   width={320}
                   height={210}
                   className="h-full w-full object-cover"
@@ -60,7 +51,7 @@ async function ReportHistory() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-lg font-bold">{report.judul_kendala}</h2>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[report.status_laporan]}`}>
-                    <T id={STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} />
+                    <T id={REPORT_STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} />
                   </span>
                 </div>
                 <p className="mt-1 text-sm">

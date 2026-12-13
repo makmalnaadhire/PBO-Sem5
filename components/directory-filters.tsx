@@ -14,7 +14,7 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
   const active = !!(filters.q || filters.jenis || filters.status || filters.fasilitas.length);
 
   return (
-    <form method="get" action="/" role="search" aria-label="Cari dan filter institusi" className="space-y-4">
+    <form method="get" action="/" role="search" aria-label={language === "en" ? "Search and filter campus buildings" : "Cari dan filter gedung kampus"} className="space-y-4">
       <div>
         <label htmlFor="q" className="block text-sm font-semibold">
           <T id="Cari nama gedung, kategori, lantai, atau area" en="Search building, category, floor, or area" />

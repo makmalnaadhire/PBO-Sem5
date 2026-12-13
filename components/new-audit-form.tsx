@@ -38,7 +38,7 @@ export function NewAuditForm({
         </div>
         <div>
           <label htmlFor="audit-period" className="block text-sm font-semibold"><T id="Periode audit" en="Audit period" /></label>
-          <input id="audit-period" name="period" required maxLength={50} defaultValue={`${new Date().getFullYear()}-S1`} placeholder="Contoh: 2026-S1" className="mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2" />
+          <input id="audit-period" name="period" required maxLength={50} defaultValue={`${new Date().getFullYear()}-S1`} placeholder={language === "en" ? "Example: 2026-S1" : "Contoh: 2026-S1"} className="mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2" />
           {state.fieldErrors?.period && <p className="mt-1 text-sm text-red-800"><Msg text={state.fieldErrors.period} /></p>}
         </div>
       </div>
