@@ -4,8 +4,8 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { ReportReviewForm } from "@/components/report-review-form";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { formatDate, formatScore, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
-import { T } from "@/components/ui-preferences";
+import { formatScore, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const REPORT_STATUSES = ["menunggu", "ditinjau", "terjadwal", "selesai", "ditolak", "arsip"] as const;
@@ -88,13 +88,13 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-bold">{audit.institution.nama_institusi}</h3>
-                    <p className="mt-1 text-sm text-gray-700">{audit.area_cakupan} · {audit.periode_audit}</p>
+                    <p className="mt-1 text-sm text-gray-700"><LocalizedText text={audit.area_cakupan} /> · {audit.periode_audit}</p>
                   </div>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${audit.status_audit === "published" ? STATUS_STYLES.selesai : STATUS_STYLES.menunggu}`}>
                     {audit.status_audit === "published" ? <T id="Terbit" en="Published" /> : "Draft"}
                   </span>
                 </div>
-                <p className="mt-2 text-sm"><T id="Skor" en="Score" /> {formatScore(Number(audit.skor_total))}/100{audit.published_at && ` · ${formatDate(audit.published_at)}`}</p>
+                <p className="mt-2 text-sm"><T id="Skor" en="Score" /> {formatScore(Number(audit.skor_total))}/100{audit.published_at && <> · <LocalizedDate date={audit.published_at} /></>}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50">{audit.status_audit === "draft" ? <T id="Lanjutkan Draft" en="Resume Draft" /> : <T id="Lihat Audit" en="View Audit" />}</Link>
                   {audit.status_audit === "published" && <Link href={`/dashboard/auditor/audits/${audit.id_audit}/export/csv`} className="rounded border border-gray-600 px-3 py-1.5 text-sm font-semibold hover:bg-gray-100"><T id="Unduh CSV" en="Download CSV" /></Link>}
@@ -140,10 +140,10 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                     <Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">{report.institution.nama_institusi}</Link>
                     {" · "}<T id={TYPE_LABEL[report.institution.jenis_institusi]} en={TYPE_LABEL_EN[report.institution.jenis_institusi]} />
                   </p>
-                  <p className="mt-1 text-sm text-gray-700">{report.zone.nama_zona} · {report.detail_lokasi}</p>
-                  <p className="mt-1 text-xs text-gray-600">{formatDate(report.created_at)} · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /></p>
+                  <p className="mt-1 text-sm text-gray-700"><LocalizedText text={report.zone.nama_zona} /> · <LocalizedText text={report.detail_lokasi} /></p>
+                  <p className="mt-1 text-xs text-gray-600"><LocalizedDate date={report.created_at} /> · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /></p>
                   <p className="mt-3 text-sm">{report.deskripsi}</p>
-                  {report.id_audit && <p className="mt-2 text-sm">Tertaut ke <Link className="font-semibold text-blue-800 underline" href={`/dashboard/auditor/audits/${report.id_audit}`}>Audit #{report.id_audit}</Link></p>}
+                  {report.id_audit && <p className="mt-2 text-sm"><T id="Tertaut ke" en="Linked to" /> <Link className="font-semibold text-blue-800 underline" href={`/dashboard/auditor/audits/${report.id_audit}`}>Audit #{report.id_audit}</Link></p>}
                   {["menunggu", "ditinjau", "terjadwal"].includes(report.status_laporan) && <ReportReviewForm reportId={report.id_report} currentStatus={report.status_laporan} />}
                   {report.status_laporan === "ditolak" && report.alasan_tolak && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-900"><T id="Alasan:" en="Reason:" /> {report.alasan_tolak}</p>}
                 </div>

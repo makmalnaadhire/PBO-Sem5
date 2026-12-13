@@ -5,7 +5,8 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { T } from "@/components/ui-preferences";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { formatDate, REPORT_STATUS_LABEL, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { LocalizedDate, LocalizedText } from "@/components/ui-preferences";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const TABS = ["buildings", "checklist", "auditors", "reports"] as const;
@@ -87,7 +88,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
             {buildings.map((building) => (
               <li key={building.id_institution} className={`rounded-lg border p-4 shadow-sm ${building.status_aktif ? "border-gray-300 bg-white" : "border-gray-400 bg-gray-100"}`}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div><h3 className="font-bold">{building.nama_institusi}</h3><p className="text-sm text-gray-700">{TYPE_LABEL[building.jenis_institusi]} · {TYPE_LABEL_EN[building.jenis_institusi]} · {building.lokasi_wilayah}</p></div>
+                  <div><h3 className="font-bold">{building.nama_institusi}</h3><p className="text-sm text-gray-700"><T id={TYPE_LABEL[building.jenis_institusi]} en={TYPE_LABEL_EN[building.jenis_institusi]} /> · <LocalizedText text={building.lokasi_wilayah} /></p></div>
                   <span className="rounded-full border px-2.5 py-1 text-xs font-bold">{building.status_aktif ? <T id="Aktif" en="Active" /> : <T id="Nonaktif" en="Inactive" />}</span>
                 </div>
                 <CampusBuildingForm building={{ id: building.id_institution, name: building.nama_institusi, type: building.jenis_institusi, location: building.lokasi_wilayah, address: building.alamat_lengkap }} />
@@ -109,7 +110,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
             <div className="mt-4 space-y-5">
               {zones.map((zone) => (
                 <div key={zone.id_zone} className="rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
-                  <h4 className="mb-3 font-bold">{zone.nama_zona} · {zone.indicators.length} indikator</h4>
+                  <h4 className="mb-3 font-bold"><LocalizedText text={zone.nama_zona} /> · {zone.indicators.length} <T id="indikator" en="indicators" /></h4>
                   <ul className="space-y-3">
                     {zone.indicators.map((indicator) => (
                       <li key={indicator.id_indicator} className="grid gap-2 md:grid-cols-[1fr_auto]">
@@ -132,7 +133,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
           {auditors.length ? <ul className="mt-4 space-y-3">{auditors.map((auditor) => {
             const credentialUrl = validCredentialUrl(auditor.kredensial_url);
             return <li key={auditor.id_user} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
-              <div><h3 className="font-bold">{auditor.nama}</h3><p className="text-sm text-gray-700">{auditor.email} · {auditor.status_akun}</p>{credentialUrl ? <a href={credentialUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-blue-800 underline"><T id="Lihat kredensial" en="View credentials" /></a> : <p className="text-sm text-gray-600"><T id="Kredensial tidak tersedia" en="Credentials unavailable" /></p>}</div>
+              <div><h3 className="font-bold">{auditor.nama}</h3><p className="text-sm text-gray-700">{auditor.email} · {auditor.status_akun === "pending" ? <T id="menunggu" en="pending" /> : auditor.status_akun === "active" ? <T id="aktif" en="active" /> : <T id="ditolak" en="rejected" />}</p>{credentialUrl ? <a href={credentialUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-blue-800 underline"><T id="Lihat kredensial" en="View credentials" /></a> : <p className="text-sm text-gray-600"><T id="Kredensial tidak tersedia" en="Credentials unavailable" /></p>}</div>
               {auditor.status_akun === "pending" ? <div className="flex gap-2"><AuditorDecision id={auditor.id_user} status="active" /><AuditorDecision id={auditor.id_user} status="rejected" /></div> : <span className="rounded-full border px-3 py-1 text-sm font-semibold">{auditor.status_akun}</span>}
             </li>;
           })}</ul> : <p className="mt-4 rounded border border-dashed p-6 text-gray-700"><T id="Belum ada akun auditor." en="No auditor accounts yet." /></p>}
@@ -145,7 +146,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
           <p className="mt-1 text-sm text-gray-700"><T id="Arsipkan laporan spam atau pulihkan laporan yang diarsipkan. Pemulihan mengembalikan status ke Menunggu Tinjauan." en="Archive spam reports or restore archived reports. Restored reports return to Pending Review." /></p>
           {reports.length ? <ul className="mt-4 space-y-3">{reports.map((report) => <li key={report.id_report} className="grid gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm md:grid-cols-[10rem_1fr_auto]">
             <EvidenceImage src={report.foto_bukti_url} alt={`Foto bukti ${report.judul_kendala}`} width={320} height={220} className="h-36 w-full rounded object-cover" />
-            <div><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{report.judul_kendala}</h3><span className="rounded-full border px-2 py-0.5 text-xs font-bold">{REPORT_STATUS_LABEL[report.status_laporan]}</span></div><p className="mt-1 text-sm text-gray-700"><Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">{report.institution.nama_institusi}</Link> · {report.zone.nama_zona}</p><p className="mt-1 text-xs text-gray-600">{formatDate(report.created_at)} · {report._count.confirmations} konfirmasi · {report.detail_lokasi}</p><p className="mt-2 text-sm">{report.deskripsi}</p>{report.alasan_tolak && <p className="mt-2 text-sm text-red-900">{report.alasan_tolak}</p>}</div>
+            <div><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{report.judul_kendala}</h3><span className="rounded-full border px-2 py-0.5 text-xs font-bold"><T id={REPORT_STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} /></span></div><p className="mt-1 text-sm text-gray-700"><Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">{report.institution.nama_institusi}</Link> · <LocalizedText text={report.zone.nama_zona} /></p><p className="mt-1 text-xs text-gray-600"><LocalizedDate date={report.created_at} /> · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /> · <LocalizedText text={report.detail_lokasi} /></p><p className="mt-2 text-sm">{report.deskripsi}</p>{report.alasan_tolak && <p className="mt-2 text-sm text-red-900">{report.alasan_tolak}</p>}</div>
             <div className="self-center"><ReportModeration id={report.id_report} archived={report.status_laporan === "arsip"} /></div>
           </li>)}</ul> : <p className="mt-4 rounded border border-dashed p-6 text-gray-700"><T id="Belum ada laporan publik." en="No public reports yet." /></p>}
         </section>

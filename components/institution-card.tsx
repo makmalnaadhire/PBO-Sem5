@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { FACILITIES } from "@/lib/facilities";
 import type { DirectoryItem } from "@/lib/institutions";
-import { formatDate, formatScore, TYPE_LABEL } from "@/lib/labels";
+import { formatScore, TYPE_LABEL } from "@/lib/labels";
 import { ComplianceBadge, ScoreBar } from "./compliance";
 import { InteractionButton } from "./interaction-button";
 import { SavedInstitutionButton } from "./saved-institution-button";
 import type { Viewer } from "./interaction-button";
 import { TYPE_LABEL_EN } from "@/lib/labels";
-import { T } from "./ui-preferences";
+import { LocalizedDate, LocalizedText, T } from "./ui-preferences";
 
 export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer: Viewer }) {
   const facilityLabels = FACILITIES.filter((f) => item.fasilitas.includes(f.key));
@@ -22,7 +22,7 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
               {item.nama}
             </Link>
           </h3>
-          <p className="text-sm text-gray-700">{item.wilayah}</p>
+          <p className="text-sm text-gray-700"><LocalizedText text={item.wilayah} /></p>
         </div>
         <ComplianceBadge status={item.status} audited={item.audited} />
       </div>
@@ -38,7 +38,7 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
               </span>
             </div>
             <ScoreBar score={item.skor} label={`Skor kepatuhan ${item.nama}`} />
-            <p className="mt-1 text-xs text-gray-600"><T id="Audit terakhir:" en="Last audit:" /> {formatDate(item.auditTerakhir)}</p>
+            <p className="mt-1 text-xs text-gray-600"><T id="Audit terakhir:" en="Last audit:" /> <LocalizedDate date={item.auditTerakhir} /></p>
           </>
         ) : (
           <p className="rounded bg-gray-100 px-3 py-2 text-sm text-gray-700"><T id="Belum ada audit resmi." en="No official audit yet." /></p>
@@ -49,7 +49,7 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Fasilitas yang memenuhi standar">
           {facilityLabels.map((f) => (
             <li key={f.key} className="rounded border border-gray-400 px-2 py-0.5 text-xs text-gray-800">
-              {f.label}
+              <T id={f.label} en={f.labelEn} />
             </li>
           ))}
         </ul>

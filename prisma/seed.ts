@@ -71,28 +71,28 @@ const INDICATOR_NAMES = ZONES.flatMap((zone) => zone.indicators.map(([name]) => 
 
 const INSTITUTIONS = [
   {
-    nama_institusi: "Gedung Putih (Main Office & FIKOM)",
+    nama_institusi: "FIKOM",
     jenis_institusi: "sekolah",
-    lokasi_wilayah: "4 Lantai · Tanpa Lift (Tangga)",
-    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung 4 lantai; akses vertikal hanya tangga.",
+    lokasi_wilayah: "4 Lantai · Main Office · Tanpa Lift (Tangga)",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. FIKOM (Main Office) memiliki 4 lantai; akses vertikal hanya melalui tangga.",
   },
   {
-    nama_institusi: "Gedung FEB",
+    nama_institusi: "FEB",
     jenis_institusi: "kampus",
     lokasi_wilayah: "2 Lantai · Tanpa Lift (Tangga)",
-    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung FEB 2 lantai; akses vertikal hanya tangga.",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. FEB memiliki 2 lantai; akses vertikal hanya melalui tangga.",
   },
   {
-    nama_institusi: "Gedung ChengHo",
+    nama_institusi: "ChengHo",
     jenis_institusi: "pelatihan",
     lokasi_wilayah: "3 Lantai (2 Utama) · Tanpa Lift",
     alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Dua lantai utama aktif; lantai 3 berupa lantai kosong tanpa fasilitas.",
   },
   {
-    nama_institusi: "Gedung Teknik",
+    nama_institusi: "Teknik",
     jenis_institusi: "kampus",
     lokasi_wilayah: "3 Lantai · Tanpa Lift (Tangga)",
-    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Gedung Teknik 3 lantai; akses vertikal hanya tangga.",
+    alamat_lengkap: "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan. Teknik memiliki 3 lantai; akses vertikal hanya melalui tangga.",
   },
 ] as const;
 
@@ -174,7 +174,7 @@ async function main() {
     ["memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "tidak_memenuhi", "sebagian", "sebagian", "na", "na", "na", "memenuhi", "na", "sebagian", "memenuhi"],
   ];
   const recommendations = [
-    "Karena Gedung Putih memiliki empat lantai tanpa lift, prioritaskan layanan dan kelas FIKOM yang aksesibel di lantai dasar. Pasang informasi layanan lantai dasar, perbaiki handrail pada seluruh tangga, dan tingkatkan akses ramp di pintu masuk.",
+    "Karena FIKOM memiliki empat lantai tanpa lift, prioritaskan layanan dan kelas yang aksesibel di lantai dasar. Pasang informasi layanan lantai dasar, perbaiki handrail pada seluruh tangga, dan tingkatkan akses ramp di pintu masuk.",
     "Tempatkan layanan akademik FEB yang dapat diakses di lantai dasar, lengkapi handrail di kedua sisi tangga, dan benahi ramp masuk serta penanda arah menuju layanan prioritas.",
     "Batasi cakupan audit pada dua lantai utama yang aktif. Lantai 3 kosong dan tidak dihitung sebagai area layanan. Sediakan layanan lantai dasar, perbaiki handrail, dan pastikan jalur evakuasi serta penandanya jelas.",
   ];
@@ -193,7 +193,7 @@ async function main() {
       data: {
         id_institution: institution.id_institution,
         id_auditor: auditor.id_user,
-        area_cakupan: instIndex === 2 ? "Gedung ChengHo, dua lantai utama aktif" : `Seluruh area aktif ${institution.nama_institusi}`,
+        area_cakupan: instIndex === 2 ? "ChengHo, dua lantai utama aktif" : `Seluruh area aktif ${institution.nama_institusi}`,
         periode_audit: "2026-S1",
         skor_total: skor,
         status_audit: "published",
@@ -225,10 +225,10 @@ async function main() {
   }
 
   const reports = [
-    { inst: 0, zone: 1, judul: "Ruang FIKOM di lantai atas tidak memiliki akses lift", lokasi: "Gedung Putih, lantai 2–4", status: "ditinjau" as const },
-    { inst: 1, zone: 2, judul: "Jalur toilet dan akses masuk perlu diperbaiki", lokasi: "Gedung FEB, pintu masuk dan lantai dasar", status: "terjadwal" as const },
-    { inst: 2, zone: 3, judul: "Penanda jalur evakuasi kurang terlihat", lokasi: "Gedung ChengHo, lantai 2", status: "ditinjau" as const },
-    { inst: 3, zone: 1, judul: "Handrail tangga belum menerus di semua lantai", lokasi: "Gedung Teknik, lantai 1–3", status: "menunggu" as const },
+    { inst: 0, zone: 1, judul: "Ruang FIKOM di lantai atas tidak memiliki akses lift", lokasi: "FIKOM, lantai 2–4", status: "ditinjau" as const },
+    { inst: 1, zone: 2, judul: "Jalur toilet dan akses masuk perlu diperbaiki", lokasi: "FEB, pintu masuk dan lantai dasar", status: "terjadwal" as const },
+    { inst: 2, zone: 3, judul: "Penanda jalur evakuasi kurang terlihat", lokasi: "ChengHo, lantai 2", status: "ditinjau" as const },
+    { inst: 3, zone: 1, judul: "Handrail tangga belum menerus di semua lantai", lokasi: "Teknik, lantai 1–3", status: "menunggu" as const },
   ];
   const created = [];
   for (const r of reports) {

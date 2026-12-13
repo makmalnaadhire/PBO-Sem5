@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { formatDate } from "@/lib/labels";
+import { localizeCampusText, type UiLanguage } from "@/lib/localization";
 
-export type Language = "id" | "en";
+export type Language = UiLanguage;
 type UiPreferences = { language: Language; highContrast: boolean; setLanguage: (language: Language) => void; setHighContrast: (enabled: boolean) => void };
 const UiContext = createContext<UiPreferences | null>(null);
 
@@ -40,6 +42,16 @@ export function useUiPreferences() {
 export function T({ id, en }: { id: string; en: string }) {
   const { language } = useUiPreferences();
   return language === "en" ? en : id;
+}
+
+export function LocalizedText({ text }: { text: string }) {
+  const { language } = useUiPreferences();
+  return localizeCampusText(text, language);
+}
+
+export function LocalizedDate({ date }: { date: Date | null | undefined }) {
+  const { language } = useUiPreferences();
+  return formatDate(date, language);
 }
 
 export function UiControls() {

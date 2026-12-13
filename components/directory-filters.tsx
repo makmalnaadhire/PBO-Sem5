@@ -1,13 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { FACILITIES } from "@/lib/facilities";
 import type { DirectoryFilters } from "@/lib/institutions";
 import { COMPLIANCE_LABEL, COMPLIANCE_VALUES, INSTITUTION_TYPES, TYPE_LABEL } from "@/lib/labels";
 import { COMPLIANCE_LABEL_EN, TYPE_LABEL_EN } from "@/lib/labels";
-import { T } from "./ui-preferences";
+import { T, useUiPreferences } from "./ui-preferences";
 
 const field = "mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2 text-sm";
 
 export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters }) {
+  const { language } = useUiPreferences();
   const active = !!(filters.q || filters.jenis || filters.status || filters.fasilitas.length);
 
   return (
@@ -21,7 +24,7 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
           name="q"
           type="search"
           defaultValue={filters.q}
-          placeholder="Contoh: Gedung Putih, FIKOM, FEB, Teknik, ChengHo"
+          placeholder={language === "en" ? "Example: FIKOM, FEB, ChengHo, Teknik" : "Contoh: FIKOM, FEB, ChengHo, Teknik"}
           className={field}
         />
       </div>
@@ -67,7 +70,7 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
                 defaultChecked={filters.fasilitas.includes(f.key)}
                 className="size-4"
               />
-              {f.label}
+              {language === "en" ? f.labelEn : f.label}
             </label>
           ))}
         </div>

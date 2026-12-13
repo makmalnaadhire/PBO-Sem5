@@ -10,9 +10,9 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { getCurrentUser } from "@/lib/dal";
 import { FACILITIES } from "@/lib/facilities";
 import { getInstitutionDetail } from "@/lib/institutions";
-import { formatDate, formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { formatScore, RESPONSE_CLASS, RESPONSE_LABEL, RESPONSE_LABEL_EN, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
 import { complianceFor } from "@/lib/scoring";
-import { T } from "@/components/ui-preferences";
+import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
 
 type Params = Promise<{ id: string }>;
 
@@ -44,8 +44,8 @@ async function Detail({ params }: { params: Params }) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-600"><T id={TYPE_LABEL[data.jenis]} en={TYPE_LABEL_EN[data.jenis]} /></p>
             <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{data.nama}</h1>
-            <p className="mt-1 text-gray-800">{data.wilayah}</p>
-            <p className="text-sm text-gray-700">{data.alamat}</p>
+            <p className="mt-1 text-gray-800"><LocalizedText text={data.wilayah} /></p>
+            <p className="text-sm text-gray-700"><LocalizedText text={data.alamat} /></p>
           </div>
           <div className="flex flex-wrap gap-2">
             {user?.role === "public_user" ? (
@@ -106,27 +106,27 @@ async function Detail({ params }: { params: Params }) {
 
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <dt className="font-semibold text-gray-600">Audit terakhir</dt>
-                <dd>{formatDate(data.audit.publishedAt)}</dd>
+                <dt className="font-semibold text-gray-600"><T id="Audit terakhir" en="Last audit" /></dt>
+                <dd><LocalizedDate date={data.audit.publishedAt} /></dd>
               </div>
               <div>
-                <dt className="font-semibold text-gray-600">Periode</dt>
+                <dt className="font-semibold text-gray-600"><T id="Periode" en="Period" /></dt>
                 <dd>{data.audit.periode}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-gray-600">Cakupan area</dt>
+                <dt className="font-semibold text-gray-600"><T id="Cakupan area" en="Area covered" /></dt>
                 <dd>{data.audit.area}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-gray-600">Auditor</dt>
+                <dt className="font-semibold text-gray-600"><T id="Auditor" en="Auditor" /></dt>
                 <dd>{data.audit.auditor}</dd>
               </div>
             </dl>
 
             {data.audit.rekomendasi && (
               <div className="mt-4 rounded border-l-4 border-blue-800 bg-blue-50 p-3 text-sm">
-                <p className="font-semibold">Rekomendasi auditor</p>
-                <p className="mt-1">{data.audit.rekomendasi}</p>
+                <p className="font-semibold"><T id="Rekomendasi auditor" en="Auditor recommendations" /></p>
+                <p className="mt-1"><LocalizedText text={data.audit.rekomendasi} /></p>
               </div>
             )}
           </>
@@ -146,13 +146,13 @@ async function Detail({ params }: { params: Params }) {
             {data.zones.map((zone) => (
               <article key={zone.id} className="rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-bold">{zone.nama}</h3>
+                <h3 className="font-bold"><LocalizedText text={zone.nama} /></h3>
                   <p className="text-xl font-extrabold">
                     {zone.skor === null ? "-" : formatScore(zone.skor)}
                     {zone.skor !== null && <span className="text-xs font-semibold text-gray-600">/100</span>}
                   </p>
                 </div>
-                <p className="text-xs text-gray-600">Bobot zona {formatScore(zone.bobot)}%</p>
+                <p className="text-xs text-gray-600"><T id="Bobot zona" en="Zone weight" /> {formatScore(zone.bobot)}%</p>
                 {zone.skor !== null && (
                   <div className="mt-2">
                     <ScoreBar score={zone.skor} label={`Skor zona ${zone.nama}`} />
@@ -162,7 +162,7 @@ async function Detail({ params }: { params: Params }) {
                   {zone.items.map((item) => (
                     <li key={item.id}>
                       <div className="flex items-start justify-between gap-2">
-                        <span>{item.nama}</span>
+                        <span><LocalizedText text={item.nama} /></span>
                         <span
                           className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-bold ${RESPONSE_CLASS[item.status]}`}
                         >
@@ -170,7 +170,7 @@ async function Detail({ params }: { params: Params }) {
                         </span>
                       </div>
                       {item.catatan && item.status !== "memenuhi" && (
-                        <p className="mt-0.5 text-xs text-gray-600">Catatan: {item.catatan}</p>
+                        <p className="mt-0.5 text-xs text-gray-600"><T id="Catatan:" en="Note:" /> {item.catatan}</p>
                       )}
                     </li>
                   ))}
@@ -193,7 +193,7 @@ async function Detail({ params }: { params: Params }) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {fasilitas.map((f) => (
                 <li key={f.key} className="rounded border border-green-800 bg-green-100 px-3 py-1 text-sm font-semibold text-green-900">
-                  {f.label}
+                  <T id={f.label} en={f.labelEn} />
                 </li>
               ))}
             </ul>
@@ -229,7 +229,7 @@ async function Detail({ params }: { params: Params }) {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-gray-600">
-                  {r.zona} &middot; {r.lokasi} &middot; {formatDate(r.tanggal)}
+                  <LocalizedText text={r.zona} /> &middot; <LocalizedText text={r.lokasi} /> &middot; <LocalizedDate date={r.tanggal} />
                 </p>
                 <p className="mt-2 text-sm">{r.deskripsi}</p>
                 <EvidenceImage
@@ -243,9 +243,9 @@ async function Detail({ params }: { params: Params }) {
                   {!user ? (
                     <>
                       <InteractionButton viewer={viewer} callbackUrl={`${path}#laporan-${r.id}`}>
-                        Konfirmasi / Saya Juga Mengalami
+                        <T id="Konfirmasi / Saya Juga Mengalami" en="Confirm / I Experienced This Too" />
                       </InteractionButton>
-                      <p className="text-sm font-semibold">{r.konfirmasi} konfirmasi</p>
+                      <p className="text-sm font-semibold">{r.konfirmasi} <T id="konfirmasi" en="confirmations" /></p>
                     </>
                   ) : user.role === "public_user" && r.idPelapor !== user.id ? (
                     <ConfirmationButton
@@ -255,7 +255,7 @@ async function Detail({ params }: { params: Params }) {
                     />
                   ) : (
                     <p className="text-sm font-semibold">
-                      {r.idPelapor === user.id ? "Laporan Anda" : "Konfirmasi"} · {r.konfirmasi} konfirmasi
+                      {r.idPelapor === user.id ? <T id="Laporan Anda" en="Your report" /> : <T id="Konfirmasi" en="Confirmation" />} · {r.konfirmasi} <T id="konfirmasi" en="confirmations" />
                     </p>
                   )}
                 </div>

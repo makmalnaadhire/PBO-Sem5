@@ -6,7 +6,8 @@ import { saveAudit, type AuditActionState } from "@/app/actions/audits";
 import { EvidenceImage } from "@/components/evidence-image";
 import { complianceFor, totalScore, zoneScore, type ResponseValue, type ScoredItem } from "@/lib/scoring";
 import { COMPLIANCE_LABEL, COMPLIANCE_LABEL_EN, RESPONSE_LABEL, RESPONSE_LABEL_EN } from "@/lib/labels";
-import { T } from "@/components/ui-preferences";
+import { LocalizedText, T } from "@/components/ui-preferences";
+import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN } from "@/lib/labels";
 
 type Indicator = {
   id: number;
@@ -72,7 +73,7 @@ export function AuditWizard({
       <section className="mt-5 rounded-lg border border-green-800 bg-white p-5 shadow-sm">
         <p className="text-sm font-bold uppercase tracking-wide text-green-900"><T id="Audit Terbit" en="Audit Published" /></p>
         <h1 className="mt-1 text-2xl font-extrabold">{institutionName}</h1>
-        <p className="mt-1 text-gray-700">{area} · {period}</p>
+        <p className="mt-1 text-gray-700"><LocalizedText text={area} /> · {period}</p>
         <p className="mt-4 text-4xl font-extrabold">{publishedScore.toFixed(2)}<span className="text-lg">/100</span></p>
         <p className="mt-1 font-semibold"><T id="Status:" en="Status:" /> {<T id={COMPLIANCE_LABEL[complianceFor(publishedScore)]} en={COMPLIANCE_LABEL_EN[complianceFor(publishedScore)]} />}</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -117,7 +118,7 @@ export function AuditWizard({
                   <li key={report.id}>
                     <label className="flex items-start gap-2 rounded border border-gray-300 p-3 text-sm">
                       <input type="checkbox" name="reportIds" value={report.id} defaultChecked={report.selected} className="mt-0.5 size-4" />
-                      <span><span className="font-semibold">{report.title}</span><br /><span className="text-gray-700">{report.zone} · {report.location} · {report.confirmations} <T id="konfirmasi" en="confirmations" /> · {report.status}</span></span>
+                      <span><span className="font-semibold">{report.title}</span><br /><span className="text-gray-700"><LocalizedText text={report.zone} /> · <LocalizedText text={report.location} /> · {report.confirmations} <T id="konfirmasi" en="confirmations" /> · <T id={REPORT_STATUS_LABEL[report.status] ?? report.status} en={REPORT_STATUS_LABEL_EN[report.status] ?? report.status} /></span></span>
                     </label>
                   </li>
                 ))}
@@ -136,13 +137,13 @@ export function AuditWizard({
             </div>
             {zones.filter((zone) => zone.stage === step).map((zone) => (
               <fieldset key={zone.id} className="rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
-                <legend className="px-1 text-lg font-bold">{zone.name} <span className="text-sm font-normal text-gray-600">(bobot {zone.weight}%)</span></legend>
-                {zone.description && <p className="mb-4 text-sm text-gray-700">{zone.description}</p>}
+                <legend className="px-1 text-lg font-bold"><LocalizedText text={zone.name} /> <span className="text-sm font-normal text-gray-600">(<T id="bobot" en="weight" /> {zone.weight}%)</span></legend>
+                {zone.description && <p className="mb-4 text-sm text-gray-700"><LocalizedText text={zone.description} /></p>}
                 <ul className="space-y-5">
                   {zone.indicators.map((indicator) => (
                     <li key={indicator.id} className="border-t border-gray-200 pt-4 first:border-0 first:pt-0">
-                      <h3 className="font-semibold">{indicator.name} <span className="text-xs font-normal text-gray-600">· bobot {indicator.itemWeight}%</span></h3>
-                      {indicator.description && <p className="mt-1 text-sm text-gray-700">{indicator.description}</p>}
+                      <h3 className="font-semibold"><LocalizedText text={indicator.name} /> <span className="text-xs font-normal text-gray-600">· <T id="bobot" en="weight" /> {indicator.itemWeight}%</span></h3>
+                      {indicator.description && <p className="mt-1 text-sm text-gray-700"><LocalizedText text={indicator.description} /></p>}
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         <div>
                           <label htmlFor={`response-${indicator.id}`} className="block text-sm font-semibold"><T id="Status penilaian" en="Assessment status" /></label>
@@ -201,7 +202,7 @@ export function AuditWizard({
               const current = statuses[indicator.id];
               return current ? [{ zoneId: zone.id, bobot: indicator.itemWeight, status: current }] : [];
             });
-            return <li key={zone.id} className="border-t border-gray-300 pt-2 first:border-0 first:pt-0"><div className="flex justify-between gap-2 text-sm"><span>{zone.name}</span><strong>{scoreLabel(zoneScore(entries))}</strong></div></li>;
+            return <li key={zone.id} className="border-t border-gray-300 pt-2 first:border-0 first:pt-0"><div className="flex justify-between gap-2 text-sm"><span><LocalizedText text={zone.name} /></span><strong>{scoreLabel(zoneScore(entries))}</strong></div></li>;
           })}
         </ul>
         <p className="mt-4 text-xs text-gray-600">{scoreItems.filter((item) => item.status !== "na").length} <T id="indikator dinilai · N/A tidak dihitung." en="indicators assessed · N/A excluded." /></p>

@@ -1,7 +1,8 @@
 import "server-only";
 import { prisma } from "./db";
 import { availableFacilities, type FacilityKey } from "./facilities";
-import { TYPE_LABEL, type InstitutionType } from "./labels";
+import { TYPE_LABEL, TYPE_LABEL_EN, type InstitutionType } from "./labels";
+import { localizeCampusText } from "./localization";
 import { zoneScore, type Compliance, type ResponseValue } from "./scoring";
 
 export type DirectoryFilters = {
@@ -63,7 +64,7 @@ export async function getDirectory(filters: DirectoryFilters, userId: number | n
       if (filters.jenis && i.jenis !== filters.jenis) return false;
       if (filters.status && (!i.audited || i.status !== filters.status)) return false;
       if (q) {
-        const haystack = `${i.nama} ${i.wilayah} ${TYPE_LABEL[i.jenis]}`.toLowerCase();
+        const haystack = `${i.nama} ${i.wilayah} ${localizeCampusText(i.wilayah, "en")} ${TYPE_LABEL[i.jenis]} ${TYPE_LABEL_EN[i.jenis]}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return filters.fasilitas.every((f) => i.fasilitas.includes(f as FacilityKey));

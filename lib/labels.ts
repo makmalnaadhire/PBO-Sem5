@@ -82,9 +82,9 @@ export const REPORT_STATUS_LABEL_EN: Record<string, string> = {
   arsip: "Archived",
 };
 
-export function formatDate(date: Date | null | undefined) {
+export function formatDate(date: Date | null | undefined, language: "id" | "en" = "id") {
   if (!date) return "-";
-  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(language === "en" ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
 export function formatScore(score: number) {

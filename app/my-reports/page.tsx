@@ -3,8 +3,7 @@ import { Suspense } from "react";
 import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { formatDate } from "@/lib/labels";
-import { T } from "@/components/ui-preferences";
+import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
 import { REPORT_STATUS_LABEL_EN } from "@/lib/labels";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -69,8 +68,8 @@ async function ReportHistory() {
                     {report.institution.nama_institusi}
                   </Link>
                 </p>
-                <p className="mt-1 text-sm text-gray-700">{report.zone.nama_zona} · {report.detail_lokasi}</p>
-                <p className="mt-1 text-xs text-gray-600"><T id="Dilaporkan" en="Reported" /> {formatDate(report.created_at)}</p>
+                <p className="mt-1 text-sm text-gray-700"><LocalizedText text={report.zone.nama_zona} /> · <LocalizedText text={report.detail_lokasi} /></p>
+                <p className="mt-1 text-xs text-gray-600"><T id="Dilaporkan" en="Reported" /> <LocalizedDate date={report.created_at} /></p>
                 <p className="mt-3 text-sm">{report.deskripsi}</p>
                 {report.status_laporan === "ditolak" && report.alasan_tolak && (
                   <p className="mt-3 rounded border-l-4 border-red-700 bg-red-50 p-3 text-sm text-red-950">

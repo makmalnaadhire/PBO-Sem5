@@ -4,8 +4,8 @@ import { ComplianceBadge } from "@/components/compliance";
 import { SavedInstitutionButton } from "@/components/saved-institution-button";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { formatDate, formatScore, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
-import { T } from "@/components/ui-preferences";
+import { formatScore, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
+import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
 
 async function SavedInstitutions() {
   const user = await requireRole(["public_user"], "/saved");
@@ -45,12 +45,12 @@ async function SavedInstitutions() {
                     <h2 className="mt-1 text-lg font-bold">
                       <Link href={`/institutions/${institution.id_institution}`} className="hover:underline">{institution.nama_institusi}</Link>
                     </h2>
-                    <p className="mt-1 text-sm text-gray-700">{institution.lokasi_wilayah}</p>
+                    <p className="mt-1 text-sm text-gray-700"><LocalizedText text={institution.lokasi_wilayah} /></p>
                   </div>
                   <ComplianceBadge status={institution.status_kepatuhan} audited={!!audit} />
                 </div>
                 <p className="mt-4 text-sm text-gray-700">
-                  {audit ? <><T id="Skor" en="Score" /> {formatScore(Number(institution.skor_terakhir))}/100 · <T id="Audit" en="Audit" /> {formatDate(audit.published_at)}</> : <T id="Belum ada audit resmi." en="No official audit yet." />}
+                  {audit ? <><T id="Skor" en="Score" /> {formatScore(Number(institution.skor_terakhir))}/100 · <T id="Audit" en="Audit" /> <LocalizedDate date={audit.published_at} /></> : <T id="Belum ada audit resmi." en="No official audit yet." />}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <Link href={`/institutions/${institution.id_institution}`} className="rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50"><T id="Lihat detail" en="View details" /></Link>
