@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/labels";
@@ -47,13 +47,12 @@ async function ReportHistory() {
           {reports.map((report) => (
             <li key={report.id_report} className="grid gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm sm:grid-cols-[12rem_1fr]">
               <div className="relative aspect-[3/2] overflow-hidden rounded bg-gray-100">
-                <Image
+                <EvidenceImage
                   src={report.foto_bukti_url}
                   alt={`Foto bukti: ${report.judul_kendala}`}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 640px) 100vw, 12rem"
-                  className="object-cover"
+                  width={320}
+                  height={210}
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div>

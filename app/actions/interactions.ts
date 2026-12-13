@@ -1,12 +1,11 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
-import { mkdir, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { rm } from "node:fs/promises";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
-import { MAX_REPORT_PHOTO_BYTES, reportSchema, type ReportFormFields } from "@/lib/report-schema";
+import { EvidenceUploadError, saveEvidenceImage } from "@/lib/image-storage";
+import { reportSchema, type ReportFormFields } from "@/lib/report-schema";
 
 export type ReportActionState = {
   error?: string;
@@ -21,17 +20,6 @@ function flattenIssues(issues: { path: PropertyKey[]; message: string }[]) {
     if (!errors[key]) errors[key] = issue.message;
   }
   return errors;
-}
-
-function imageExtension(bytes: Uint8Array): "jpg" | "png" | "webp" | null {
-  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpg";
-  if (bytes.length >= 8 && [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((b, i) => bytes[i] === b)) return "png";
-  if (
-    bytes.length >= 12 &&
-    String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
-    String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
-  ) return "webp";
-  return null;
 }
 
 export async function createPublicReport(_previous: ReportActionState, formData: FormData): Promise<ReportActionState> {
@@ -49,10 +37,6 @@ export async function createPublicReport(_previous: ReportActionState, formData:
   };
   const parsed = reportSchema.safeParse(input);
   if (!parsed.success) return { fieldErrors: flattenIssues(parsed.error.issues) };
-  if (parsed.data.foto.size > MAX_REPORT_PHOTO_BYTES) {
-    return { fieldErrors: { foto: "Ukuran foto maksimal 5 MB" } };
-  }
-
   const institutionIdNumber = Number(parsed.data.institutionId);
   const zoneId = Number(parsed.data.zoneId);
   const [institution, zone] = await Promise.all([
@@ -62,16 +46,13 @@ export async function createPublicReport(_previous: ReportActionState, formData:
   if (!institution) return { error: "Institusi tidak ditemukan atau tidak aktif." };
   if (!zone) return { fieldErrors: { zoneId: "Zona audit tidak valid" } };
 
-  const bytes = new Uint8Array(await parsed.data.foto.arrayBuffer());
-  const extension = imageExtension(bytes);
-  if (!extension) return { fieldErrors: { foto: "Isi file bukan gambar JPG, PNG, atau WebP yang valid." } };
-
-  const directory = path.join(process.cwd(), "public", "uploads", "reports");
-  const filename = `${randomUUID()}.${extension}`;
-  const absolutePath = path.join(directory, filename);
-  const publicPath = `/uploads/reports/${filename}`;
-  await mkdir(directory, { recursive: true });
-  await writeFile(absolutePath, bytes, { flag: "wx" });
+  let upload: Awaited<ReturnType<typeof saveEvidenceImage>>;
+  try {
+    upload = await saveEvidenceImage(parsed.data.foto, "reports");
+  } catch (error) {
+    if (error instanceof EvidenceUploadError) return { fieldErrors: { foto: error.message } };
+    return { error: "Foto bukti gagal disimpan. Silakan coba lagi." };
+  }
 
   try {
     await prisma.publicReport.create({
@@ -82,12 +63,12 @@ export async function createPublicReport(_previous: ReportActionState, formData:
         judul_kendala: parsed.data.judul,
         detail_lokasi: parsed.data.lokasi,
         deskripsi: parsed.data.deskripsi,
-        foto_bukti_url: publicPath,
+        foto_bukti_url: upload.publicPath,
         status_laporan: "menunggu",
       },
     });
   } catch {
-    await rm(absolutePath, { force: true });
+    await rm(upload.absolutePath, { force: true });
     return { error: "Laporan gagal disimpan. Silakan coba lagi." };
   }
 

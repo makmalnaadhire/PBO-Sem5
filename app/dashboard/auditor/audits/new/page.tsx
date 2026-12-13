@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { NewAuditForm } from "@/components/new-audit-form";
+import { requireRole } from "@/lib/dal";
+import { prisma } from "@/lib/db";
+
+async function NewAuditSetup() {
+  await requireRole(["auditor"], "/dashboard/auditor/audits/new");
+  const [institutions, reports] = await Promise.all([
+    prisma.institution.findMany({ where: { status_aktif: true }, orderBy: { nama_institusi: "asc" }, select: { id_institution: true, nama_institusi: true, lokasi_wilayah: true } }),
+    prisma.publicReport.findMany({
+      where: { status_laporan: { in: ["menunggu", "ditinjau", "terjadwal"] }, id_audit: null },
+      include: { institution: { select: { nama_institusi: true } }, zone: { select: { nama_zona: true } }, _count: { select: { confirmations: true } } },
+      orderBy: [{ confirmations: { _count: "desc" } }, { created_at: "asc" }],
+    }),
+  ]);
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-8">
+      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← Kembali ke workspace</Link>
+      <p className="mt-4 text-sm text-gray-600">Tahap 1 dari 4</p>
+      <h1 className="text-2xl font-extrabold">Setup Audit</h1>
+      <p className="mt-1 text-sm text-gray-700">Pilih institusi, cakupan, periode, dan laporan publik yang akan ditindaklanjuti.</p>
+      <NewAuditForm
+        institutions={institutions.map((item) => ({ id: item.id_institution, name: item.nama_institusi, location: item.lokasi_wilayah }))}
+        reports={reports.map((item) => ({
+          id: item.id_report,
+          institutionId: item.id_institution,
+          title: item.judul_kendala,
+          institution: item.institution.nama_institusi,
+          zone: item.zone.nama_zona,
+          location: item.detail_lokasi,
+          confirmations: item._count.confirmations,
+        }))}
+      />
+    </main>
+  );
+}
+
+export default function NewAuditPage() {
+  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status">Memuat form audit...</p></main>}><NewAuditSetup /></Suspense>;
+}

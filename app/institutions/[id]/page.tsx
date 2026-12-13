@@ -6,6 +6,7 @@ import { InteractionButton } from "@/components/interaction-button";
 import { ConfirmationButton } from "@/components/confirmation-button";
 import { ReportForm } from "@/components/report-form";
 import { SavedInstitutionButton } from "@/components/saved-institution-button";
+import { EvidenceImage } from "@/components/evidence-image";
 import { getCurrentUser } from "@/lib/dal";
 import { FACILITIES } from "@/lib/facilities";
 import { getInstitutionDetail } from "@/lib/institutions";
@@ -230,6 +231,13 @@ async function Detail({ params }: { params: Params }) {
                   {r.zona} &middot; {r.lokasi} &middot; {formatDate(r.tanggal)}
                 </p>
                 <p className="mt-2 text-sm">{r.deskripsi}</p>
+                <EvidenceImage
+                  src={r.foto}
+                  alt={`Foto bukti: ${r.judul}`}
+                  width={560}
+                  height={360}
+                  className="mt-3 max-h-64 w-full rounded object-contain object-left"
+                />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {!user ? (
                     <>

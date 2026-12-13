@@ -1,0 +1,82 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { EvidenceImage } from "@/components/evidence-image";
+import { PrintButton } from "@/components/print-button";
+import { requireRole } from "@/lib/dal";
+import { prisma } from "@/lib/db";
+import { formatDate, formatScore, RESPONSE_CLASS, RESPONSE_LABEL } from "@/lib/labels";
+import { complianceFor } from "@/lib/scoring";
+
+type Params = Promise<{ id: string }>;
+
+async function PrintableAudit({ params }: { params: Params }) {
+  const { id: rawId } = await params;
+  if (!/^\d+$/.test(rawId)) notFound();
+  const user = await requireRole(["auditor"], `/dashboard/auditor/audits/${rawId}/print`);
+  const audit = await prisma.audit.findFirst({
+    where: { id_audit: Number(rawId), id_auditor: user.id, status_audit: "published" },
+    include: {
+      institution: true,
+      auditor: { select: { nama: true } },
+      responses: { include: { indicator: { include: { zone: true } } }, orderBy: { id_response: "asc" } },
+    },
+  });
+  if (!audit) notFound();
+  const grouped = new Map<number, { name: string; weight: number; items: typeof audit.responses }>();
+  for (const response of audit.responses) {
+    const zone = response.indicator.zone;
+    const entry = grouped.get(zone.id_zone) ?? { name: zone.nama_zona, weight: Number(zone.bobot_zona), items: [] };
+    entry.items.push(response);
+    grouped.set(zone.id_zone, entry);
+  }
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-8 text-gray-950">
+      <div data-print-hide className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="text-sm font-semibold text-blue-800 underline">← Kembali ke audit</Link>
+        <PrintButton />
+      </div>
+      <header className="border-b-2 border-gray-900 pb-5">
+        <p className="text-sm font-bold uppercase tracking-widest">EduTrax · Laporan Audit Resmi</p>
+        <h1 className="mt-2 text-3xl font-extrabold">{audit.institution.nama_institusi}</h1>
+        <p className="mt-1">{audit.institution.alamat_lengkap}</p>
+        <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+          <div><dt className="font-bold">Cakupan</dt><dd>{audit.area_cakupan}</dd></div>
+          <div><dt className="font-bold">Periode</dt><dd>{audit.periode_audit}</dd></div>
+          <div><dt className="font-bold">Auditor</dt><dd>{audit.auditor.nama}</dd></div>
+          <div><dt className="font-bold">Tanggal publikasi</dt><dd>{formatDate(audit.published_at)}</dd></div>
+        </dl>
+      </header>
+      <section className="mt-5 rounded border border-gray-400 p-4">
+        <p className="text-sm font-semibold">Skor Kepatuhan Total</p>
+        <p className="text-4xl font-extrabold">{formatScore(Number(audit.skor_total))}<span className="text-lg">/100</span></p>
+        <p className="font-bold">Status: {complianceFor(Number(audit.skor_total)).replaceAll("_", " ")}</p>
+      </section>
+      {[...grouped.entries()].map(([zoneId, zone]) => (
+        <section key={zoneId} className="mt-6">
+          <h2 className="border-b border-gray-500 pb-2 text-xl font-bold">{zone.name} <span className="text-sm font-normal">· bobot {formatScore(zone.weight)}%</span></h2>
+          <ul className="mt-3 space-y-3">
+            {zone.items.map((response) => (
+              <li key={response.id_response} className="rounded border border-gray-300 p-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <h3 className="font-bold">{response.indicator.nama_indikator}</h3>
+                  <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${RESPONSE_CLASS[response.status_nilai]}`}>{RESPONSE_LABEL[response.status_nilai]}</span>
+                </div>
+                <p className="mt-1 text-sm">Skor item: {formatScore(Number(response.skor_item))} · Bobot indikator: {formatScore(Number(response.indicator.bobot_indikator))}%</p>
+                {response.catatan_temuan && <p className="mt-2 text-sm">Catatan: {response.catatan_temuan}</p>}
+                {response.foto_bukti_url && <EvidenceImage src={response.foto_bukti_url} alt={`Bukti ${response.indicator.nama_indikator}`} width={480} height={320} className="mt-2 max-h-56 w-auto rounded object-contain" />}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {audit.rekomendasi && <section className="mt-6 border-t border-gray-500 pt-4"><h2 className="text-lg font-bold">Rekomendasi Auditor</h2><p className="mt-2 whitespace-pre-wrap">{audit.rekomendasi}</p></section>}
+      <footer className="mt-8 border-t border-gray-400 pt-3 text-xs text-gray-600">Dokumen ini dihasilkan oleh EduTrax dan merekam hasil audit yang telah dipublikasikan.</footer>
+    </main>
+  );
+}
+
+export default function PrintableAuditPage({ params }: PageProps<"/dashboard/auditor/audits/[id]/print">) {
+  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status">Memuat laporan audit...</p></main>}><PrintableAudit params={params as Params} /></Suspense>;
+}

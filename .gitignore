@@ -52,3 +52,6 @@ next-env.d.ts
 !/public/uploads/reports/
 /public/uploads/reports/*
 !/public/uploads/reports/.gitkeep
+!/public/uploads/audits/
+/public/uploads/audits/*
+!/public/uploads/audits/.gitkeep

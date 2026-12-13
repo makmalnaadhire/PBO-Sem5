@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi audit aksesibilitas fisik</title>
+  <desc id="desc">Gedung dengan jalur landai, jalur pemandu, dan simbol aksesibilitas.</desc>
+  <rect width="960" height="600" rx="36" fill="#eaf2fb"/>
+  <circle cx="780" cy="110" r="50" fill="#f4c95d"/>
+  <path d="M90 490h780" stroke="#31516f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M180 490V210l220-105 220 105v280" fill="#fff" stroke="#173b61" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M240 250h105v95H240zm210 0h105v95H450zM240 385h105v105H240zm210 0h105v105H450z" fill="#b8d8f1" stroke="#173b61" stroke-width="10"/>
+  <path d="M150 490h175l135-110h180" fill="none" stroke="#087f8c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 380h220" stroke="#087f8c" stroke-width="16" stroke-linecap="round"/>
+  <g transform="translate(700 345)" fill="none" stroke="#173b61" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="58" cy="25" r="17" fill="#173b61"/>
+    <circle cx="53" cy="116" r="43"/>
+    <path d="m55 56 20 54 61 4m-80-58-38 34m47 18-37 58m55-53 44 51"/>
+  </g>
+  <rect x="96" y="520" width="768" height="48" rx="24" fill="#173b61"/>
+  <circle cx="145" cy="544" r="8" fill="#f4c95d"/>
+  <circle cx="181" cy="544" r="8" fill="#f4c95d"/>
+  <circle cx="217" cy="544" r="8" fill="#f4c95d"/>
+</svg>

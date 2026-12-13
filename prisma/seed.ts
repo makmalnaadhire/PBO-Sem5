@@ -228,7 +228,7 @@ async function main() {
           judul_kendala: r.judul,
           detail_lokasi: r.lokasi,
           deskripsi: `${r.judul}. Kondisi ini menyulitkan pengguna kursi roda dan tunanetra.`,
-          foto_bukti_url: "/uploads/contoh.jpg",
+          foto_bukti_url: "/images/seed/accessibility-audit.svg",
           status_laporan: r.status,
         },
       }),

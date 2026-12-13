@@ -22,3 +22,12 @@ body {
   outline: 3px solid #1d4ed8;
   outline-offset: 2px;
 }
+
+@media print {
+  [data-site-nav], [data-print-hide] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-family: Arial, sans-serif !important; }
+  main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  article, section, fieldset { break-inside: avoid; box-shadow: none !important; }
+  img { max-width: 100%; }
+}
