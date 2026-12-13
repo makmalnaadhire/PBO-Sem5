@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { login, type AuthState } from "@/app/actions/auth";
-import { T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
 
@@ -19,7 +19,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
       {state.error && (
         <p role="alert" className="rounded border border-red-600 bg-red-50 p-3 text-sm text-red-800">
-          {state.error}
+          <Msg text={state.error} />
         </p>
       )}
       <div>
@@ -35,7 +35,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
           aria-invalid={!!state.fieldErrors?.email}
           className="mt-1 w-full rounded border border-gray-500 px-3 py-2"
         />
-        {state.fieldErrors?.email && <p className="mt-1 text-sm text-red-700">{state.fieldErrors.email}</p>}
+        {state.fieldErrors?.email && <p className="mt-1 text-sm text-red-700"><Msg text={state.fieldErrors.email} /></p>}
       </div>
       <div>
         <label htmlFor="password" className="block text-sm font-semibold">
@@ -51,7 +51,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
           className="mt-1 w-full rounded border border-gray-500 px-3 py-2"
         />
         {state.fieldErrors?.password && (
-          <p className="mt-1 text-sm text-red-700">{state.fieldErrors.password}</p>
+          <p className="mt-1 text-sm text-red-700"><Msg text={state.fieldErrors.password} /></p>
         )}
       </div>
       <button

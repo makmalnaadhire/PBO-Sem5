@@ -54,7 +54,7 @@ async function Detail({ params }: { params: Params }) {
               </a>
             ) : (
               <InteractionButton viewer={viewer} callbackUrl={`${path}#form-laporan`} variant="primary">
-                Lapor Kendala
+                <T id="Lapor Kendala" en="Report a Barrier" />
               </InteractionButton>
             )}
             {user?.role === "public_user" ? (
@@ -71,7 +71,7 @@ async function Detail({ params }: { params: Params }) {
             <Link href={`/login?callbackUrl=${encodeURIComponent(path)}`} className="font-semibold underline">
               <T id="Masuk" en="Sign in" />
             </Link>{" "}
-            atau{" "}
+            <T id="atau" en="or" />{" "}
             <Link href={`/register?callbackUrl=${encodeURIComponent(path)}`} className="font-semibold underline">
               <T id="daftar" en="register" />
             </Link>{" "}

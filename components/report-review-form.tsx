@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { updatePublicReportReview, type AuditActionState } from "@/app/actions/audits";
-import { T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 
 const initialState: AuditActionState = {};
 
@@ -31,9 +31,9 @@ export function ReportReviewForm({ reportId, currentStatus }: { reportId: number
           <textarea id={`review-reason-${reportId}`} name="reason" required minLength={3} maxLength={1000} rows={3} className="mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2 text-sm" />
         </div>
       )}
-      {state.error && <p role="alert" className="mt-2 text-sm text-red-800">{state.error}</p>}
-      {state.fieldErrors?.reason && <p role="alert" className="mt-2 text-sm text-red-800">{state.fieldErrors.reason}</p>}
-      {state.success && <p role="status" className="mt-2 text-sm font-semibold text-green-900">{state.success}</p>}
+      {state.error && <p role="alert" className="mt-2 text-sm text-red-800"><Msg text={state.error} /></p>}
+      {state.fieldErrors?.reason && <p role="alert" className="mt-2 text-sm text-red-800"><Msg text={state.fieldErrors.reason} /></p>}
+      {state.success && <p role="status" className="mt-2 text-sm font-semibold text-green-900"><Msg text={state.success} /></p>}
     </form>
   );
 }

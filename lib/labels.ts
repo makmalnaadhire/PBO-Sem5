@@ -5,6 +5,12 @@ export type InstitutionType = "sekolah" | "kampus" | "pelatihan" | "layanan_publ
 export const INSTITUTION_TYPES: InstitutionType[] = ["sekolah", "kampus", "pelatihan", "layanan_publik"];
 export const COMPLIANCE_VALUES: Compliance[] = ["patuh", "perlu_perbaikan", "kritis"];
 
+// Tahap 1 wizard audit adalah Setup (tanpa indikator); zona checklist hanya boleh di tahap 2–4.
+// Dipakai validasi server, form admin, dan wizard agar ketiganya selalu selaras.
+export const ZONE_STAGES = [2, 3, 4] as const;
+export const MIN_ZONE_STAGE = ZONE_STAGES[0];
+export const MAX_ZONE_STAGE = ZONE_STAGES[ZONE_STAGES.length - 1];
+
 export const TYPE_LABEL: Record<InstitutionType, string> = {
   sekolah: "Gedung Utama & Fakultas",
   kampus: "Fakultas",

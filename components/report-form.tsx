@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createPublicReport, type ReportActionState } from "@/app/actions/interactions";
 import { reportSchema, type ReportFormFields } from "@/lib/report-schema";
-import { T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 
 const field = "mt-1 block w-full rounded border border-gray-500 bg-white px-3 py-2 text-sm";
 const initialState: ReportActionState = {};
@@ -65,30 +65,30 @@ export function ReportForm({
             <option value="" disabled><T id="Pilih zona fasilitas" en="Choose a facility zone" /></option>
             {zones.map((zone) => <option key={zone.id} value={zone.id}>{zone.nama}</option>)}
           </select>
-          {fieldErrors.zoneId && <p id="report-zone-error" className="mt-1 text-sm text-red-800">{fieldErrors.zoneId}</p>}
+          {fieldErrors.zoneId && <p id="report-zone-error" className="mt-1 text-sm text-red-800"><Msg text={fieldErrors.zoneId} /></p>}
         </div>
         <div>
           <label htmlFor="report-title" className="block text-sm font-semibold"><T id="Judul kendala" en="Barrier title" /></label>
           <input id="report-title" name="judul" required minLength={5} maxLength={200} className={field} aria-describedby={fieldErrors.judul ? "report-title-error" : undefined} />
-          {fieldErrors.judul && <p id="report-title-error" className="mt-1 text-sm text-red-800">{fieldErrors.judul}</p>}
+          {fieldErrors.judul && <p id="report-title-error" className="mt-1 text-sm text-red-800"><Msg text={fieldErrors.judul} /></p>}
         </div>
         <div>
           <label htmlFor="report-location" className="block text-sm font-semibold"><T id="Detail lokasi (gedung/lantai)" en="Location details (building/floor)" /></label>
           <input id="report-location" name="lokasi" required minLength={2} maxLength={150} className={field} aria-describedby={fieldErrors.lokasi ? "report-location-error" : undefined} />
-          {fieldErrors.lokasi && <p id="report-location-error" className="mt-1 text-sm text-red-800">{fieldErrors.lokasi}</p>}
+          {fieldErrors.lokasi && <p id="report-location-error" className="mt-1 text-sm text-red-800"><Msg text={fieldErrors.lokasi} /></p>}
         </div>
         <div>
           <label htmlFor="report-description" className="block text-sm font-semibold"><T id="Deskripsi kendala" en="Barrier description" /></label>
           <textarea id="report-description" name="deskripsi" required minLength={10} maxLength={3000} rows={4} className={field} aria-describedby={fieldErrors.deskripsi ? "report-description-error" : undefined} />
-          {fieldErrors.deskripsi && <p id="report-description-error" className="mt-1 text-sm text-red-800">{fieldErrors.deskripsi}</p>}
+          {fieldErrors.deskripsi && <p id="report-description-error" className="mt-1 text-sm text-red-800"><Msg text={fieldErrors.deskripsi} /></p>}
         </div>
         <div>
           <label htmlFor="report-photo" className="block text-sm font-semibold"><T id="Foto bukti (JPG, PNG, atau WebP; maks. 5 MB)" en="Evidence photo (JPG, PNG, or WebP; max. 5 MB)" /></label>
           <input id="report-photo" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required className="mt-1 block w-full text-sm" aria-describedby={fieldErrors.foto ? "report-photo-error" : undefined} />
-          {fieldErrors.foto && <p id="report-photo-error" className="mt-1 text-sm text-red-800">{fieldErrors.foto}</p>}
+          {fieldErrors.foto && <p id="report-photo-error" className="mt-1 text-sm text-red-800"><Msg text={fieldErrors.foto} /></p>}
         </div>
-        {(state.error || fieldErrors.form) && <p role="alert" className="text-sm font-semibold text-red-800">{state.error ?? fieldErrors.form}</p>}
-        {state.success && <p role="status" className="text-sm font-semibold text-green-900">{state.success}</p>}
+        {(state.error || fieldErrors.form) && <p role="alert" className="text-sm font-semibold text-red-800"><Msg text={state.error ?? fieldErrors.form} /></p>}
+        {state.success && <p role="status" className="text-sm font-semibold text-green-900"><Msg text={state.success} /></p>}
         <button type="submit" disabled={pending} className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">
           {pending ? (language === "en" ? "Sending report..." : "Mengirim laporan...") : (language === "en" ? "Submit Report" : "Kirim Laporan")}
         </button>

@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { formatDate } from "@/lib/labels";
 import { localizeCampusText, type UiLanguage } from "@/lib/localization";
+import { localizeMessage } from "@/lib/messages";
 
 export type Language = UiLanguage;
 
@@ -84,6 +85,12 @@ export function T({ id, en }: { id: string; en: string }) {
 export function LocalizedText({ text }: { text: string }) {
   const { language } = useUiPreferences();
   return localizeCampusText(text, language);
+}
+
+/** Menampilkan pesan server action/Zod (sumber Bahasa Indonesia) sesuai bahasa aktif. */
+export function Msg({ text }: { text: string }) {
+  const { language } = useUiPreferences();
+  return localizeMessage(text, language);
 }
 
 export function LocalizedDate({ date }: { date: Date | null | undefined }) {

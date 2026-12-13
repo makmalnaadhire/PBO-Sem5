@@ -6,8 +6,8 @@ import { saveAudit, type AuditActionState } from "@/app/actions/audits";
 import { EvidenceImage } from "@/components/evidence-image";
 import { complianceFor, totalScore, zoneScore, type ResponseValue, type ScoredItem } from "@/lib/scoring";
 import { COMPLIANCE_LABEL, COMPLIANCE_LABEL_EN, RESPONSE_LABEL, RESPONSE_LABEL_EN } from "@/lib/labels";
-import { LocalizedText, T } from "@/components/ui-preferences";
-import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN } from "@/lib/labels";
+import { LocalizedText, Msg, T } from "@/components/ui-preferences";
+import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN, ZONE_STAGES } from "@/lib/labels";
 
 type Indicator = {
   id: number;
@@ -127,7 +127,7 @@ export function AuditWizard({
           </fieldset>
         </section>
 
-        {[2, 3, 4].map((step) => (
+        {ZONE_STAGES.map((step) => (
           <section key={step} hidden={stage !== step} aria-labelledby={`stage-${step}-title`} className="space-y-4">
             <div className="rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
               <h2 id={`stage-${step}-title`} className="text-xl font-bold">
@@ -176,9 +176,9 @@ export function AuditWizard({
           </section>
         ))}
 
-        {state.error && <p role="alert" className="rounded bg-red-50 p-3 text-sm font-semibold text-red-900">{state.error}</p>}
-        {state.success && <p role="status" className="rounded bg-green-50 p-3 text-sm font-semibold text-green-900">{state.success}</p>}
-        {state.fieldErrors && Object.entries(state.fieldErrors).map(([key, message]) => <p key={key} role="alert" className="text-sm text-red-800">{message}</p>)}
+        {state.error && <p role="alert" className="rounded bg-red-50 p-3 text-sm font-semibold text-red-900"><Msg text={state.error} /></p>}
+        {state.success && <p role="status" className="rounded bg-green-50 p-3 text-sm font-semibold text-green-900"><Msg text={state.success} /></p>}
+        {state.fieldErrors && Object.entries(state.fieldErrors).map(([key, message]) => <p key={key} role="alert" className="text-sm text-red-800"><Msg text={message} /></p>)}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-300 bg-white p-4">
           <div className="flex gap-2">
             <button type="button" disabled={stage === 1} onClick={() => setStage((current) => Math.max(1, current - 1))} className="rounded border border-gray-700 px-3 py-2 text-sm font-semibold disabled:opacity-50"><T id="Sebelumnya" en="Previous" /></button>

@@ -27,11 +27,11 @@ const loginSchema = z.object({
 
 const registerSchema = z
   .object({
-    nama: z.string().trim().min(2, "Nama minimal 2 karakter").max(100),
-    email: z.string().trim().toLowerCase().email("Email tidak valid").max(100),
-    password: z.string().min(8, "Kata sandi minimal 8 karakter").max(72),
+    nama: z.string().trim().min(2, "Nama minimal 2 karakter").max(100, "Nama maksimal 100 karakter"),
+    email: z.string().trim().toLowerCase().email("Email tidak valid").max(100, "Email maksimal 100 karakter"),
+    password: z.string().min(8, "Kata sandi minimal 8 karakter").max(72, "Kata sandi maksimal 72 karakter"),
     konfirmasi: z.string(),
-    tipe: z.enum(["public_user", "auditor"]),
+    tipe: z.enum(["public_user", "auditor"], "Pilih jenis akun"),
     kredensial_url: z.string().trim().optional(),
   })
   .refine((v) => v.password === v.konfirmasi, {

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
+import { MAX_ZONE_STAGE, MIN_ZONE_STAGE } from "@/lib/labels";
 
 export type AdminActionState = { error?: string; success?: string; fieldErrors?: Record<string, string> };
 
@@ -23,10 +24,10 @@ function safeId(value: FormDataEntryValue | null) {
 
 const buildingSchema = z.object({
   id: z.string().regex(/^\d+$/).optional().or(z.literal("")),
-  name: z.string().trim().min(2).max(150),
-  type: z.enum(["sekolah", "kampus", "pelatihan", "layanan_publik"]),
-  location: z.string().trim().min(2).max(150),
-  address: z.string().trim().min(5).max(2000),
+  name: z.string().trim().min(2, "Nama gedung minimal 2 karakter").max(150, "Nama gedung maksimal 150 karakter"),
+  type: z.enum(["sekolah", "kampus", "pelatihan", "layanan_publik"], "Jenis gedung tidak valid"),
+  location: z.string().trim().min(2, "Wilayah/lantai minimal 2 karakter").max(150, "Wilayah/lantai maksimal 150 karakter"),
+  address: z.string().trim().min(5, "Alamat minimal 5 karakter").max(2000, "Alamat maksimal 2000 karakter"),
 });
 
 export async function saveCampusBuilding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -91,10 +92,10 @@ export async function deleteCampusBuilding(formData: FormData): Promise<AdminAct
 
 const zoneRowSchema = z.object({
   id: z.number().int().positive(),
-  name: z.string().trim().min(2).max(100),
-  description: z.string().trim().max(2000),
-  weight: z.number().positive().max(100),
-  stage: z.number().int().min(1).max(4),
+  name: z.string().trim().min(2, "Nama zona minimal 2 karakter").max(100, "Nama zona maksimal 100 karakter"),
+  description: z.string().trim().max(2000, "Deskripsi maksimal 2000 karakter"),
+  weight: z.number("Bobot harus lebih dari 0").positive("Bobot harus lebih dari 0").max(100, "Bobot maksimal 100"),
+  stage: z.number().int().min(MIN_ZONE_STAGE, "Tahap zona harus 2–4").max(MAX_ZONE_STAGE, "Tahap zona harus 2–4"),
 });
 
 export async function saveAuditZones(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -123,7 +124,7 @@ export async function saveAuditZones(_previous: AdminActionState, formData: Form
     };
   }
   const parsedRows = z.array(zoneRowSchema).safeParse(rows);
-  const parsedNew = newRow ? z.object({ name: z.string().min(2).max(100), description: z.string().max(2000), weight: z.number().positive().max(100), stage: z.number().int().min(1).max(4) }).safeParse(newRow) : null;
+  const parsedNew = newRow ? z.object({ name: z.string().min(2).max(100), description: z.string().max(2000), weight: z.number().positive().max(100), stage: z.number().int().min(MIN_ZONE_STAGE, "Tahap zona harus 2–4").max(MAX_ZONE_STAGE, "Tahap zona harus 2–4") }).safeParse(newRow) : null;
   if (!parsedRows.success) return { fieldErrors: flatten(parsedRows.error.issues) };
   if (parsedNew && !parsedNew.success) return { error: "Isi seluruh data zona baru dengan bobot dan tahap yang valid." };
   const weightTotal = parsedRows.data.reduce((total, zone) => total + zone.weight, 0) + (parsedNew?.success ? parsedNew.data.weight : 0);
@@ -160,10 +161,10 @@ export async function saveAuditZones(_previous: AdminActionState, formData: Form
 
 const indicatorSchema = z.object({
   id: z.string().regex(/^\d+$/).optional().or(z.literal("")),
-  zoneId: z.coerce.number().int().positive(),
-  name: z.string().trim().min(2).max(150),
-  description: z.string().trim().max(2000),
-  weight: z.coerce.number().positive().max(100),
+  zoneId: z.coerce.number("Pilih zona yang valid").int("Pilih zona yang valid").positive("Pilih zona yang valid"),
+  name: z.string().trim().min(2, "Nama indikator minimal 2 karakter").max(150, "Nama indikator maksimal 150 karakter"),
+  description: z.string().trim().max(2000, "Deskripsi maksimal 2000 karakter"),
+  weight: z.coerce.number("Bobot harus lebih dari 0").positive("Bobot harus lebih dari 0").max(100, "Bobot maksimal 100"),
   active: z.boolean(),
 });
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
-import { T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
 
@@ -37,7 +37,7 @@ function Field({
         aria-invalid={!!error}
         className="mt-1 w-full rounded border border-gray-500 px-3 py-2"
       />
-      {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-700"><Msg text={error} /></p>}
     </div>
   );
 }
@@ -53,7 +53,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
     return (
       <div className="space-y-4">
         <p role="status" className="rounded border border-green-700 bg-green-50 p-3 text-sm text-green-900">
-          {state.success}
+          <Msg text={state.success} />
         </p>
         <Link href="/" className="font-semibold text-blue-800 underline">
           <T id="Kembali ke beranda" en="Back to home" />
@@ -123,7 +123,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
         </div>
       )}
 
-      {errors.form && <p className="text-sm text-red-700">{errors.form}</p>}
+      {errors.form && <p className="text-sm text-red-700"><Msg text={errors.form} /></p>}
       <button
         type="submit"
         disabled={pending}

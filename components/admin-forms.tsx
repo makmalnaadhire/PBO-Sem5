@@ -13,8 +13,8 @@ import {
   setCampusBuildingActive,
   type AdminActionState,
 } from "@/app/actions/admin";
-import { T, useUiPreferences } from "@/components/ui-preferences";
-import { TYPE_LABEL, TYPE_LABEL_EN, type InstitutionType } from "@/lib/labels";
+import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
+import { TYPE_LABEL, TYPE_LABEL_EN, ZONE_STAGES, type InstitutionType } from "@/lib/labels";
 import { localizeCampusText } from "@/lib/localization";
 
 const initialState: AdminActionState = {};
@@ -35,9 +35,9 @@ export function CampusBuildingForm({
       <div><label htmlFor={`building-location-${building?.id ?? "new"}`} className="block text-sm font-semibold"><T id="Lantai / area" en="Floor / area" /></label><input id={`building-location-${building?.id ?? "new"}`} name="location" required minLength={2} maxLength={150} defaultValue={building?.location ?? ""} className={field} placeholder="Contoh: 4 Lantai · Tanpa Lift (Tangga)" /></div>
       <div><label htmlFor={`building-address-${building?.id ?? "new"}`} className="block text-sm font-semibold"><T id="Alamat kampus" en="Campus address" /></label><textarea id={`building-address-${building?.id ?? "new"}`} name="address" required minLength={5} maxLength={2000} rows={2} defaultValue={building?.address ?? "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan"} className={field} /></div>
       <div className="md:col-span-2">
-        {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="text-sm text-red-800">{message}</p>)}
-        {state.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
-        {state.success && <p role="status" className="mb-2 text-sm font-semibold text-green-900">{state.success}</p>}
+        {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="text-sm text-red-800"><Msg text={message} /></p>)}
+        {state.error && <p role="alert" className="text-sm text-red-800"><Msg text={state.error} /></p>}
+        {state.success && <p role="status" className="mb-2 text-sm font-semibold text-green-900"><Msg text={state.success} /></p>}
         <button type="submit" disabled={pending} className={button}>{pending ? <T id="Menyimpan..." en="Saving..." /> : building ? <T id="Simpan Perubahan" en="Save Changes" /> : <T id="Tambah Gedung" en="Add Building" />}</button>
       </div>
     </form>
@@ -76,8 +76,8 @@ function AdminCommandForm({
     <form onSubmit={submit} className="inline-flex flex-col items-start gap-1">
       {fields.map((field) => <input key={field.name} type="hidden" name={field.name} value={field.value} />)}
       <button type="submit" disabled={pending} className={`${button} ${danger ? "border-red-800 text-red-800 hover:bg-red-50" : ""}`}>{pending ? <T id="Memproses..." en="Working..." /> : label}</button>
-      {message.error && <span role="alert" className="text-xs text-red-800">{message.error}</span>}
-      {message.success && <span role="status" className="text-xs text-green-900">{message.success}</span>}
+      {message.error && <span role="alert" className="text-xs text-red-800"><Msg text={message.error} /></span>}
+      {message.success && <span role="status" className="text-xs text-green-900"><Msg text={message.success} /></span>}
     </form>
   );
 }
@@ -103,7 +103,7 @@ export function AuditZonesForm({ zones }: { zones: { id: number; name: string; d
             <div><label htmlFor={`zone-name-${zone.id}`} className="block text-xs font-semibold"><T id="Nama zona" en="Zone name" /></label><input id={`zone-name-${zone.id}`} name={`zoneName-${zone.id}`} defaultValue={zone.name} required maxLength={100} className={field} /></div>
             <div><label htmlFor={`zone-description-${zone.id}`} className="block text-xs font-semibold"><T id="Deskripsi" en="Description" /></label><input id={`zone-description-${zone.id}`} name={`zoneDescription-${zone.id}`} defaultValue={zone.description} maxLength={2000} className={field} /></div>
             <div><label htmlFor={`zone-weight-${zone.id}`} className="block text-xs font-semibold"><T id="Bobot (%)" en="Weight (%)" /></label><input id={`zone-weight-${zone.id}`} name={`zoneWeight-${zone.id}`} type="number" min="0.01" max="100" step="0.01" defaultValue={zone.weight} required className={field} /></div>
-            <div><label htmlFor={`zone-stage-${zone.id}`} className="block text-xs font-semibold"><T id="Tahap (1–4)" en="Stage (1–4)" /></label><select id={`zone-stage-${zone.id}`} name={`zoneStage-${zone.id}`} defaultValue={zone.stage} className={field}>{[1, 2, 3, 4].map((stage) => <option key={stage} value={stage}>{stage}</option>)}</select></div>
+            <div><label htmlFor={`zone-stage-${zone.id}`} className="block text-xs font-semibold"><T id="Tahap (2–4)" en="Stage (2–4)" /></label><select id={`zone-stage-${zone.id}`} name={`zoneStage-${zone.id}`} defaultValue={zone.stage} className={field}>{ZONE_STAGES.map((stage) => <option key={stage} value={stage}>{stage}</option>)}</select></div>
             <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" name="deleteZoneId" value={zone.id} className="size-4" /><T id="Hapus zona" en="Delete zone" /></label>
           </fieldset>
         ))}
@@ -113,10 +113,11 @@ export function AuditZonesForm({ zones }: { zones: { id: number; name: string; d
         <div><label htmlFor="new-zone-name" className="block text-xs font-semibold"><T id="Nama zona" en="Zone name" /></label><input id="new-zone-name" name="newZoneName" maxLength={100} className={field} /></div>
         <div><label htmlFor="new-zone-description" className="block text-xs font-semibold"><T id="Deskripsi" en="Description" /></label><input id="new-zone-description" name="newZoneDescription" maxLength={2000} className={field} /></div>
         <div><label htmlFor="new-zone-weight" className="block text-xs font-semibold"><T id="Bobot (%)" en="Weight (%)" /></label><input id="new-zone-weight" name="newZoneWeight" type="number" min="0.01" max="100" step="0.01" className={field} /></div>
-        <div><label htmlFor="new-zone-stage" className="block text-xs font-semibold"><T id="Tahap (1–4)" en="Stage (1–4)" /></label><select id="new-zone-stage" name="newZoneStage" defaultValue="2" className={field}>{[1, 2, 3, 4].map((stage) => <option key={stage} value={stage}>{stage}</option>)}</select></div>
+        <div><label htmlFor="new-zone-stage" className="block text-xs font-semibold"><T id="Tahap (2–4)" en="Stage (2–4)" /></label><select id="new-zone-stage" name="newZoneStage" defaultValue="2" className={field}>{ZONE_STAGES.map((stage) => <option key={stage} value={stage}>{stage}</option>)}</select></div>
       </fieldset>
-      {state.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
-      {state.success && <p role="status" className="text-sm font-semibold text-green-900">{state.success}</p>}
+      {state.error && <p role="alert" className="text-sm text-red-800"><Msg text={state.error} /></p>}
+      {state.fieldErrors && [...new Set(Object.values(state.fieldErrors))].map((message) => <p key={message} role="alert" className="text-sm text-red-800"><Msg text={message} /></p>)}
+      {state.success && <p role="status" className="text-sm font-semibold text-green-900"><Msg text={state.success} /></p>}
       <button type="submit" disabled={pending} className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{pending ? <T id="Menyimpan..." en="Saving..." /> : <T id="Simpan Zona & Bobot" en="Save Zones & Weights" />}</button>
     </form>
   );
@@ -140,9 +141,9 @@ export function IndicatorForm({
       <div><label htmlFor={`indicator-weight-${indicator?.id ?? "new"}`} className="block text-xs font-semibold"><T id="Bobot" en="Weight" /></label><input id={`indicator-weight-${indicator?.id ?? "new"}`} name="weight" type="number" min="0.01" max="100" step="0.01" required defaultValue={indicator?.weight ?? ""} className={field} /></div>
       <div className="flex items-center gap-2 self-end pb-2"><input id={`indicator-active-${indicator?.id ?? "new"}`} type="checkbox" name="active" defaultChecked={indicator?.active ?? true} className="size-4" /><label htmlFor={`indicator-active-${indicator?.id ?? "new"}`} className="text-xs font-semibold"><T id="Aktif" en="Active" /></label></div>
       <div className="md:col-span-5">
-        {state.error && <p role="alert" className="mb-2 text-sm text-red-800">{state.error}</p>}
-        {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="text-sm text-red-800">{message}</p>)}
-        {state.success && <p role="status" className="mb-2 text-sm text-green-900">{state.success}</p>}
+        {state.error && <p role="alert" className="mb-2 text-sm text-red-800"><Msg text={state.error} /></p>}
+        {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="text-sm text-red-800"><Msg text={message} /></p>)}
+        {state.success && <p role="status" className="mb-2 text-sm text-green-900"><Msg text={state.success} /></p>}
         <button type="submit" disabled={pending} className={button}>{indicator ? <T id="Simpan Indikator" en="Save Indicator" /> : <T id="Tambah Indikator" en="Add Indicator" />}</button>
       </div>
     </form>

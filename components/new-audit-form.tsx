@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { createAuditDraft, type AuditActionState } from "@/app/actions/audits";
-import { LocalizedText, T, useUiPreferences } from "@/components/ui-preferences";
+import { LocalizedText, Msg, T, useUiPreferences } from "@/components/ui-preferences";
 import { localizeCampusText } from "@/lib/localization";
 
 type ReportOption = { id: number; institutionId: number; title: string; institution: string; zone: string; location: string; confirmations: number };
@@ -28,18 +28,18 @@ export function NewAuditForm({
           <option value=""><T id="Pilih gedung kampus" en="Choose a campus building" /></option>
           {institutions.map((institution) => <option key={institution.id} value={institution.id}>{institution.name} · {localizeCampusText(institution.location, language)}</option>)}
         </select>
-        {state.fieldErrors?.institutionId && <p className="mt-1 text-sm text-red-800">{state.fieldErrors.institutionId}</p>}
+        {state.fieldErrors?.institutionId && <p className="mt-1 text-sm text-red-800"><Msg text={state.fieldErrors.institutionId} /></p>}
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="audit-area" className="block text-sm font-semibold"><T id="Cakupan area/gedung" en="Area/building scope" /></label>
           <input id="audit-area" name="area" required minLength={3} maxLength={150} placeholder={language === "en" ? "Example: Main building and parking area" : "Contoh: Gedung utama dan area parkir"} className="mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2" />
-          {state.fieldErrors?.area && <p className="mt-1 text-sm text-red-800">{state.fieldErrors.area}</p>}
+          {state.fieldErrors?.area && <p className="mt-1 text-sm text-red-800"><Msg text={state.fieldErrors.area} /></p>}
         </div>
         <div>
           <label htmlFor="audit-period" className="block text-sm font-semibold"><T id="Periode audit" en="Audit period" /></label>
           <input id="audit-period" name="period" required maxLength={50} defaultValue={`${new Date().getFullYear()}-S1`} placeholder="Contoh: 2026-S1" className="mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2" />
-          {state.fieldErrors?.period && <p className="mt-1 text-sm text-red-800">{state.fieldErrors.period}</p>}
+          {state.fieldErrors?.period && <p className="mt-1 text-sm text-red-800"><Msg text={state.fieldErrors.period} /></p>}
         </div>
       </div>
       <fieldset>
@@ -57,7 +57,7 @@ export function NewAuditForm({
           </ul>
         ) : <p className="mt-2 text-sm text-gray-600">{institutionId ? (language === "en" ? "No open reports for this building." : "Tidak ada laporan terbuka untuk gedung ini.") : (language === "en" ? "Choose a building to see reports that can be linked." : "Pilih gedung untuk melihat laporan yang dapat ditautkan.")}</p>}
       </fieldset>
-      {state.error && <p role="alert" className="text-sm font-semibold text-red-800">{state.error}</p>}
+      {state.error && <p role="alert" className="text-sm font-semibold text-red-800"><Msg text={state.error} /></p>}
       <button type="submit" disabled={pending} className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60">
         {pending ? (language === "en" ? "Creating draft..." : "Membuat draft...") : (language === "en" ? "Start Audit · Save Draft" : "Mulai Audit · Simpan Draft")}
       </button>

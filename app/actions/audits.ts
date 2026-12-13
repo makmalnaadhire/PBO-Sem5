@@ -7,19 +7,20 @@ import { z } from "zod";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { EvidenceUploadError, MAX_EVIDENCE_IMAGE_BYTES, saveEvidenceImage } from "@/lib/image-storage";
+import { COMPLIANCE_LABEL, REPORT_STATUS_LABEL } from "@/lib/labels";
 import { complianceFor, ITEM_SCORE, totalScore, type ResponseValue, type ScoredItem } from "@/lib/scoring";
 
 const setupSchema = z.object({
   institutionId: z.string().regex(/^\d+$/, "Pilih institusi yang valid"),
-  area: z.string().trim().min(3, "Cakupan area minimal 3 karakter").max(150),
-  period: z.string().trim().min(4, "Periode audit wajib diisi").max(50),
+  area: z.string().trim().min(3, "Cakupan area minimal 3 karakter").max(150, "Cakupan area maksimal 150 karakter"),
+  period: z.string().trim().min(4, "Periode audit wajib diisi").max(50, "Periode audit maksimal 50 karakter"),
 });
 
 const responseValues = ["memenuhi", "sebagian", "tidak_memenuhi", "na"] as const;
 const reviewSchema = z.object({
   reportId: z.coerce.number().int().positive(),
   status: z.enum(["ditinjau", "terjadwal", "ditolak"]),
-  reason: z.string().trim().max(1000).optional(),
+  reason: z.string().trim().max(1000, "Alasan penolakan maksimal 1000 karakter").optional(),
 }).superRefine((value, ctx) => {
   if (value.status === "ditolak" && !value.reason) {
     ctx.addIssue({ code: "custom", path: ["reason"], message: "Alasan penolakan wajib diisi." });
@@ -116,7 +117,7 @@ export async function updatePublicReportReview(_previous: AuditActionState, form
   revalidatePath("/dashboard/auditor");
   revalidatePath(`/institutions/${report.id_institution}`);
   revalidatePath("/my-reports");
-  return { success: `Status laporan berhasil diubah menjadi ${parsed.data.status === "ditolak" ? "ditolak" : parsed.data.status}.` };
+  return { success: `Status laporan berhasil diubah menjadi ${REPORT_STATUS_LABEL[parsed.data.status]}.` };
 }
 
 export async function saveAudit(_previous: AuditActionState, formData: FormData): Promise<AuditActionState> {
@@ -289,5 +290,5 @@ export async function saveAudit(_previous: AuditActionState, formData: FormData)
     revalidatePath(`/institutions/${audit.id_institution}`);
     redirect(callback);
   }
-  return { success: `Draft audit tersimpan. Skor sementara ${score.toFixed(2)} (${complianceFor(score)}).` };
+  return { success: `Draft audit tersimpan. Skor sementara ${score.toFixed(2)} (${COMPLIANCE_LABEL[complianceFor(score)]}).` };
 }
