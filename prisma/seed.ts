@@ -70,34 +70,40 @@ const ZONES: ZoneSeed[] = [
 
 const INSTITUTIONS = [
   {
-    nama_institusi: "SMA Negeri 1 Bandung",
-    jenis_institusi: "sekolah",
-    lokasi_wilayah: "Bandung, Jawa Barat",
-    alamat_lengkap: "Jl. Ir. H. Juanda No. 93, Bandung",
-  },
-  {
-    nama_institusi: "Universitas Nusantara Inklusif",
+    nama_institusi: "Institut Teknologi Kalimantan (ITK)",
     jenis_institusi: "kampus",
-    lokasi_wilayah: "Yogyakarta, DI Yogyakarta",
-    alamat_lengkap: "Jl. Kaliurang Km 5, Sleman, Yogyakarta",
+    lokasi_wilayah: "Balikpapan Utara, Kota Balikpapan",
+    alamat_lengkap: "Kampus ITK, Jl. Soekarno-Hatta Km 15, Karang Joang, Balikpapan Utara",
   },
   {
-    nama_institusi: "Balai Latihan Kerja Surabaya",
-    jenis_institusi: "pelatihan",
-    lokasi_wilayah: "Surabaya, Jawa Timur",
-    alamat_lengkap: "Jl. Raya Darmo Permai No. 12, Surabaya",
+    nama_institusi: "Universitas Balikpapan (UNIBA)",
+    jenis_institusi: "kampus",
+    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
+    alamat_lengkap: "Kampus UNIBA, Jl. Pupuk Raya, Gn. Bahagia, Balikpapan Selatan",
   },
   {
-    nama_institusi: "Kantor Layanan Publik Kota Semarang",
-    jenis_institusi: "layanan_publik",
-    lokasi_wilayah: "Semarang, Jawa Tengah",
-    alamat_lengkap: "Jl. Pemuda No. 148, Semarang",
-  },
-  {
-    nama_institusi: "SMK Negeri 2 Medan",
+    nama_institusi: "SMA Negeri 1 Balikpapan",
     jenis_institusi: "sekolah",
-    lokasi_wilayah: "Medan, Sumatera Utara",
-    alamat_lengkap: "Jl. Tuasan No. 5, Medan",
+    lokasi_wilayah: "Balikpapan Kota, Kota Balikpapan",
+    alamat_lengkap: "Jl. Kapten Piere Tendean No. 1, Balikpapan Kota",
+  },
+  {
+    nama_institusi: "SMK Negeri 1 Balikpapan",
+    jenis_institusi: "sekolah",
+    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
+    alamat_lengkap: "Jl. Marsma R. Iswahyudi, Sepinggan, Balikpapan Selatan",
+  },
+  {
+    nama_institusi: "Balai Latihan Kerja (BLK) Balikpapan",
+    jenis_institusi: "pelatihan",
+    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
+    alamat_lengkap: "Balai Latihan Kerja Balikpapan, kawasan Sepinggan, Balikpapan Selatan",
+  },
+  {
+    nama_institusi: "Mal Pelayanan Publik (MPP) Kota Balikpapan",
+    jenis_institusi: "layanan_publik",
+    lokasi_wilayah: "Balikpapan Selatan, Kota Balikpapan",
+    alamat_lengkap: "Mal Pelayanan Publik Kota Balikpapan, Jl. Ruhui Rahayu I, Balikpapan Selatan",
   },
 ] as const;
 
@@ -166,6 +172,7 @@ async function main() {
   const patterns: Record<number, ResponseValue[]> = {
     0: ["memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "sebagian"],
     1: ["sebagian", "tidak_memenuhi", "sebagian", "memenuhi", "memenuhi", "tidak_memenuhi", "sebagian", "memenuhi", "sebagian", "sebagian", "sebagian", "na", "memenuhi", "tidak_memenuhi", "sebagian", "memenuhi", "sebagian"],
+    2: ["memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi", "memenuhi", "memenuhi", "sebagian", "memenuhi", "memenuhi"],
   };
 
   for (const [instIndex, values] of Object.entries(patterns)) {
@@ -205,10 +212,10 @@ async function main() {
   }
 
   const reports = [
-    { inst: 0, zone: 0, judul: "Ramp terhalang motor parkir", lokasi: "Gedung A, pintu utama", status: "ditinjau" as const },
-    { inst: 0, zone: 2, judul: "Toilet disabilitas dikunci", lokasi: "Gedung B, lantai 1", status: "menunggu" as const },
-    { inst: 1, zone: 1, judul: "Lift sering mati", lokasi: "Gedung Rektorat, lantai 2", status: "terjadwal" as const },
-    { inst: 2, zone: 3, judul: "Jalur evakuasi tertutup barang", lokasi: "Bengkel, lantai dasar", status: "menunggu" as const },
+    { inst: 0, zone: 0, judul: "Ramp terhalang kendaraan parkir", lokasi: "Gedung Laboratorium Terpadu, pintu utama", status: "ditinjau" as const },
+    { inst: 1, zone: 2, judul: "Toilet aksesibel belum dapat digunakan", lokasi: "Gedung Rektorat, lantai 1", status: "terjadwal" as const },
+    { inst: 2, zone: 1, judul: "Koridor menuju ruang kelas memiliki hambatan", lokasi: "Gedung sekolah, lantai 1", status: "selesai" as const },
+    { inst: 4, zone: 3, judul: "Penanda jalur evakuasi belum terlihat jelas", lokasi: "Area ruang pelatihan", status: "menunggu" as const },
   ];
   const created = [];
   for (const r of reports) {

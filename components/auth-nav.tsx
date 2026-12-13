@@ -1,18 +1,20 @@
 import Link from "next/link";
-import { logout } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/dal";
 import { homeForRole } from "@/lib/session";
+import { LogoutButton } from "./logout-button";
+
+const navLink = "rounded px-2 py-1 text-sm font-semibold underline-offset-4 hover:underline";
 
 export async function AuthNav() {
   const user = await getCurrentUser();
 
   if (!user) {
     return (
-      <div className="flex items-center gap-3 text-sm">
-        <Link href="/login" className="font-semibold underline">
+      <div className="flex items-center gap-2">
+        <Link href="/login" className={navLink}>
           Masuk
         </Link>
-        <Link href="/register" className="rounded bg-blue-800 px-3 py-1.5 font-semibold text-white">
+        <Link href="/register" className="rounded bg-blue-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-900">
           Daftar
         </Link>
       </div>
@@ -20,18 +22,24 @@ export async function AuthNav() {
   }
 
   return (
-    <div className="flex items-center gap-3 text-sm">
+    <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+      {user.role === "public_user" && (
+        <>
+          <Link href="/saved" className={navLink}>
+            Tersimpan
+          </Link>
+          <Link href="/my-reports" className={navLink}>
+            Laporan Saya
+          </Link>
+        </>
+      )}
       {user.role !== "public_user" && (
-        <Link href={homeForRole(user.role)} className="font-semibold underline">
+        <Link href={homeForRole(user.role)} className={navLink}>
           Dashboard
         </Link>
       )}
-      <span>{user.nama}</span>
-      <form action={logout}>
-        <button type="submit" className="rounded border border-gray-700 px-3 py-1.5 font-semibold">
-          Keluar
-        </button>
-      </form>
+      <span className="hidden max-w-32 truncate text-sm text-gray-700 sm:inline">{user.nama}</span>
+      <LogoutButton />
     </div>
   );
 }

@@ -1,0 +1,60 @@
+import type { Compliance, ResponseValue } from "./scoring";
+
+export type InstitutionType = "sekolah" | "kampus" | "pelatihan" | "layanan_publik";
+
+export const INSTITUTION_TYPES: InstitutionType[] = ["sekolah", "kampus", "pelatihan", "layanan_publik"];
+export const COMPLIANCE_VALUES: Compliance[] = ["patuh", "perlu_perbaikan", "kritis"];
+
+export const TYPE_LABEL: Record<InstitutionType, string> = {
+  sekolah: "Sekolah",
+  kampus: "Kampus",
+  pelatihan: "Pusat Pelatihan",
+  layanan_publik: "Layanan Publik",
+};
+
+export const COMPLIANCE_LABEL: Record<Compliance, string> = {
+  patuh: "Patuh",
+  perlu_perbaikan: "Perlu Perbaikan",
+  kritis: "Kritis",
+};
+
+export const COMPLIANCE_CLASS: Record<Compliance, string> = {
+  patuh: "border-green-800 bg-green-100 text-green-900",
+  perlu_perbaikan: "border-amber-800 bg-amber-100 text-amber-950",
+  kritis: "border-red-800 bg-red-100 text-red-900",
+};
+
+export const COMPLIANCE_BAR: Record<Compliance, string> = {
+  patuh: "bg-green-700",
+  perlu_perbaikan: "bg-amber-600",
+  kritis: "bg-red-700",
+};
+
+export const RESPONSE_LABEL: Record<ResponseValue, string> = {
+  memenuhi: "Memenuhi",
+  sebagian: "Sebagian",
+  tidak_memenuhi: "Tidak memenuhi",
+  na: "Tidak berlaku",
+};
+
+export const RESPONSE_CLASS: Record<ResponseValue, string> = {
+  memenuhi: "border-green-800 bg-green-100 text-green-900",
+  sebagian: "border-amber-800 bg-amber-100 text-amber-950",
+  tidak_memenuhi: "border-red-800 bg-red-100 text-red-900",
+  na: "border-gray-600 bg-gray-100 text-gray-800",
+};
+
+export const REPORT_STATUS_LABEL: Record<string, string> = {
+  ditinjau: "Ditinjau Auditor",
+  terjadwal: "Masuk Jadwal Audit",
+  selesai: "Selesai",
+};
+
+export function formatDate(date: Date | null | undefined) {
+  if (!date) return "-";
+  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(date);
+}
+
+export function formatScore(score: number) {
+  return Number.isInteger(score) ? String(score) : score.toFixed(1);
+}

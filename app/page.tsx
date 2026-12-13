@@ -1,11 +1,76 @@
-export default function Home() {
+import { Suspense } from "react";
+import { DirectoryFiltersForm } from "@/components/directory-filters";
+import { InstitutionCard } from "@/components/institution-card";
+import { FACILITY_KEYS } from "@/lib/facilities";
+import { getDirectory, type DirectoryFilters } from "@/lib/institutions";
+import { COMPLIANCE_VALUES, INSTITUTION_TYPES, type InstitutionType } from "@/lib/labels";
+import type { Compliance } from "@/lib/scoring";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function first(value: string | string[] | undefined) {
+  return (Array.isArray(value) ? value[0] : value) ?? "";
+}
+
+function parseFilters(raw: Record<string, string | string[] | undefined>): DirectoryFilters {
+  const jenis = first(raw.jenis);
+  const status = first(raw.status);
+  const fasilitas = ([] as string[]).concat(raw.fasilitas ?? []).filter((f) => FACILITY_KEYS.includes(f));
+  return {
+    q: first(raw.q).slice(0, 100),
+    jenis: INSTITUTION_TYPES.includes(jenis as InstitutionType) ? (jenis as InstitutionType) : "",
+    status: COMPLIANCE_VALUES.includes(status as Compliance) ? (status as Compliance) : "",
+    fasilitas,
+  };
+}
+
+async function Directory({ searchParams }: { searchParams: SearchParams }) {
+  const filters = parseFilters(await searchParams);
+  const items = await getDirectory(filters);
+
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold">EduTrax</h1>
-      <p className="mt-3">
-        Platform audit &amp; transparansi aksesibilitas infrastruktur fisik. Direktori institusi
-        akan hadir pada Fase 2.
-      </p>
+    <div className="grid gap-8 lg:grid-cols-[20rem_1fr]">
+      <aside className="h-fit rounded-lg border border-gray-300 bg-gray-50 p-4 lg:sticky lg:top-4">
+        <h2 className="mb-3 text-lg font-bold">Cari &amp; Filter</h2>
+        <DirectoryFiltersForm filters={filters} />
+      </aside>
+
+      <section aria-labelledby="hasil">
+        <h2 id="hasil" className="text-lg font-bold">
+          Direktori Institusi
+        </h2>
+        <p className="mb-4 text-sm text-gray-700" role="status">
+          {items.length} institusi ditemukan
+        </p>
+        {items.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-gray-400 p-8 text-center text-gray-700">
+            Tidak ada institusi yang cocok dengan pencarian atau filter Anda.
+          </p>
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2">
+            {items.map((item) => (
+              <InstitutionCard key={item.id} item={item} />
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
+
+export default function Home({ searchParams }: PageProps<"/">) {
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 py-8">
+      <section className="mb-8">
+        <h1 className="text-3xl font-extrabold tracking-tight">Audit Aksesibilitas Fasilitas Fisik Kota Balikpapan</h1>
+        <p className="mt-2 max-w-2xl text-gray-700">
+          Temukan skor audit resmi, fasilitas ramah disabilitas, dan laporan kendala di sekolah, kampus,
+          pusat pelatihan, serta layanan publik di berbagai kecamatan Kota Balikpapan.
+        </p>
+      </section>
+      <Suspense fallback={<p role="status">Memuat direktori...</p>}>
+        <Directory searchParams={searchParams as SearchParams} />
+      </Suspense>
     </main>
   );
 }
