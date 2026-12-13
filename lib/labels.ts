@@ -45,9 +45,12 @@ export const RESPONSE_CLASS: Record<ResponseValue, string> = {
 };
 
 export const REPORT_STATUS_LABEL: Record<string, string> = {
+  menunggu: "Menunggu Tinjauan",
   ditinjau: "Ditinjau Auditor",
   terjadwal: "Masuk Jadwal Audit",
   selesai: "Selesai",
+  ditolak: "Ditolak",
+  arsip: "Diarsipkan",
 };
 
 export function formatDate(date: Date | null | undefined) {

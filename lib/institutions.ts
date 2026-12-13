@@ -21,9 +21,10 @@ export type DirectoryItem = {
   audited: boolean;
   auditTerakhir: Date | null;
   fasilitas: FacilityKey[];
+  saved: boolean;
 };
 
-export async function getDirectory(filters: DirectoryFilters): Promise<DirectoryItem[]> {
+export async function getDirectory(filters: DirectoryFilters, userId: number | null = null): Promise<DirectoryItem[]> {
   const rows = await prisma.institution.findMany({
     where: { status_aktif: true },
     orderBy: { nama_institusi: "asc" },
@@ -34,6 +35,9 @@ export async function getDirectory(filters: DirectoryFilters): Promise<Directory
         take: 1,
         include: { responses: { include: { indicator: true } } },
       },
+      saved_institutions: userId
+        ? { where: { id_user: userId }, select: { id_saved: true } }
+        : false,
     },
   });
 
@@ -52,6 +56,7 @@ export async function getDirectory(filters: DirectoryFilters): Promise<Directory
         audited: !!audit,
         auditTerakhir: audit?.published_at ?? null,
         fasilitas: audit ? availableFacilities(audit.responses) : [],
+        saved: Array.isArray(r.saved_institutions) && r.saved_institutions.length > 0,
       };
     })
     .filter((i) => {
@@ -80,6 +85,7 @@ export type ZoneBreakdown = {
 
 export type PublicReportItem = {
   id: number;
+  idPelapor: number;
   judul: string;
   zona: string;
   lokasi: string;
@@ -174,6 +180,7 @@ export async function getInstitutionDetail(id: number, userId: number | null) {
     zones: breakdown,
     reports: reports.map<PublicReportItem>((r) => ({
       id: r.id_report,
+      idPelapor: r.id_user,
       judul: r.judul_kendala,
       zona: r.zone.nama_zona,
       lokasi: r.detail_lokasi,

@@ -49,3 +49,6 @@ next-env.d.ts
 # uploads
 /public/uploads/*
 !/public/uploads/.gitkeep
+!/public/uploads/reports/
+/public/uploads/reports/*
+!/public/uploads/reports/.gitkeep

@@ -22,7 +22,7 @@ export async function AuthNav() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+    <nav aria-label="Navigasi akun" className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
       {user.role === "public_user" && (
         <>
           <Link href="/saved" className={navLink}>
@@ -40,6 +40,6 @@ export async function AuthNav() {
       )}
       <span className="hidden max-w-32 truncate text-sm text-gray-700 sm:inline">{user.nama}</span>
       <LogoutButton />
-    </div>
+    </nav>
   );
 }

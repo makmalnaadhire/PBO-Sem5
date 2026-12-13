@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ComplianceBadge, ScoreBar } from "@/components/compliance";
 import { InteractionButton } from "@/components/interaction-button";
+import { ConfirmationButton } from "@/components/confirmation-button";
+import { ReportForm } from "@/components/report-form";
+import { SavedInstitutionButton } from "@/components/saved-institution-button";
 import { getCurrentUser } from "@/lib/dal";
 import { FACILITIES } from "@/lib/facilities";
 import { getInstitutionDetail } from "@/lib/institutions";
@@ -43,12 +46,20 @@ async function Detail({ params }: { params: Params }) {
             <p className="text-sm text-gray-700">{data.alamat}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <InteractionButton viewer={viewer} callbackUrl={path} variant="primary">
-              Lapor Kendala
-            </InteractionButton>
-            <InteractionButton viewer={viewer} callbackUrl={path}>
-              {data.saved ? "Tersimpan" : "Simpan Institusi"}
-            </InteractionButton>
+            {user?.role === "public_user" ? (
+              <a href="#form-laporan" className="inline-flex items-center justify-center rounded border border-blue-800 bg-blue-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-900">
+                Lapor Kendala
+              </a>
+            ) : (
+              <InteractionButton viewer={viewer} callbackUrl={`${path}#form-laporan`} variant="primary">
+                Lapor Kendala
+              </InteractionButton>
+            )}
+            {user?.role === "public_user" ? (
+              <SavedInstitutionButton institutionId={data.id} initialSaved={data.saved} />
+            ) : (
+              <InteractionButton viewer={viewer} callbackUrl={path}>Simpan Institusi</InteractionButton>
+            )}
           </div>
         </div>
 
@@ -66,6 +77,13 @@ async function Detail({ params }: { params: Params }) {
           </p>
         )}
       </header>
+
+      {user?.role === "public_user" && (
+        <ReportForm
+          institutionId={data.id}
+          zones={data.zones.map((zone) => ({ id: zone.id, nama: zone.nama }))}
+        />
+      )}
 
       <section aria-labelledby="skor" className="mt-6 rounded-lg border border-gray-300 bg-white p-5 shadow-sm">
         <h2 id="skor" className="text-xl font-bold">
@@ -213,12 +231,24 @@ async function Detail({ params }: { params: Params }) {
                 </p>
                 <p className="mt-2 text-sm">{r.deskripsi}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <InteractionButton viewer={viewer} callbackUrl={`${path}#laporan-${r.id}`}>
-                    {r.dikonfirmasiSaya ? "Batalkan Konfirmasi" : "Konfirmasi / Saya Juga Mengalami"}
-                  </InteractionButton>
-                  <p className="text-sm font-semibold" aria-live="polite">
-                    {r.konfirmasi} konfirmasi
-                  </p>
+                  {!user ? (
+                    <>
+                      <InteractionButton viewer={viewer} callbackUrl={`${path}#laporan-${r.id}`}>
+                        Konfirmasi / Saya Juga Mengalami
+                      </InteractionButton>
+                      <p className="text-sm font-semibold">{r.konfirmasi} konfirmasi</p>
+                    </>
+                  ) : user.role === "public_user" && r.idPelapor !== user.id ? (
+                    <ConfirmationButton
+                      reportId={r.id}
+                      initialConfirmed={r.dikonfirmasiSaya}
+                      initialCount={r.konfirmasi}
+                    />
+                  ) : (
+                    <p className="text-sm font-semibold">
+                      {r.idPelapor === user.id ? "Laporan Anda" : "Konfirmasi"} · {r.konfirmasi} konfirmasi
+                    </p>
+                  )}
                 </div>
               </li>
             ))}

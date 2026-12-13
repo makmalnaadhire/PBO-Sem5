@@ -3,8 +3,11 @@ import { FACILITIES } from "@/lib/facilities";
 import type { DirectoryItem } from "@/lib/institutions";
 import { formatDate, formatScore, TYPE_LABEL } from "@/lib/labels";
 import { ComplianceBadge, ScoreBar } from "./compliance";
+import { InteractionButton } from "./interaction-button";
+import { SavedInstitutionButton } from "./saved-institution-button";
+import type { Viewer } from "./interaction-button";
 
-export function InstitutionCard({ item }: { item: DirectoryItem }) {
+export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer: Viewer }) {
   const facilityLabels = FACILITIES.filter((f) => item.fasilitas.includes(f.key));
 
   return (
@@ -56,6 +59,15 @@ export function InstitutionCard({ item }: { item: DirectoryItem }) {
       >
         Lihat detail<span className="sr-only"> {item.nama}</span>
       </Link>
+      <div className="mt-2 self-start">
+        {viewer?.role === "public_user" ? (
+          <SavedInstitutionButton institutionId={item.id} initialSaved={item.saved} />
+        ) : (
+          <InteractionButton viewer={viewer} callbackUrl={`/institutions/${item.id}`}>
+            Simpan Institusi
+          </InteractionButton>
+        )}
+      </div>
     </li>
   );
 }

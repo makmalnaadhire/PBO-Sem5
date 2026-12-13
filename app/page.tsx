@@ -5,6 +5,7 @@ import { FACILITY_KEYS } from "@/lib/facilities";
 import { getDirectory, type DirectoryFilters } from "@/lib/institutions";
 import { COMPLIANCE_VALUES, INSTITUTION_TYPES, type InstitutionType } from "@/lib/labels";
 import type { Compliance } from "@/lib/scoring";
+import { getCurrentUser } from "@/lib/dal";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -26,7 +27,8 @@ function parseFilters(raw: Record<string, string | string[] | undefined>): Direc
 
 async function Directory({ searchParams }: { searchParams: SearchParams }) {
   const filters = parseFilters(await searchParams);
-  const items = await getDirectory(filters);
+  const user = await getCurrentUser();
+  const items = await getDirectory(filters, user?.role === "public_user" ? user.id : null);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[20rem_1fr]">
@@ -49,7 +51,7 @@ async function Directory({ searchParams }: { searchParams: SearchParams }) {
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {items.map((item) => (
-              <InstitutionCard key={item.id} item={item} />
+              <InstitutionCard key={item.id} item={item} viewer={user ? { role: user.role } : null} />
             ))}
           </ul>
         )}
