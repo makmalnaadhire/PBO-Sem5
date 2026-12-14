@@ -2,7 +2,7 @@
 
 /*
  * ============================================================
- * DESIGN TOKEN EDUTRAX
+ * DESIGN TOKEN EDUTRAX (gaya visual: docs/design/stitch/)
  * Nilai mentah ada di :root; mode Kontras Tinggi cukup menimpa
  * nilai-nilai ini (lihat blok html[data-high-contrast="true"]).
  * Rasio kontras WCAG 2.x tiap pasangan dicatat di samping nilai
@@ -11,55 +11,56 @@
  * ============================================================
  */
 :root {
-  /* Brand: biru navy kelembagaan */
-  --brand: #1b4f72;        /* putih di atasnya 8.72:1; sebagai tautan di surface 8.72:1, di page 8.19:1 */
-  --brand-hover: #133a55;  /* putih di atasnya 11.90:1 */
-  --brand-soft: #e8f1f7;   /* latar lembut; teks brand di atasnya 7.62:1 */
+  /* Brand: hijau pinus kelembagaan (palet Stitch "Deep Forest Pine") */
+  --brand: #14362d;        /* putih di atasnya 13.16:1; sebagai tautan di surface 13.16:1, di page 11.97:1 */
+  --brand-hover: #0f2922;  /* putih di atasnya 15.43:1 */
+  --brand-soft: #e6f0ec;   /* latar lembut; teks brand di atasnya 11.31:1 */
   --on-brand: #ffffff;
-  --brand-ink: var(--brand); /* teks & garis berwarna brand (bukan isi blok); 8.72:1 di surface */
+  --brand-ink: var(--brand); /* teks & garis berwarna brand (bukan isi blok); 13.16:1 di surface */
   --link: var(--brand);
 
-  /* Permukaan */
-  --page: #f6f8fa;          /* latar halaman */
+  /* Permukaan (pasir hangat) */
+  --page: #f6f4ee;          /* latar halaman */
   --surface: #ffffff;       /* kartu, panel, form */
-  --surface-muted: #eef2f5; /* blok sekunder, baris tabel */
+  --surface-muted: #efece3; /* blok sekunder, baris tabel */
 
   /* Garis */
-  --border: #d3dbe3;        /* dekoratif/pemisah (bukan batas kontrol) */
-  --border-strong: #6b7885; /* batas input & kontrol: 4.52:1 di surface */
+  --border: #c5d5ce;        /* HANYA dekoratif: garis kartu/pemisah (1.52:1, bukan batas kontrol) */
+  --outline: #64736d;       /* batas kontrol form & tombol outline: 4.98:1 di surface · 4.53:1 di page · 4.22:1 di surface-muted */
+  --border-strong: var(--outline);
 
   /* Teks */
-  --text: #15212c;          /* 16.33:1 di surface · 15.34:1 di page · 14.51:1 di surface-muted */
-  --text-muted: #4b5a68;    /* 7.09:1 di surface · 6.66:1 di page · 6.30:1 di surface-muted */
-  --danger: #a32020;        /* 7.54:1 di surface · 6.44:1 di status-gagal-bg */
+  --text: #1a211e;          /* 16.40:1 di surface · 14.91:1 di page · 13.89:1 di surface-muted */
+  --text-muted: #3e4c46;    /* 9.02:1 di surface · 8.21:1 di page · 7.64:1 di surface-muted */
+  --danger: #ba1a1a;        /* 6.46:1 di surface · 5.29:1 di status-gagal-bg */
 
   /* Status audit: teks / latar / garis / isi meter */
-  --status-memenuhi: #14532d;          /* 8.02:1 di latarnya */
-  --status-memenuhi-bg: #e6f4ea;
-  --status-memenuhi-border: #2f7d4f;   /* 4.44:1 di latarnya */
-  --status-memenuhi-solid: #2f7d4f;    /* 3.90:1 di meter-track */
+  --status-memenuhi: #14532d;          /* 8.30:1 di latarnya */
+  --status-memenuhi-bg: #dcfce7;
+  --status-memenuhi-border: #15803d;   /* 4.57:1 di latarnya */
+  --status-memenuhi-solid: #15803d;    /* putih di atasnya 5.02:1 · 3.70:1 di meter-track */
 
-  --status-sebagian: #6a4300;          /* 7.74:1 di latarnya */
-  --status-sebagian-bg: #fcf1d6;
-  --status-sebagian-border: #a86b00;   /* 3.92:1 di latarnya */
-  --status-sebagian-solid: #a86b00;    /* 3.41:1 di meter-track */
+  --status-sebagian: #78350f;          /* 8.15:1 di latarnya */
+  --status-sebagian-bg: #fef3c7;
+  --status-sebagian-border: #b45309;   /* 4.51:1 di latarnya */
+  --status-sebagian-solid: #b45309;    /* 3.70:1 di meter-track */
 
-  --status-gagal: #8f1d1d;             /* tidak memenuhi · 7.59:1 di latarnya */
-  --status-gagal-bg: #fbe9e9;
-  --status-gagal-border: #b42318;      /* 5.61:1 di latarnya */
-  --status-gagal-solid: #b42318;       /* 5.08:1 di meter-track */
+  --status-gagal: #7f1d1d;             /* tidak memenuhi · 8.20:1 di latarnya */
+  --status-gagal-bg: #fee2e2;
+  --status-gagal-border: #b91c1c;      /* 5.30:1 di latarnya */
+  --status-gagal-solid: #b91c1c;       /* 4.77:1 di meter-track */
 
-  --status-belum: #3e4853;             /* belum diaudit · 8.06:1 di latarnya */
-  --status-belum-bg: #eceff2;
-  --status-belum-border: #6b7885;      /* 3.91:1 di latarnya */
+  --status-belum: #27272a;             /* belum diaudit · 13.55:1 di latarnya */
+  --status-belum-bg: #f4f4f5;
+  --status-belum-border: #52525b;      /* 7.03:1 di latarnya */
 
-  --status-na: #3c4a63;                /* tidak berlaku · 7.82:1 di latarnya */
-  --status-na-bg: #edf0f6;
-  --status-na-border: #6e7c96;         /* 3.69:1 di latarnya */
+  --status-na: #334155;                /* tidak berlaku · 8.40:1 di latarnya */
+  --status-na-bg: #e2e8f0;
+  --status-na-border: var(--outline);  /* 4.04:1 di latarnya */
 
-  --meter-track: #dde3e9;
+  --meter-track: #e1ddd2;
 
-  /* Fokus: kuning + cincin gelap (kuning vs cincin 10.66:1) */
+  /* Fokus: kuning + cincin gelap (kuning vs cincin 10.71:1) */
   --focus: #facc15;
   --focus-ring: var(--text);
 }
@@ -78,6 +79,7 @@
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-outline: var(--outline);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-danger: var(--danger);
@@ -103,21 +105,22 @@
   --color-meter-track: var(--meter-track);
   --color-focus: var(--focus);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Dua keluarga huruf: Red Hat Display (judul) + Commissioner (isi & angka skor). */
+  --font-sans: var(--font-body-face);
   --font-display: var(--font-display-face);
 }
 
 /* Skala radius, bayangan, dan spasi semantik (utilitas: rounded-card, shadow-card, p-card, gap-stack, ...). */
 @theme {
-  --radius-control: 0.375rem; /* input, tombol */
+  --radius-control: 0.5rem;   /* input, tombol */
   --radius-card: 0.75rem;     /* kartu, panel */
   --radius-panel: 1rem;       /* blok besar, dialog */
   --radius-pill: 9999px;      /* badge status */
 
-  --shadow-card: 0 1px 2px rgb(21 33 44 / 0.06), 0 1px 3px rgb(21 33 44 / 0.08);
-  --shadow-raised: 0 4px 12px rgb(21 33 44 / 0.08), 0 2px 4px rgb(21 33 44 / 0.06);
-  --shadow-overlay: 0 16px 40px rgb(21 33 44 / 0.18);
+  /* Gaya Stitch: hierarki lewat garis tipis, bayangan sangat ringan. */
+  --shadow-card: 0 1px 2px rgb(26 33 30 / 0.05);
+  --shadow-raised: 0 4px 12px rgb(26 33 30 / 0.08), 0 1px 3px rgb(26 33 30 / 0.06);
+  --shadow-overlay: 0 16px 40px rgb(26 33 30 / 0.18);
 
   --spacing-gutter: 1rem;     /* jarak tepi halaman (mobile) */
   --spacing-stack: 1rem;      /* jarak antarelemen dalam kartu */
@@ -127,7 +130,7 @@
 
 @layer base {
   h1, h2, h3 {
-    font-family: var(--font-display-face), var(--font-geist-sans), Arial, sans-serif;
+    font-family: var(--font-display-face), var(--font-body-face), Arial, sans-serif;
     letter-spacing: -0.01em;
   }
 }
@@ -135,7 +138,9 @@
 body {
   background: var(--page);
   color: var(--text);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-face), Arial, Helvetica, sans-serif;
+  font-size: 1rem; /* isi teks minimal 16px */
+  line-height: 1.5;
 }
 
 :focus-visible {
@@ -178,7 +183,7 @@ html[data-high-contrast="true"] {
   --surface: #000000;
   --surface-muted: #000000;
   --border: #ffffff;
-  --border-strong: #ffffff;
+  --outline: #ffffff;
   --text: #ffffff;
   --text-muted: #ffffff;
   --danger: #ffeb3b;

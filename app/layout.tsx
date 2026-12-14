@@ -1,27 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Commissioner, Red_Hat_Display } from "next/font/google";
 import { AuthNav } from "@/components/auth-nav";
 import { T, UiControls, UiPreferencesProvider } from "@/components/ui-preferences";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Dua keluarga huruf (Aturan Redesain UI): Commissioner untuk isi, label, dan
+// angka skor (tabular-nums); Red Hat Display untuk judul.
+const bodyFont = Commissioner({
+  variable: "--font-body-face",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Font display untuk judul (h1–h3). Plus Jakarta Sans dirancang di Indonesia,
-// tegas namun ramah, cocok untuk platform audit kampus.
-const displayFont = Plus_Jakarta_Sans({
+const displayFont = Red_Hat_Display({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -31,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} h-full antialiased`}>
+    <html lang="id" className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <UiPreferencesProvider>
           <a href="#main-content" className="skip-link"><T id="Lewati ke konten utama" en="Skip to main content" /></a>
