@@ -5,7 +5,8 @@ import { Icon } from "./icons";
 import { LogoutButton } from "./logout-button";
 import { T } from "./ui-preferences";
 
-const navLink = "inline-flex min-h-11 items-center rounded-control px-3 text-base font-semibold text-text underline-offset-4 hover:bg-surface-muted hover:underline";
+// Tautan di header gelap (teks putih 15.43:1 di brand-strong).
+const navLink = "inline-flex min-h-11 items-center rounded-control px-3 text-base font-semibold text-on-brand underline-offset-4 hover:bg-brand hover:underline";
 
 export async function AuthNav() {
   const user = await getCurrentUser();
@@ -16,7 +17,7 @@ export async function AuthNav() {
         <Link href="/login" className={navLink}>
           <T id="Masuk" en="Sign in" />
         </Link>
-        <Link href="/register" className="inline-flex min-h-11 items-center rounded-control bg-brand px-4 text-base font-semibold text-on-brand hover:bg-brand-hover">
+        <Link href="/register" className="inline-flex min-h-11 items-center rounded-control bg-accent-fill px-4 text-base font-bold text-on-accent hover:underline">
           <T id="Daftar" en="Register" />
         </Link>
       </div>
@@ -41,7 +42,7 @@ export async function AuthNav() {
           <T id="Dashboard" en="Dashboard" />
         </Link>
       )}
-      <span className="inline-flex min-h-11 max-w-48 items-center gap-1.5 truncate px-1 text-base text-text-muted"><Icon name="person" className="size-5" />{user.nama}</span>
+      <span className="inline-flex min-h-11 max-w-48 items-center gap-1.5 truncate px-1 text-base text-on-brand"><Icon name="person" className="size-5" />{user.nama}</span>
       <LogoutButton />
     </nav>
   );

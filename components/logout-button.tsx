@@ -55,7 +55,7 @@ export function LogoutButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-border-strong px-4 text-base font-semibold hover:bg-surface-muted"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-on-brand px-4 text-base font-semibold text-on-brand hover:bg-brand"
       >
         <Icon name="logout" className="size-5" />
         <T id="Keluar" en="Sign out" />
@@ -73,7 +73,7 @@ export function LogoutButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="w-full max-w-sm rounded-card bg-surface p-6 shadow-overlay"
+            className="w-full max-w-sm rounded-card bg-surface p-6 text-text shadow-overlay"
           >
             <h2 id={titleId} className="text-lg font-bold text-text">
               <T id="Apakah Anda yakin ingin keluar?" en="Are you sure you want to sign out?" />

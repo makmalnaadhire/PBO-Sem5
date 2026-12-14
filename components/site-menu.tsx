@@ -40,7 +40,7 @@ export function SiteMenu({ children }: { children: ReactNode }) {
         aria-expanded={expanded}
         aria-controls="site-menu-panel"
         onClick={() => setExpanded(!expanded)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-outline px-3 text-sm font-bold text-text hover:bg-surface-muted aria-expanded:bg-brand-soft md:hidden"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-on-brand px-3 text-base font-bold text-on-brand hover:bg-brand aria-expanded:bg-brand md:hidden"
       >
         <Icon name={expanded ? "close" : "menu"} className="size-5" />
         <span><T id="Menu" en="Menu" /></span>
@@ -50,7 +50,7 @@ export function SiteMenu({ children }: { children: ReactNode }) {
         aria-label={language === "en" ? "Site menu" : "Menu situs"}
         role="region"
         onClick={closeOnLink}
-        className={`${expanded ? "flex" : "hidden"} w-full flex-col items-stretch gap-3 border-t border-border pt-3 pb-1 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-3 md:gap-y-2 md:border-t-0 md:p-0`}
+        className={`${expanded ? "flex" : "hidden"} w-full flex-col items-stretch gap-3 border-t border-on-brand/30 pt-3 pb-1 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-3 md:gap-y-2 md:border-t-0 md:p-0`}
       >
         {children}
       </div>

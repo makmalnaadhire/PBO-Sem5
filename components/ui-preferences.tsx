@@ -111,22 +111,23 @@ function CheckIcon() {
 }
 
 // Tombol pilihan: aktif = latar brand + centang; tidak aktif = latar permukaan.
-const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-sm font-bold";
-const toggleState = "bg-surface text-text hover:bg-surface-muted aria-pressed:bg-brand aria-pressed:text-on-brand";
+const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-base font-bold";
+// Kontrol ini hanya dipakai di header gelap: tidak aktif = garis putih, aktif = blok aksen mint.
+const toggleState = "bg-brand-strong text-on-brand hover:bg-brand aria-pressed:bg-accent-fill aria-pressed:text-on-accent";
 
 export function UiControls() {
   const { language, setLanguage, highContrast, setHighContrast } = useUiPreferences();
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label={language === "en" ? "Display preferences" : "Preferensi tampilan"}>
-      <div className="inline-flex rounded-control border border-border-strong" role="group" aria-label={language === "en" ? "Language" : "Bahasa"}>
+      <div className="inline-flex rounded-control border border-on-brand" role="group" aria-label={language === "en" ? "Language" : "Bahasa"}>
         <button type="button" aria-pressed={language === "id"} onClick={() => setLanguage("id")} className={`${toggleBase} ${toggleState} rounded-l-control`}>
           {language === "id" && <CheckIcon />}ID<span className="sr-only"> (<T id="Bahasa Indonesia" en="Indonesian" />)</span>
         </button>
-        <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={`${toggleBase} ${toggleState} rounded-r-control border-l border-border-strong`}>
+        <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={`${toggleBase} ${toggleState} rounded-r-control border-l border-on-brand`}>
           {language === "en" && <CheckIcon />}EN<span className="sr-only"> (<T id="Bahasa Inggris" en="English" />)</span>
         </button>
       </div>
-      <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className={`${toggleBase} ${toggleState} rounded-control border border-border-strong`}>
+      <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className={`${toggleBase} ${toggleState} rounded-control border border-on-brand`}>
         {highContrast ? <CheckIcon /> : <Icon name="contrast" className="size-4" />}
         {highContrast ? <T id="Kontras Tinggi: Aktif" en="High Contrast: On" /> : <T id="Kontras Tinggi" en="High Contrast" />}
       </button>

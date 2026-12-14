@@ -32,14 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <UiPreferencesProvider>
           <a href="#main-content" className="skip-link"><T id="Lewati ke konten utama" en="Skip to main content" /></a>
-          <header data-site-nav className="border-b border-border bg-surface">
+          {/* Header gaya papan petunjuk: hijau tua + garis aksen mint 4px. */}
+          <header data-site-nav className="border-b-4 border-accent bg-brand-strong text-on-brand">
             <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
-              <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 rounded-control pr-1">
-                <span aria-hidden="true" className="grid size-9 place-items-center rounded-control bg-brand text-on-brand">
-                  <Icon name="accessibleForward" className="size-6" />
+              <Link href="/" className="inline-flex min-h-11 items-center gap-3 rounded-control pr-1 text-on-brand">
+                <span aria-hidden="true" className="grid size-11 place-items-center rounded-control bg-accent-fill text-on-accent">
+                  <Icon name="accessibleForward" className="size-7" />
                 </span>
-                <span className="font-display text-lg leading-tight font-extrabold tracking-tight">
-                  EduTrax<span className="sr-only font-bold text-text-muted sm:not-sr-only"> · Universitas Mulia</span>
+                <span className="font-display text-xl leading-tight font-extrabold tracking-tight">
+                  EduTrax<span className="sr-only font-bold sm:not-sr-only"> · Universitas Mulia</span>
                 </span>
               </Link>
               <SiteMenu>
@@ -51,6 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </header>
           <div id="main-content" tabIndex={-1} className="flex-1">{children}</div>
+          <footer data-print-hide className="mt-12 border-t border-border bg-surface">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-6 text-base text-text-muted sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-semibold text-text">EduTrax · Universitas Mulia Balikpapan</p>
+              <p><T id="Platform audit & transparansi aksesibilitas infrastruktur fisik kampus." en="Campus physical infrastructure accessibility audit & transparency platform." /></p>
+            </div>
+          </footer>
         </UiPreferencesProvider>
       </body>
     </html>

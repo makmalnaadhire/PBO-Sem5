@@ -17,6 +17,12 @@
   --brand-soft: #e6f0ec;   /* latar lembut; teks brand di atasnya 11.31:1 */
   --on-brand: #ffffff;
   --brand-ink: var(--brand); /* teks & garis berwarna brand (bukan isi blok); 13.16:1 di surface */
+  --brand-strong: #0f2922;  /* header & papan kode gedung; putih di atasnya 15.43:1 */
+
+  /* Aksen mint papan petunjuk */
+  --accent: #6ee7b7;        /* garis aksen header; 10.13:1 terhadap brand-strong */
+  --accent-fill: var(--accent); /* isi blok aksen (logo, tombol Daftar, toggle aktif di header) */
+  --on-accent: #0f2922;     /* teks di atas accent-fill: 10.13:1 */
   --link: var(--brand);
 
   /* Permukaan (pasir hangat) */
@@ -72,6 +78,10 @@
   --color-brand-soft: var(--brand-soft);
   --color-on-brand: var(--on-brand);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
   --color-link: var(--link);
 
   --color-page: var(--page);
@@ -177,7 +187,11 @@ html[data-high-contrast="true"] {
   --brand-soft: #000000;
   --on-brand: #ffffff;
   --brand-ink: #ffffff;
+  --brand-strong: #000000;
   --link: #ffeb3b;
+  --accent: #ffeb3b;        /* garis aksen header kuning */
+  --accent-fill: #000000;   /* blok aksen jadi hitam; teks/ikon di atasnya kuning 19.56:1 */
+  --on-accent: #ffeb3b;
 
   --page: #000000;
   --surface: #000000;
