@@ -1,24 +1,14 @@
 import Link from "next/link";
-import { FACILITIES, type FacilityKey } from "@/lib/facilities";
 import type { DirectoryItem } from "@/lib/institutions";
 import { formatScore, TYPE_LABEL, TYPE_LABEL_EN } from "@/lib/labels";
 import { ScoreBar, StatusBadge } from "./compliance";
-import { Icon, type IconName } from "./icons";
+import { FacilityGrid } from "./facility-grid";
+import { Icon } from "./icons";
 import { InteractionButton } from "./interaction-button";
 import { SavedInstitutionButton } from "./saved-institution-button";
 import type { Viewer } from "./interaction-button";
 import { LocalizedDate, LocalizedText, T } from "./ui-preferences";
 
-// Piktogram per fasilitas (Material Symbols). Penanda braille memakai touch_app
-// karena Material Symbols tidak punya ikon braille.
-const FACILITY_ICON: Record<FacilityKey, IconName> = {
-  ramp: "accessible",
-  lift: "elevator",
-  toilet: "wc",
-  guiding: "blind",
-  parkir: "parking",
-  braille: "touchApp",
-};
 
 export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer: Viewer }) {
   const titleId = `gedung-${item.id}`;
@@ -74,28 +64,7 @@ export function InstitutionCard({ item, viewer }: { item: DirectoryItem; viewer:
         <div>
           <h4 className="text-base font-semibold"><T id="Fasilitas yang memenuhi standar" en="Facilities meeting standards" /></h4>
           {item.audited ? (
-            <ul className="mt-2 grid grid-cols-3 gap-2">
-              {FACILITIES.map((f) => {
-                const ok = item.fasilitas.includes(f.key);
-                return (
-                  <li
-                    key={f.key}
-                    className={`relative flex min-h-11 flex-col items-center gap-1 rounded-control border px-1 pt-2 pb-1.5 text-center ${ok ? "border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi" : "border-border bg-surface-muted text-text-muted"}`}
-                  >
-                    <Icon name={FACILITY_ICON[f.key]} className="size-6" />
-                    {/* Status ditandai ikon (centang/silang) + teks sr-only, bukan opacity.
-                        text-surface: putih di mode normal (5.02:1 / 6.47:1), hitam di atas kuning saat Kontras Tinggi. */}
-                    <span className={`absolute top-1 right-1 grid size-4 place-items-center rounded-pill ${ok ? "bg-status-memenuhi-solid" : "bg-status-gagal-solid"} text-surface`}>
-                      <Icon name={ok ? "checkSmall" : "closeSmall"} className="size-4" />
-                    </span>
-                    <span className="text-xs leading-tight font-semibold">
-                      <T id={f.label} en={f.labelEn} />
-                      <span className="sr-only">: {ok ? <T id="memenuhi standar" en="meets standard" /> : <T id="belum memenuhi standar" en="does not meet standard yet" />}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mt-2"><FacilityGrid available={item.fasilitas} /></div>
           ) : (
             <p className="mt-2 flex items-start gap-2 rounded-control border border-dashed border-outline bg-surface-muted px-3 py-2.5 text-base text-text-muted">
               <Icon name="schedule" className="mt-0.5 size-5" />

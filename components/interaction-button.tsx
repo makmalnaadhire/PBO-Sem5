@@ -24,7 +24,7 @@ export function InteractionButton({
   variant?: keyof typeof styles;
   children: ReactNode;
 }) {
-  const base = "inline-flex min-h-11 items-center justify-center rounded-control border px-4 text-sm font-semibold";
+  const base = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border px-4 text-base font-semibold";
 
   if (!viewer) {
     return (

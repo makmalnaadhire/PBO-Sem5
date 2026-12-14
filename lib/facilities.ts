@@ -17,3 +17,14 @@ export function availableFacilities(
   const met = responses.filter((r) => r.status_nilai === "memenuhi");
   return FACILITIES.filter((f) => met.some((r) => f.match.test(r.indicator.nama_indikator))).map((f) => f.key);
 }
+
+/**
+ * Indikator audit yang cocok dengan fasilitas `key` dan bernilai tidak_memenuhi,
+ * atau null. Dipakai, misalnya, untuk menampilkan peringatan akses vertikal
+ * hanya bila indikator lift pada audit published memang tidak memenuhi.
+ */
+export function failedFacilityIndicator<T extends { nama: string; status: string }>(items: T[], key: FacilityKey): T | null {
+  const facility = FACILITIES.find((f) => f.key === key);
+  if (!facility) return null;
+  return items.find((item) => item.status === "tidak_memenuhi" && facility.match.test(item.nama)) ?? null;
+}

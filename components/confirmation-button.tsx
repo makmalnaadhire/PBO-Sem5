@@ -43,12 +43,12 @@ export function ConfirmationButton({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={toggle} disabled={pending} aria-pressed={confirmed} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border border-brand-ink px-4 text-sm font-semibold text-brand-ink hover:bg-brand-soft aria-pressed:bg-brand-soft disabled:opacity-60">
-        {confirmed && !pending && <Icon name="checkCircle" />}
+      <button type="button" onClick={toggle} disabled={pending} aria-pressed={confirmed} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border border-brand-ink px-4 text-base font-semibold text-brand-ink hover:bg-brand-soft aria-pressed:bg-brand-soft disabled:opacity-60">
+        <Icon name={confirmed ? "thumbUpFilled" : "thumbUp"} className="size-5" />
         {pending ? <T id="Memperbarui..." en="Updating..." /> : confirmed ? <T id="Batalkan Konfirmasi" en="Cancel Confirmation" /> : <T id="Konfirmasi / Saya Juga Mengalami" en="Confirm / I Experienced This Too" />}
       </button>
-      <p className="text-sm font-semibold" aria-live="polite">{count} <T id="konfirmasi" en="confirmations" /></p>
-      {error && <p role="alert" className="w-full text-sm text-danger"><Msg text={error} /></p>}
+      <p className="text-base font-semibold" aria-live="polite"><span className="tabular-nums">{count}</span> <T id="konfirmasi" en="confirmations" /></p>
+      {error && <p role="alert" className="w-full text-base text-danger"><Msg text={error} /></p>}
     </div>
   );
 }
