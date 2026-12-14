@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrax · Universitas Mulia — Campus Accessibility Directory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-accent': '#B45309',
+        'amber-tint': '#FEF3C7',
+        'soft-teal': '#6EE7B7',
+        'soft-teal-tint': '#D1FAE5',
+        'navy-tint': '#E6F0EC',
+        'teal-wayfinding': '#1B5E3F',
+        'teal-tint': '#DCFCE7',
+        'indigo-wayfinding': '#334155',
+        'indigo-tint': '#E2E8F0',
+        'status-compliant': '#15803D',
+        'status-compliant-bg': '#DCFCE7',
+        'status-compliant-text': '#14532D',
+        'status-partial': '#B45309',
+        'status-partial-bg': '#FEF3C7',
+        'status-partial-text': '#78350F',
+        'status-noncompliant': '#B91C1C',
+        'status-noncompliant-bg': '#FEE2E2',
+        'status-noncompliant-text': '#7F1D1D',
+        'status-unaudited': '#52525B',
+        'status-unaudited-bg': '#F4F4F5',
+        'status-unaudited-text': '#27272A',
+        'light-primary': '#0F2922',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14362D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#92400E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F4EE',
+        'light-on-background': '#1A211E',
+        'light-surface': '#F6F4EE',
+        'light-surface-dim': '#DCD9D0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE3',
+        'light-surface-container': '#E8E4DA',
+        'light-surface-container-high': '#E1DDD2',
+        'light-surface-container-highest': '#DAD5C9',
+        'light-on-surface': '#1A211E',
+        'light-surface-variant': '#DCE5E0',
+        'light-on-surface-variant': '#3E4C46',
+        'light-outline': '#64736D',
+        'light-outline-variant': '#C5D5CE',
+        'dark-primary': '#FFE600',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#FFE600',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#FFE600',
+        'dark-on-secondary': '#000000',
+        'dark-secondary-container': '#1A1A1A',
+        'dark-on-secondary-container': '#FFE600',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#000000',
+        'dark-error-container': '#410002',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#000000',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#000000',
+        'dark-surface-dim': '#000000',
+        'dark-surface-bright': '#1A1A1A',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#0A0A0A',
+        'dark-surface-container': '#141414',
+        'dark-surface-container-high': '#1F1F1F',
+        'dark-surface-container-highest': '#2B2B2B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1F1F1F',
+        'dark-on-surface-variant': '#FFE600',
+        'dark-outline': '#FFFFFF',
+        'dark-outline-variant': '#FFE600',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Commissioner:wght@400;600;700&amp;family=Reddit+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Skip to content link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-gutter-sm focus:left-gutter-sm focus:z-50 min-h-11 px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+      Skip to main content
+    </a>
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-primary-container dark:bg-dark-surface-container-lowest text-light-on-primary-container dark:text-dark-on-surface border-b-4 border-soft-teal dark:border-dark-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="inline-flex items-center gap-gutter-sm min-h-11 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-teal focus-visible:ring-offset-2">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-soft-teal dark:bg-dark-primary text-light-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">accessible_forward</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-light-on-primary-container dark:text-dark-primary leading-tight" data-design-text-token="title-lg">EduTrax · Universitas Mulia</span>
+              <span class="font-body text-label-md text-navy-tint dark:text-dark-on-surface-variant" data-i18n="subtitle">Balikpapan Campus Accessibility</span>
+            </span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#" aria-current="page" class="inline-flex items-center min-h-11 px-gutter-md rounded bg-soft-teal dark:bg-dark-primary text-light-primary dark:text-dark-on-primary font-label text-label-lg" data-i18n="navDirectory">Directory</a>
+          <a href="../building-fikom/FIKOMDetail.html" class="inline-flex items-center min-h-11 px-gutter-md rounded text-light-on-primary-container dark:text-dark-on-surface hover:bg-light-primary dark:hover:bg-dark-surface-container-high font-label text-label-lg" data-i18n="navFikom">FIKOM Detail</a>
+          <a href="../auditor-workspace/AuditorWorkspace.html" class="inline-flex items-center min-h-11 px-gutter-md rounded text-light-on-primary-container dark:text-dark-on-surface hover:bg-light-primary dark:hover:bg-dark-surface-container-high font-label text-label-lg" data-i18n="navAudit">Audit Wizard</a>
+          <a href="../auditor-dashboard/AuditorDashboard.html" class="inline-flex items-center min-h-11 px-gutter-md rounded text-light-on-primary-container dark:text-dark-on-surface hover:bg-light-primary dark:hover:bg-dark-surface-container-high font-label text-label-lg" data-i18n="navAuditor">Auditor</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center min-h-11 px-gutter-md rounded text-light-on-primary-container dark:text-dark-on-surface hover:bg-light-primary dark:hover:bg-dark-surface-container-high font-label text-label-lg" data-i18n="navAdmin">Admin</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- ID | EN Language Toggle -->
+          <div role="group" aria-label="Language toggle" class="inline-flex rounded border border-navy-tint dark:border-dark-outline bg-light-primary dark:bg-dark-surface-container-low p-gutter-xs">
+            <button type="button" id="lang-id" onclick="setLang(&#39;id&#39;)" class="min-h-11 px-gutter-sm rounded-sm font-label text-label-md text-light-on-primary dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-teal">ID</button>
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" aria-pressed="true" class="min-h-11 px-gutter-sm rounded-sm bg-soft-teal dark:bg-dark-primary text-light-primary dark:text-dark-on-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-teal">EN</button>
+          </div>
+
+          <!-- High Contrast Toggle -->
+          <button type="button" id="hc-toggle" onclick="toggleHighContrast()" aria-pressed="false" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md rounded border border-navy-tint dark:border-dark-outline bg-light-primary dark:bg-dark-surface-container-lowest text-light-on-primary dark:text-dark-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-teal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">contrast</span>
+            <span class="hidden sm:inline" data-i18n="highContrast">High Contrast</span>
+          </button>
+
+          <!-- Login Button -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-primary text-light-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-navy-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-teal focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" data-i18n="login">Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-navy-tint dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl lg:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-soft-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-md" data-i18n="heroBadge">Official Institutional Audit Registry</span>
+              </div>
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-primary dark:text-dark-on-surface text-balance" data-design-text-token="display-lg" data-i18n="heroTitle">
+                Campus Accessibility Transparency
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface-variant max-w-prose text-pretty" data-i18n="heroDesc">
+                Verified physical infrastructure audits, step-free route data, and public barrier reports across Universitas Mulia Balikpapan.
+              </p>
+            </div>
+
+            <!-- Summary Strip -->
+            <div class="lg:col-span-5 grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md">
+              <div class="rounded bg-indigo-tint dark:bg-dark-surface-container-lowest border border-indigo-wayfinding dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-lg text-indigo-wayfinding dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">4</span>
+                <span class="font-label text-label-md text-indigo-wayfinding dark:text-dark-on-surface-variant" data-i18n="statBuildings">Buildings</span>
+              </div>
+              <div class="rounded bg-status-compliant-bg dark:bg-dark-surface-container-lowest border border-status-compliant dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-lg text-status-compliant-text dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">3</span>
+                <span class="font-label text-label-md text-status-compliant-text dark:text-dark-on-surface-variant" data-i18n="statAudited">Audited</span>
+              </div>
+              <div class="rounded bg-amber-tint dark:bg-dark-surface-container-lowest border border-soft-teal dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-lg text-status-partial-text dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">7</span>
+                <span class="font-label text-label-md text-status-partial-text dark:text-dark-on-surface-variant" data-i18n="statReports">Open Reports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Directory Grid with Left Filter Sidebar -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Sidebar: Search & Filters -->
+          <aside aria-label="Building filters" class="lg:col-span-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-sm" data-i18n="filterHeading">Filter Buildings</h2>
+              <!-- Search Input -->
+              <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md" data-i18n="searchLabel">Search by name or code</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-primary pointer-events-none" aria-hidden="true">search</span>
+                  <input id="search-input" type="search" oninput="filterBuildings()" placeholder="FIKOM, FEB, ChengHo..." class="min-h-11 w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline pl-11 pr-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-outline focus:outline-none focus:ring-2 focus-visible:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+              </label>
+            </div>
+
+            <!-- Building Type -->
+            <fieldset class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline pt-gutter-md">
+              <legend class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-i18n="buildingType">Building Type</legend>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="academic" class="filter-type w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Faculty &amp; Academic</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="auditorium" class="filter-type w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Auditorium &amp; Hall</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="lab" class="filter-type w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Engineering &amp; Labs</span>
+              </label>
+            </fieldset>
+
+            <!-- Compliance Status -->
+            <fieldset class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline pt-gutter-md">
+              <legend class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-i18n="complianceStatus">Compliance Status</legend>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="compliant" class="filter-status w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Compliant</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="partial" class="filter-status w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Partial</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="noncompliant" class="filter-status w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Non-compliant</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="unaudited" class="filter-status w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Not yet audited</span>
+              </label>
+            </fieldset>
+
+            <!-- Facilities Checkboxes -->
+            <fieldset class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline pt-gutter-md">
+              <legend class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-i18n="facilitiesFilter">Required Facilities</legend>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="ramp" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">accessible</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Ramp</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="elevator" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">elevator</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Elevator</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="toilet" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">wc</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Accessible Toilet</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="parking" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">local_parking</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Accessible Parking</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="tactile" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">blind</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Tactile Path</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm min-h-11 cursor-pointer">
+                <input type="checkbox" value="stairs" class="filter-facility w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary focus:ring-2 focus:ring-light-primary" onchange="filterBuildings()">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-primary" aria-hidden="true">stairs</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Handrail Stairs</span>
+              </label>
+            </fieldset>
+          </aside>
+
+          <!-- Right Grid: 4 Campus Buildings -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-i18n="buildingsHeading">Campus Buildings (4)</h2>
+              <p id="results-count" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 4 of 4 buildings</p>
+            </div>
+
+            <div id="building-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- Card 1: FIKOM -->
+              <article data-building data-name="FIKOM Fakultas Ilmu Komputer" data-type="academic" data-status="partial" data-facilities="stairs,ramp,toilet,parking" class="h-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmuMrEJOkO5bp2ufdPCWeWJywQJX36-Gwa7ei62B5eGetc8vmjwuYAd9QEeRLk06TtWepBwni176Ge_MaxiE1JhfQk8cDcQ7hjgeZpzsB8cqgNmrfph6vnQ5nau0VwpuqIunDbudffOWfPlBIoSHgSJyA5AuvrgUNFiuhzDdcJaJfLW90ap0yzElhyu4RJbj27yxZe3VU6arf8IYJ0MQQZY8xewr--Mc9ouixYFP-WMOxwJK7zT5Nl" alt="FIKOM building facade at Universitas Mulia Balikpapan" class="w-full h-48 object-cover">
+                  <span data-component-id="badge-building-code" data-component-type="badge" data-component-variant="numeric" class="absolute top-gutter-md left-gutter-md inline-flex items-center justify-center min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-primary text-light-primary dark:text-dark-on-primary border border-light-primary font-mono text-mono-md tracking-wider">
+                    <span data-design-text-token="mono-md">FIKOM</span>
+                  </span>
+                  <button type="button" onclick="toggleBookmark(this)" aria-label="Bookmark FIKOM building" aria-pressed="false" class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center min-h-11 min-w-11 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+                  </button>
+                </div>
+
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div>
+                        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                          <a href="../building-fikom/FIKOMDetail.html" class="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">Fakultas Ilmu Komputer (FIKOM)</a>
+                        </h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">4 Floors · Stairs only (no elevator)</p>
+                      </div>
+                      <span data-component-id="badge-partial" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-partial-bg text-status-partial-text border border-status-partial dark:bg-dark-surface-container-high dark:text-dark-primary dark:border-dark-primary">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">warning</span>
+                        <span class="font-label text-label-md">Partial</span>
+                      </span>
+                    </div>
+
+                    <!-- Score + Progress Meter -->
+                    <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                      <div class="flex items-baseline justify-between">
+                        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accessibility Score</span>
+                        <span class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums">62%</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="FIKOM accessibility score 62%">
+                        <div class="h-full bg-status-partial dark:bg-dark-primary rounded-full" style="width: 62%;"></div>
+                      </div>
+                    </div>
+
+                    <!-- Facility Pictograms -->
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" aria-label="Available facilities">
+                      <span title="Stairs available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">stairs</span>
+                      </span>
+                      <span title="Entrance ramp available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessible</span>
+                      </span>
+                      <span title="No elevator" class="inline-flex items-center justify-center w-9 h-9 rounded bg-status-noncompliant-bg dark:bg-dark-surface-container-high text-status-noncompliant-text dark:text-dark-outline opacity-60 border border-status-noncompliant dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">elevator</span>
+                      </span>
+                      <span title="Accessible toilet on 1F" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">wc</span>
+                      </span>
+                      <span title="Accessible parking available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <a href="../building-fikom/FIKOMDetail.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-outline font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span>Inspect audit report</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 2: FEB -->
+              <article data-building data-name="FEB Fakultas Ekonomi dan Bisnis" data-type="academic" data-status="compliant" data-facilities="stairs,ramp,elevator,toilet,parking,tactile" class="h-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOGn0rEax80NGuN0AcA7HGCsjeHcQ4yZK3mfK-JFsovpEGIu4StW-NUNSHjcw70g7mbam2mJNrTrv460bK_B8hMjymMzC_ZkpXN4_8HzWji_k08U5GTSLZTxy1gVoKyJ6vM1wTXeyKQXJjhdb78C0x3k-qB4gSDVnhDwmPSOLY6WeGmltBO0emI6yCWJomLsHbMLqWdhLa6OG9EZckfmmQSnY3mdkkLayjyJTk0fjHu_j9JTYi" alt="FEB building with covered ramp at Universitas Mulia Balikpapan" class="w-full h-48 object-cover">
+                  <span data-component-id="badge-building-code" data-component-type="badge" data-component-variant="numeric" class="absolute top-gutter-md left-gutter-md inline-flex items-center justify-center min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-primary text-light-primary dark:text-dark-on-primary border border-light-primary font-mono text-mono-md tracking-wider">
+                    <span data-design-text-token="mono-md">FEB</span>
+                  </span>
+                  <button type="button" onclick="toggleBookmark(this)" aria-label="Bookmark FEB building" aria-pressed="false" class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center min-h-11 min-w-11 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+                  </button>
+                </div>
+
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div>
+                        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Fakultas Ekonomi &amp; Bisnis (FEB)</h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3 Floors · Elevator &amp; ramp access</p>
+                      </div>
+                      <span data-component-id="badge-compliant" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-compliant-bg text-status-compliant-text border border-status-compliant dark:bg-dark-surface-container-high dark:text-dark-on-surface dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+                        <span class="font-label text-label-md">Compliant</span>
+                      </span>
+                    </div>
+
+                    <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                      <div class="flex items-baseline justify-between">
+                        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accessibility Score</span>
+                        <span class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums">88%</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="FEB accessibility score 88%">
+                        <div class="h-full bg-status-compliant dark:bg-dark-primary rounded-full" style="width: 88%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" aria-label="Available facilities">
+                      <span title="Stairs available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">stairs</span>
+                      </span>
+                      <span title="Ramp available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessible</span>
+                      </span>
+                      <span title="Elevator available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">elevator</span>
+                      </span>
+                      <span title="Accessible toilet available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">wc</span>
+                      </span>
+                      <span title="Accessible parking available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span>
+                      </span>
+                      <span title="Tactile path available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">blind</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <a href="../building-fikom/FIKOMDetail.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-outline font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span>Inspect audit report</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 3: ChengHo -->
+              <article data-building data-name="ChengHo Gedung Cheng Ho" data-type="auditorium" data-status="noncompliant" data-facilities="stairs,parking" class="h-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbt_viMP5K7m2tor9Ffxw-SqIH3-kS4rLkPO5c5dVBgagGbmCbreYdVM4wGtv8Tk9wQ2PHgsbp4l2y5LkA_41V2D1wbfsbbZ0pep6Ug0zr0_NKWZCuhk0y20YyBCFgX2vXOzhycDW-_XeR5AhbjPp5GlMkvLRBFcLrxRZojK4qaNaF9nTktSzTu-NwX4sPk6RbHU72HiPoRTz9E8QhDbr2VFkAb_MKDed0KGWuXQELXtduwAsepuDDxdY" alt="Gedung Cheng Ho auditorium entrance at Universitas Mulia Balikpapan" class="w-full h-48 object-cover">
+                  <span data-component-id="badge-building-code" data-component-type="badge" data-component-variant="numeric" class="absolute top-gutter-md left-gutter-md inline-flex items-center justify-center min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-primary text-light-primary dark:text-dark-on-primary border border-light-primary font-mono text-mono-md tracking-wider">
+                    <span data-design-text-token="mono-md">CH</span>
+                  </span>
+                  <button type="button" onclick="toggleBookmark(this)" aria-label="Bookmark ChengHo building" aria-pressed="false" class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center min-h-11 min-w-11 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+                  </button>
+                </div>
+
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div>
+                        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Gedung ChengHo</h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">2 Floors · Auditorium &amp; Hall</p>
+                      </div>
+                      <span data-component-id="badge-noncompliant" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-noncompliant-bg text-status-noncompliant-text border border-status-noncompliant dark:bg-dark-error-container dark:text-dark-on-error-container dark:border-dark-error">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">cancel</span>
+                        <span class="font-label text-label-md">Non-compliant</span>
+                      </span>
+                    </div>
+
+                    <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                      <div class="flex items-baseline justify-between">
+                        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accessibility Score</span>
+                        <span class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums">41%</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="ChengHo accessibility score 41%">
+                        <div class="h-full bg-status-noncompliant dark:bg-dark-error rounded-full" style="width: 41%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" aria-label="Available facilities">
+                      <span title="Stairs available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">stairs</span>
+                      </span>
+                      <span title="No ramp" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-outline opacity-40 border border-light-outline-variant dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessible</span>
+                      </span>
+                      <span title="Accessible parking available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <a href="../building-fikom/FIKOMDetail.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-outline font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span>Inspect audit report</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 4: Teknik (Not yet audited) -->
+              <article data-building data-name="Teknik Fakultas Teknik" data-type="lab" data-status="unaudited" data-facilities="stairs,ramp" class="h-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtpYZzCt7LhD8wELBf1c_mvTgbMWF5NcCwpFAqOzX0CS8xQSC_NY3c_yrCo1TjuxNpFMm_EUWuOdr5j-XKPQ0UGlRr5uHA_NBS86_hhFmd78kw0spzuUMCDDQSq65AO2ruKrJRUzVfYBEGVkpraQUXPLD_fe4rFkzSCDwM46C4mw_R2OsBFWuMW2N-eNxDBdC1sl0QfwhGtiLb4woUCmDFp-eTFjRMLNdaTxjlhGHQanvY3qwUJd3neg" alt="Fakultas Teknik laboratory building at Universitas Mulia Balikpapan" class="w-full h-48 object-cover">
+                  <span data-component-id="badge-building-code" data-component-type="badge" data-component-variant="numeric" class="absolute top-gutter-md left-gutter-md inline-flex items-center justify-center min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-primary text-light-primary dark:text-dark-on-primary border border-light-primary font-mono text-mono-md tracking-wider">
+                    <span data-design-text-token="mono-md">FT</span>
+                  </span>
+                  <button type="button" onclick="toggleBookmark(this)" aria-label="Bookmark Teknik building" aria-pressed="false" class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center min-h-11 min-w-11 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+                  </button>
+                </div>
+
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div>
+                        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Fakultas Teknik (Teknik)</h3>
+                        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3 Floors · Engineering &amp; Labs</p>
+                      </div>
+                      <span data-component-id="badge-unaudited" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-unaudited-bg text-status-unaudited-text border border-status-unaudited dark:bg-dark-surface-container-high dark:text-dark-on-surface dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+                        <span class="font-label text-label-md">Not yet audited</span>
+                      </span>
+                    </div>
+
+                    <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                      <div class="flex items-baseline justify-between">
+                        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accessibility Score</span>
+                        <span class="font-mono text-mono-lg text-status-unaudited dark:text-dark-outline tabular-nums">--</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Teknik not yet audited">
+                        <div class="h-full bg-status-unaudited rounded-full" style="width: 0%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" aria-label="Preliminary facilities">
+                      <span title="Stairs available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">stairs</span>
+                      </span>
+                      <span title="Ramp available" class="inline-flex items-center justify-center w-9 h-9 rounded bg-teal-tint dark:bg-dark-surface-container-high text-teal-wayfinding dark:text-dark-primary border border-teal-wayfinding dark:border-dark-outline">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessible</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <a href="../auditor-workspace/AuditorWorkspace.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded bg-navy-tint dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-outline font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span>Schedule initial audit</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          EduTrax · Universitas Mulia Balikpapan · Campus Infrastructure Transparency Unit
+        </p>
+        <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          WCAG AA · PUPR No. 14/2017
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        subtitle: "Balikpapan Campus Accessibility",
+        navDirectory: "Directory",
+        navFikom: "FIKOM Detail",
+        navAudit: "Audit Wizard",
+        navAuditor: "Auditor",
+        navAdmin: "Admin",
+        highContrast: "High Contrast",
+        login: "Login",
+        heroBadge: "Official Institutional Audit Registry",
+        heroTitle: "Campus Accessibility Transparency",
+        heroDesc: "Verified physical infrastructure audits, step-free route data, and public barrier reports across Universitas Mulia Balikpapan.",
+        statBuildings: "Buildings",
+        statAudited: "Audited",
+        statReports: "Open Reports",
+        filterHeading: "Filter Buildings",
+        searchLabel: "Search by name or code",
+        buildingType: "Building Type",
+        complianceStatus: "Compliance Status",
+        facilitiesFilter: "Required Facilities",
+        buildingsHeading: "Campus Buildings (4)"
+      },
+      id: {
+        subtitle: "Aksesibilitas Kampus Balikpapan",
+        navDirectory: "Direktori",
+        navFikom: "Detail FIKOM",
+        navAudit: "Panduan Audit",
+        navAuditor: "Auditor",
+        navAdmin: "Admin",
+        highContrast: "Kontras Tinggi",
+        login: "Masuk",
+        heroBadge: "Registri Resmi Audit Infrastruktur Kampus",
+        heroTitle: "Transparansi Aksesibilitas Kampus",
+        heroDesc: "Audit infrastruktur fisik terverifikasi, rute bebas tangga, dan laporan hambatan publik di Universitas Mulia Balikpapan.",
+        statBuildings: "Gedung",
+        statAudited: "Teraudit",
+        statReports: "Laporan Aktif",
+        filterHeading: "Filter Gedung",
+        searchLabel: "Cari nama atau kode gedung",
+        buildingType: "Jenis Gedung",
+        complianceStatus: "Status Kepatuhan",
+        facilitiesFilter: "Fasilitas Wajib",
+        buildingsHeading: "Gedung Kampus (4)"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const idBtn = document.getElementById('lang-id');
+      const enBtn = document.getElementById('lang-en');
+      const activeCls = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
+      const inactiveCls = ['text-light-on-surface', 'dark:text-dark-on-surface'];
+      if (lang === 'id') {
+        idBtn.classList.add(...activeCls); idBtn.classList.remove(...inactiveCls); idBtn.setAttribute('aria-pressed', 'true');
+        enBtn.classList.remove(...activeCls); enBtn.classList.add(...inactiveCls); enBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        enBtn.classList.add(...activeCls); enBtn.classList.remove(...inactiveCls); enBtn.setAttribute('aria-pressed', 'true');
+        idBtn.classList.remove(...activeCls); idBtn.classList.add(...inactiveCls); idBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function toggleHighContrast() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const btn = document.getElementById('hc-toggle');
+      btn.setAttribute('aria-pressed', String(isDark));
+    }
+
+    function toggleBookmark(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.textContent = pressed ? 'bookmark_border' : 'bookmark';
+    }
+
+    function filterBuildings() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const types = Array.from(document.querySelectorAll('.filter-type:checked')).map(c => c.value);
+      const statuses = Array.from(document.querySelectorAll('.filter-status:checked')).map(c => c.value);
+      const facilities = Array.from(document.querySelectorAll('.filter-facility:checked')).map(c => c.value);
+
+      let visibleCount = 0;
+      document.querySelectorAll('[data-building]').forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const type = card.dataset.type;
+        const status = card.dataset.status;
+        const cardFacilities = card.dataset.facilities.split(',');
+
+        const matchesQuery = !q || name.includes(q);
+        const matchesType = types.length === 0 || types.includes(type);
+        const matchesStatus = statuses.length === 0 || statuses.includes(status);
+        const matchesFacilities = facilities.every(f => cardFacilities.includes(f));
+
+        const show = matchesQuery && matchesType && matchesStatus && matchesFacilities;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      document.getElementById('results-count').textContent = `Showing ${visibleCount} of 4 buildings`;
+    }
+  </script>
+
+
+</body></html>

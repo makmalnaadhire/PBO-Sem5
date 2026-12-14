@@ -81,3 +81,37 @@ Fase 1–5 di `docs/plan.md` **sudah selesai & di-commit**: auth + RBAC, direkto
    - auditor: tinjau antrean, buat audit baru untuk **Teknik** lewat 4-Step Checklist, publikasikan, cek skor di beranda, unduh CSV/PDF.
    - super_admin: setujui `auditor.baru@edutrax.id`, CRUD gedung, bobot zona/indikator, moderasi spam, toggle ID/EN & Kontras Tinggi.
 4. `$env:NODE_ENV=""; npm run build` harus nol error → cek `git status` → push jika diminta.
+
+## Aturan Redesain UI
+Acuan gaya visual: mockup statis Google Stitch di `docs/design/stitch/`. Pakai sebagai acuan **gaya visual saja**, bukan acuan data, fitur, atau struktur kode.
+
+### Cakupan
+- Hanya poles tampilan: warna, huruf, ikon, kartu, spasi, layout. Jangan ubah alur, server action, skema Prisma, `lib/scoring.ts`, logika RBAC, atau validasi Zod.
+- Semua teks UI tetap lewat `<T id="" en="" />` / `lib/localization.ts` / `lib/labels.ts`. Jangan hardcode teks Inggris dari mockup.
+- Data selalu dari database. Data di mockup itu **karangan dan sebagian salah**: FEB di mockup ditulis 3 lantai, punya lift, Compliant 88%. Yang benar: FEB 2 lantai dan tanpa lift. ChengHo 3 lantai (lantai 3 kosong), bukan 2. Keempat gedung **tidak** punya lift. Teknik belum diaudit.
+- **Jangan** membuat fitur yang hanya ada di mockup:
+  - filter "Building Type";
+  - tombol Merge/Keep dan "Flag reason" di moderasi;
+  - "Resume audit";
+  - foto gedung dari googleusercontent;
+  - teks "Official Institutional Audit Registry" dan "Audited by: Campus Accessibility Unit";
+  - footer "PUPR No. 14/2017" (kecuali checklist kita memang berbasis regulasi itu: tanya pemilik proyek dulu).
+- Navigasi tetap berbasis role (`auth-nav`). Jangan tampilkan semua menu ke semua orang seperti di mockup.
+- Status memakai enum yang ada: `audit_responses` (`memenuhi` / `sebagian` / `tidak_memenuhi` / `na`) dan `public_reports` (`menunggu` / `ditinjau` / `terjadwal` / `selesai` / `ditolak` / `arsip`). Status tingkat gedung memakai logika/label yang **sudah ada**. Jangan mengarang ambang skor baru.
+
+### Aksesibilitas (wajib, memperbaiki kekurangan mockup)
+- **Kontras Tinggi:** tetap pakai atribut `data-high-contrast` yang sudah ada, diimplementasikan sebagai override CSS variable. **Jangan** pakai pola `dark:` seperti di mockup.
+- **Fokus keyboard:** pertahankan outline kuning `#facc15` 3px + shadow gelap yang sudah ada. Jangan diganti `ring-2`.
+- **Ukuran teks:** isi teks minimal 16px. Mockup memakai 14px (`body-md`) untuk banyak teks isi: naikkan. 12px hanya untuk label badge yang juga punya ikon.
+- **Border kontrol form** (input, select, textarea, checkbox, tombol outline) wajib >= 3:1: pakai `--color-outline` `#64736D` (4.98:1). `#C5D5CE` (1.52:1) **hanya** untuk garis dekoratif kartu/pemisah.
+- **Status "tidak tersedia":** jangan pakai opacity untuk menandainya (mockup: `opacity-40/60` pada ikon lift/ramp). Pakai ikon + teks yang terlihat atau teks `sr-only`, bukan `title=""`.
+- **Role ARIA:** jangan pakai `role="status"` pada badge statis dan `role="alert"` pada kotak peringatan statis. Kotak "Tidak ada lift" cukup elemen biasa dengan judul.
+- **Wizard:** pilihan jawaban tetap input radio asli (bisa dipakai keyboard), cukup ditata ulang.
+- **Target sentuh dan mobile:** target sentuh >= 44px. Uji di lebar 375px. Mockup menyembunyikan nav di HP (`hidden md:flex`) tanpa pengganti: kita **wajib** punya navigasi mobile.
+
+### Huruf & ikon
+- Maksimal 2 keluarga huruf: **Red Hat Display** (judul) + **Commissioner** (isi), lewat `next/font/google`. Jangan pakai Reddit Mono. Angka skor pakai Commissioner + `tabular-nums`.
+- Jangan load Material Symbols dari CDN Google. Buat `components/icons.tsx` berisi komponen SVG inline untuk ikon yang dipakai (salin path dari Material Symbols, lisensi Apache 2.0), semuanya `aria-hidden`.
+
+### Perintah
+- Windows: selalu `$env:NODE_ENV=""` sebelum `npm run dev` / `build` / `lint` / `db:seed`.
