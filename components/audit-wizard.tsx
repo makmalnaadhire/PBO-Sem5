@@ -6,7 +6,8 @@ import { saveAudit, type AuditActionState } from "@/app/actions/audits";
 import { EvidenceImage } from "@/components/evidence-image";
 import { complianceFor, totalScore, zoneScore, type ResponseValue, type ScoredItem } from "@/lib/scoring";
 import { RESPONSE_LABEL, RESPONSE_LABEL_EN } from "@/lib/labels";
-import { ComplianceBadge, Icon, ReportStatusBadge } from "@/components/compliance";
+import { ComplianceBadge, ReportStatusBadge } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { LocalizedText, Msg, T, useUiPreferences } from "@/components/ui-preferences";
 import { ZONE_STAGES } from "@/lib/labels";
 import { localizeCampusText } from "@/lib/localization";
@@ -74,7 +75,7 @@ export function AuditWizard({
   if (published) {
     return (
       <section className="mt-5 rounded-panel border border-border border-l-8 border-l-status-memenuhi-border bg-surface p-card shadow-card sm:p-6">
-        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-status-memenuhi"><Icon name="check" /><T id="Audit Terbit" en="Audit Published" /></p>
+        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-status-memenuhi"><Icon name="checkCircle" /><T id="Audit Terbit" en="Audit Published" /></p>
         <h1 className="mt-1 text-2xl font-extrabold">{institutionName}</h1>
         <p className="mt-1 text-text-muted"><LocalizedText text={area} /> · {period}</p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -183,7 +184,7 @@ export function AuditWizard({
         ))}
 
         {state.error && <p role="alert" className="flex items-start gap-2 rounded-control border border-status-gagal-border bg-status-gagal-bg px-3 py-2.5 text-sm font-semibold text-status-gagal"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error} /></p>}
-        {state.success && <p role="status" className="flex items-start gap-2 rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg px-3 py-2.5 text-sm font-semibold text-status-memenuhi"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+        {state.success && <p role="status" className="flex items-start gap-2 rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg px-3 py-2.5 text-sm font-semibold text-status-memenuhi"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
         {state.fieldErrors && Object.entries(state.fieldErrors).map(([key, message]) => <p key={key} role="alert" className="flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={message} /></p>)}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface p-4 shadow-card">
           <div className="flex gap-2">
@@ -192,7 +193,7 @@ export function AuditWizard({
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="submit" name="intent" value="draft" disabled={pending} className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted disabled:opacity-60">{pending ? <T id="Menyimpan..." en="Saving..." /> : <T id="Simpan Draft" en="Save Draft" />}</button>
-            {stage === 4 && <button type="submit" name="intent" value="publish" disabled={pending} className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-status-memenuhi-solid px-4 text-sm font-semibold text-on-brand hover:bg-status-memenuhi disabled:opacity-60"><Icon name="check" /><T id="Publikasikan Audit" en="Publish Audit" /></button>}
+            {stage === 4 && <button type="submit" name="intent" value="publish" disabled={pending} className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-status-memenuhi-solid px-4 text-sm font-semibold text-on-brand hover:bg-status-memenuhi disabled:opacity-60"><Icon name="checkCircle" /><T id="Publikasikan Audit" en="Publish Audit" /></button>}
           </div>
         </div>
       </form>
@@ -201,7 +202,7 @@ export function AuditWizard({
         <h2 className="text-lg font-bold"><T id="Skor Real-Time" en="Live Scores" /></h2>
         <p className="mt-3 text-sm text-text-muted"><T id="Skor total sementara" en="Projected total score" /></p>
         <p className="text-3xl font-extrabold">{score === null ? "–" : score.toFixed(2)}<span className="text-sm font-semibold text-text-muted">/100</span></p>
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold"><span><T id="Status:" en="Status:" /></span>{status ? <ComplianceBadge status={status} /> : <span className="inline-flex items-center gap-1 rounded-pill border border-status-belum-border bg-status-belum-bg px-2.5 py-1 text-xs font-bold text-status-belum"><Icon name="clock" /><T id="Belum dinilai" en="Not assessed" /></span>}</p>
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold"><span><T id="Status:" en="Status:" /></span>{status ? <ComplianceBadge status={status} /> : <span className="inline-flex items-center gap-1 rounded-pill border border-status-belum-border bg-status-belum-bg px-2.5 py-1 text-xs font-bold text-status-belum"><Icon name="schedule" /><T id="Belum dinilai" en="Not assessed" /></span>}</p>
         <ul className="mt-5 space-y-3">
           {zones.map((zone) => {
             const entries: ScoredItem[] = zone.indicators.flatMap((indicator) => {

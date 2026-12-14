@@ -13,7 +13,7 @@ import {
   setCampusBuildingActive,
   type AdminActionState,
 } from "@/app/actions/admin";
-import { Icon } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 import { TYPE_LABEL, TYPE_LABEL_EN, ZONE_STAGES, type InstitutionType } from "@/lib/labels";
 import { localizeCampusText, pickLanguage, type Bilingual } from "@/lib/localization";
@@ -42,7 +42,7 @@ export function CampusBuildingForm({
       <div className="md:col-span-2">
         {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="mb-2 flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={message} /></p>)}
         {state.error && <p role="alert" className="flex items-start gap-1.5 text-sm font-medium text-danger mb-2"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error} /></p>}
-        {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi mb-2"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+        {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi mb-2"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
         <button type="submit" disabled={pending} className={button}>{pending ? <T id="Menyimpan..." en="Saving..." /> : building ? <T id="Simpan Perubahan" en="Save Changes" /> : <T id="Tambah Gedung" en="Add Building" />}</button>
       </div>
     </form>
@@ -81,9 +81,9 @@ function AdminCommandForm({
   return (
     <form onSubmit={submit} className="inline-flex flex-col items-start gap-1">
       {fields.map((field) => <input key={field.name} type="hidden" name={field.name} value={field.value} />)}
-      <button type="submit" disabled={pending} className={`${button} ${danger ? "border-status-gagal-border text-danger hover:bg-status-gagal-bg" : ""}`}>{danger && !pending && <Icon name="cross" />}{pending ? <T id="Memproses..." en="Working..." /> : label}</button>
+      <button type="submit" disabled={pending} className={`${button} ${danger ? "border-status-gagal-border text-danger hover:bg-status-gagal-bg" : ""}`}>{danger && !pending && <Icon name="cancel" />}{pending ? <T id="Memproses..." en="Working..." /> : label}</button>
       {message.error && <span role="alert" className="flex items-start gap-1 text-xs font-medium text-danger"><Icon name="warning" className="mt-px size-3.5" /><Msg text={message.error} /></span>}
-      {message.success && <span role="status" className="flex items-start gap-1 text-xs font-semibold text-status-memenuhi"><Icon name="check" className="mt-px size-3.5" /><Msg text={message.success} /></span>}
+      {message.success && <span role="status" className="flex items-start gap-1 text-xs font-semibold text-status-memenuhi"><Icon name="checkCircle" className="mt-px size-3.5" /><Msg text={message.success} /></span>}
     </form>
   );
 }
@@ -123,7 +123,7 @@ export function AuditZonesForm({ zones }: { zones: { id: number; name: string; d
       </fieldset>
       {state.error && <p role="alert" className="flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error} /></p>}
       {state.fieldErrors && [...new Set(Object.values(state.fieldErrors))].map((message) => <p key={message} role="alert" className="flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={message} /></p>)}
-      {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+      {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
       <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center rounded-control bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60">{pending ? <T id="Menyimpan..." en="Saving..." /> : <T id="Simpan Zona & Bobot" en="Save Zones & Weights" />}</button>
     </form>
   );
@@ -149,7 +149,7 @@ export function IndicatorForm({
       <div className="md:col-span-5">
         {state.error && <p role="alert" className="flex items-start gap-1.5 text-sm font-medium text-danger mb-2"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error} /></p>}
         {state.fieldErrors && Object.values(state.fieldErrors).map((message) => <p key={message} className="mb-2 flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={message} /></p>)}
-        {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi mb-2"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+        {state.success && <p role="status" className="flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi mb-2"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
         <button type="submit" disabled={pending} className={button}>{indicator ? <T id="Simpan Indikator" en="Save Indicator" /> : <T id="Tambah Indikator" en="Add Indicator" />}</button>
       </div>
     </form>

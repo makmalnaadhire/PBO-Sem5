@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AuditStatusBadge, Icon, ReportStatusBadge } from "@/components/compliance";
+import { AuditStatusBadge, ReportStatusBadge } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { EvidenceImage } from "@/components/evidence-image";
 import { ReportReviewForm } from "@/components/report-review-form";
 import { requireRole } from "@/lib/dal";
@@ -57,11 +58,11 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
       <section aria-labelledby="audit-summary-label" className="mt-6 grid gap-4 sm:grid-cols-2">
         <span id="audit-summary-label" className="sr-only"><T id="Ringkasan audit" en="Audit summary" /></span>
         <article className="rounded-card border border-border bg-surface p-card shadow-card">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-text-muted"><Icon name="pencil" /><T id="Audit Draft" en="Draft Audits" /></p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-text-muted"><Icon name="edit" /><T id="Audit Draft" en="Draft Audits" /></p>
           <p className="mt-1 text-3xl font-extrabold">{draftCount}</p>
         </article>
         <article className="rounded-card border border-border bg-surface p-card shadow-card">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-text-muted"><Icon name="check" /><T id="Audit Published" en="Published Audits" /></p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-text-muted"><Icon name="checkCircle" /><T id="Audit Published" en="Published Audits" /></p>
           <p className="mt-1 text-3xl font-extrabold">{publishedCount}</p>
         </article>
       </section>
@@ -135,7 +136,7 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
                   <p className="mt-3 text-sm">{report.deskripsi}</p>
                   {report.id_audit && <p className="mt-2 text-sm"><T id="Tertaut ke" en="Linked to" /> <Link className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft" href={`/dashboard/auditor/audits/${report.id_audit}`}>Audit #{report.id_audit}</Link></p>}
                   {["menunggu", "ditinjau", "terjadwal"].includes(report.status_laporan) && <ReportReviewForm reportId={report.id_report} currentStatus={report.status_laporan} />}
-                  {report.status_laporan === "ditolak" && report.alasan_tolak && <p className="mt-3 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal"><Icon name="cross" className="mt-0.5 size-4" /><span><span className="font-bold"><T id="Alasan:" en="Reason:" /></span> {report.alasan_tolak}</span></p>}
+                  {report.status_laporan === "ditolak" && report.alasan_tolak && <p className="mt-3 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal"><Icon name="cancel" className="mt-0.5 size-4" /><span><span className="font-bold"><T id="Alasan:" en="Reason:" /></span> {report.alasan_tolak}</span></p>}
                 </div>
               </li>
             ))}

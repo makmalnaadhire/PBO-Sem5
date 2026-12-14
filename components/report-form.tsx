@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createPublicReport, type ReportActionState } from "@/app/actions/interactions";
 import { reportSchema, type ReportFormFields } from "@/lib/report-schema";
-import { Icon } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { LocalizedText, Msg, T } from "@/components/ui-preferences";
 
 const field = "mt-1 block min-h-11 w-full rounded-control border border-border-strong bg-surface px-3 py-2 text-sm aria-invalid:border-danger aria-invalid:border-2";
@@ -88,7 +88,7 @@ export function ReportForm({
           {fieldErrors.foto && <p id="report-photo-error" className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={fieldErrors.foto} /></p>}
         </div>
         {(state.error || fieldErrors.form) && <p role="alert" className="flex items-start gap-2 rounded-control border border-status-gagal-border bg-status-gagal-bg px-3 py-2.5 text-sm font-semibold text-status-gagal sm:col-span-2"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error ?? fieldErrors.form} /></p>}
-        {state.success && <p role="status" className="flex items-start gap-2 rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg px-3 py-2.5 text-sm font-semibold text-status-memenuhi sm:col-span-2"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+        {state.success && <p role="status" className="flex items-start gap-2 rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg px-3 py-2.5 text-sm font-semibold text-status-memenuhi sm:col-span-2"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
         <div className="border-t border-border pt-4 sm:col-span-2">
           <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center rounded-control bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60">
             {pending ? <T id="Mengirim laporan..." en="Sending report..." /> : <T id="Kirim Laporan" en="Submit Report" />}

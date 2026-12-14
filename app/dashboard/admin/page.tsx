@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CampusBuildingActions, CampusBuildingForm, AuditZonesForm, DeleteIndicatorButton, IndicatorForm, AuditorDecision, ReportModeration } from "@/components/admin-forms";
-import { Icon, ReportStatusBadge } from "@/components/compliance";
+import { ReportStatusBadge } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { EvidenceImage } from "@/components/evidence-image";
 import { T } from "@/components/ui-preferences";
 import { requireRole } from "@/lib/dal";
@@ -149,7 +150,7 @@ async function AdminConsole({ searchParams }: { searchParams: SearchParams }) {
           <p className="mt-1 text-sm text-text-muted"><T id="Arsipkan laporan spam atau pulihkan laporan yang diarsipkan. Pemulihan mengembalikan status ke Menunggu Tinjauan." en="Archive spam reports or restore archived reports. Restored reports return to Pending Review." /></p>
           {reports.length ? <ul className="mt-4 space-y-3">{reports.map((report) => <li key={report.id_report} className="grid gap-5 rounded-card border border-border bg-surface p-card shadow-card md:grid-cols-[10rem_1fr_auto]">
             <EvidenceImage src={report.foto_bukti_url} alt={{ id: `Foto bukti: ${report.judul_kendala}`, en: `Evidence photo: ${report.judul_kendala}` }} width={320} height={220} className="h-36 w-full rounded-control border border-border object-cover" />
-            <div><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="text-lg leading-snug font-bold">{report.judul_kendala}</h3><ReportStatusBadge status={report.status_laporan} /></div><p className="text-sm text-text-muted"><Link href={`/institutions/${report.institution.id_institution}`} className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">{report.institution.nama_institusi}</Link> · <LocalizedText text={report.zone.nama_zona} /></p><p className="mt-1 text-xs text-text-muted"><LocalizedDate date={report.created_at} /> · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /> · <LocalizedText text={report.detail_lokasi} /></p><p className="mt-2 text-sm">{report.deskripsi}</p>{report.alasan_tolak && <p className="mt-3 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal"><Icon name="cross" className="mt-0.5 size-4" /><span>{report.alasan_tolak}</span></p>}</div>
+            <div><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="text-lg leading-snug font-bold">{report.judul_kendala}</h3><ReportStatusBadge status={report.status_laporan} /></div><p className="text-sm text-text-muted"><Link href={`/institutions/${report.institution.id_institution}`} className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">{report.institution.nama_institusi}</Link> · <LocalizedText text={report.zone.nama_zona} /></p><p className="mt-1 text-xs text-text-muted"><LocalizedDate date={report.created_at} /> · {report._count.confirmations} <T id="konfirmasi" en="confirmations" /> · <LocalizedText text={report.detail_lokasi} /></p><p className="mt-2 text-sm">{report.deskripsi}</p>{report.alasan_tolak && <p className="mt-3 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal"><Icon name="cancel" className="mt-0.5 size-4" /><span>{report.alasan_tolak}</span></p>}</div>
             <div className="self-center"><ReportModeration id={report.id_report} archived={report.status_laporan === "arsip"} /></div>
           </li>)}</ul> : <p className="mt-4 rounded-card border border-dashed border-border-strong bg-surface p-6 text-center text-text-muted"><T id="Belum ada laporan publik." en="No public reports yet." /></p>}
         </section>
@@ -163,15 +164,15 @@ const pill = "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-
 
 function ActiveBadge({ active }: { active: boolean }) {
   return active
-    ? <span className={`${pill} border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi`}><Icon name="check" /><T id="Aktif" en="Active" /></span>
-    : <span className={`${pill} border-border-strong bg-surface-muted text-text-muted`}><Icon name="dash" /><T id="Nonaktif" en="Inactive" /></span>;
+    ? <span className={`${pill} border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi`}><Icon name="checkCircle" /><T id="Aktif" en="Active" /></span>
+    : <span className={`${pill} border-border-strong bg-surface-muted text-text-muted`}><Icon name="notApplicable" /><T id="Nonaktif" en="Inactive" /></span>;
 }
 
 function AccountStatusBadge({ status }: { status: string }) {
-  if (status === "pending") return <span className={`${pill} border-status-belum-border bg-status-belum-bg text-status-belum`}><Icon name="clock" /><T id="Menunggu" en="Pending" /></span>;
-  if (status === "active") return <span className={`${pill} border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi`}><Icon name="check" /><T id="Aktif" en="Active" /></span>;
-  if (status === "rejected") return <span className={`${pill} border-status-gagal-border bg-status-gagal-bg text-status-gagal`}><Icon name="cross" /><T id="Ditolak" en="Rejected" /></span>;
-  return <span className={`${pill} border-border-strong bg-surface-muted text-text-muted`}><Icon name="dash" /><T id="Nonaktif" en="Inactive" /></span>;
+  if (status === "pending") return <span className={`${pill} border-status-belum-border bg-status-belum-bg text-status-belum`}><Icon name="schedule" /><T id="Menunggu" en="Pending" /></span>;
+  if (status === "active") return <span className={`${pill} border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi`}><Icon name="checkCircle" /><T id="Aktif" en="Active" /></span>;
+  if (status === "rejected") return <span className={`${pill} border-status-gagal-border bg-status-gagal-bg text-status-gagal`}><Icon name="cancel" /><T id="Ditolak" en="Rejected" /></span>;
+  return <span className={`${pill} border-border-strong bg-surface-muted text-text-muted`}><Icon name="notApplicable" /><T id="Nonaktif" en="Inactive" /></span>;
 }
 
 function SummaryCard({ label, en, value }: { label: string; en: string; value: number }) {

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ComplianceBadge, Icon, ReportStatusBadge, ResponseBadge, ScoreBar } from "@/components/compliance";
+import { ComplianceBadge, ReportStatusBadge, ResponseBadge, ScoreBar } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { InteractionButton } from "@/components/interaction-button";
 import { ConfirmationButton } from "@/components/confirmation-button";
 import { ReportForm } from "@/components/report-form";
@@ -35,7 +36,7 @@ async function Detail({ params }: { params: Params }) {
       <nav aria-labelledby="breadcrumb-label" className="mb-3 flex flex-wrap items-center gap-1 text-sm">
         <span id="breadcrumb-label" className="sr-only"><T id="Jejak navigasi" en="Breadcrumb" /></span>
         <Link href="/" className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
+          <Icon name="arrowBack" />
           <T id="Gedung Kampus" en="Campus Buildings" />
         </Link>
         <span aria-hidden="true" className="text-text-muted">/</span>
@@ -70,7 +71,7 @@ async function Detail({ params }: { params: Params }) {
 
         {!user && (
           <p className="mt-5 flex gap-2 rounded-control border border-brand-ink/30 bg-brand-soft px-3 py-2.5 text-sm text-text">
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-0.5 size-4 shrink-0 text-brand-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM8 7.3v3.5M8 5.2v.1" /></svg>
+            <Icon name="info" className="mt-0.5 size-5 text-brand-ink" />
             <span>
             <T id="Anda melihat halaman ini sebagai tamu (hanya baca)." en="You are viewing this page as a guest (read-only)." />{" "}
             <Link href={`/login?callbackUrl=${encodeURIComponent(path)}`} className="font-semibold underline">
@@ -138,7 +139,7 @@ async function Detail({ params }: { params: Params }) {
           </>
         ) : (
           <p className="mt-3 flex items-center gap-2 rounded-control border border-dashed border-border-strong bg-surface-muted px-3 py-3 text-text-muted">
-            <Icon name="clock" className="size-4" />
+            <Icon name="schedule" className="size-4" />
             <T id="Gedung ini belum memiliki audit resmi yang dipublikasikan." en="This building has no published official audit yet." />
           </p>
         )}
@@ -201,7 +202,7 @@ async function Detail({ params }: { params: Params }) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {fasilitas.map((f) => (
                 <li key={f.key} className="inline-flex items-center gap-1.5 rounded-pill border border-status-memenuhi-border bg-status-memenuhi-bg px-3 py-1.5 text-sm font-semibold text-status-memenuhi">
-                  <Icon name="check" />
+                  <Icon name="checkCircle" />
                   <T id={f.label} en={f.labelEn} />
                 </li>
               ))}

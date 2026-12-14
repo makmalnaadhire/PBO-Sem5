@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { updatePublicReportReview, type AuditActionState } from "@/app/actions/audits";
-import { Icon } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { Msg, T } from "@/components/ui-preferences";
 
 const initialState: AuditActionState = {};
@@ -33,7 +33,7 @@ export function ReportReviewForm({ reportId, currentStatus }: { reportId: number
       )}
       {state.error && <p role="alert" className="mt-3 flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.error} /></p>}
       {state.fieldErrors?.reason && <p role="alert" className="mt-3 flex items-start gap-1.5 text-sm font-medium text-danger"><Icon name="warning" className="mt-0.5 size-4" /><Msg text={state.fieldErrors.reason} /></p>}
-      {state.success && <p role="status" className="mt-3 flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi"><Icon name="check" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
+      {state.success && <p role="status" className="mt-3 flex items-start gap-1.5 text-sm font-semibold text-status-memenuhi"><Icon name="checkCircle" className="mt-0.5 size-4" /><Msg text={state.success} /></p>}
     </form>
   );
 }

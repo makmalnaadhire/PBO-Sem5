@@ -4,7 +4,8 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
-import { Icon, ReportStatusBadge } from "@/components/compliance";
+import { ReportStatusBadge } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 
 async function ReportHistory() {
   const user = await requireRole(["public_user"], "/my-reports");
@@ -56,7 +57,7 @@ async function ReportHistory() {
                 <p className="mt-3 text-sm">{report.deskripsi}</p>
                 {report.status_laporan === "ditolak" && report.alasan_tolak && (
                   <p className="mt-4 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal">
-                    <Icon name="cross" className="mt-0.5 size-4" />
+                    <Icon name="cancel" className="mt-0.5 size-4" />
                     <span><span className="font-bold"><T id="Alasan penolakan:" en="Reason for rejection:" /></span> {report.alasan_tolak}</span>
                   </p>
                 )}

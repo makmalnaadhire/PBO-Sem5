@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { DirectoryFiltersForm } from "@/components/directory-filters";
+import { Icon } from "@/components/icons";
 import { InstitutionCard } from "@/components/institution-card";
 import { FACILITY_KEYS } from "@/lib/facilities";
 import { getDirectory, type DirectoryFilters } from "@/lib/institutions";
@@ -74,15 +75,15 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </p>
         <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-text">
           <li className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface-muted px-3 py-1.5">
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 shrink-0 text-brand-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17h14M5 17V8l5-4 5 4v9M8.5 17v-4h3v4" /></svg>
+            <Icon name="apartment" className="size-5 text-brand-ink" />
             <T id="4 gedung bertingkat" en="4 multi-storey buildings" />
           </li>
           <li className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface-muted px-3 py-1.5">
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 shrink-0 text-brand-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4h8v13H6zM8.5 8l1 1 2-2M8.5 12.5h3" /></svg>
+            <Icon name="editDocument" className="size-5 text-brand-ink" />
             <T id="Checklist audit 4 tahap berbobot" en="Weighted 4-step audit checklist" />
           </li>
           <li className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface-muted px-3 py-1.5">
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 shrink-0 text-brand-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h12v9H9l-3 3v-3H4z" /></svg>
+            <Icon name="report" className="size-5 text-brand-ink" />
             <T id="Laporan kendala dari pengguna kampus" en="Barrier reports from campus users" />
           </li>
         </ul>

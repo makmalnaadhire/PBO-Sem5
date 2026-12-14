@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { createAuditDraft, type AuditActionState } from "@/app/actions/audits";
-import { Icon } from "@/components/compliance";
+import { Icon } from "@/components/icons";
 import { LocalizedText, Msg, T, useUiPreferences } from "@/components/ui-preferences";
 import { localizeCampusText } from "@/lib/localization";
 

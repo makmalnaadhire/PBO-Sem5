@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { logout } from "@/app/actions/auth";
+import { Icon } from "./icons";
 import { T } from "./ui-preferences";
 
 export function LogoutButton() {
@@ -54,8 +55,9 @@ export function LogoutButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-border-strong px-4 text-base font-semibold hover:bg-surface-muted"
       >
+        <Icon name="logout" className="size-5" />
         <T id="Keluar" en="Sign out" />
       </button>
 
@@ -81,14 +83,14 @@ export function LogoutButton() {
                 ref={cancelRef}
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted"
+                className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-base font-semibold hover:bg-surface-muted"
               >
                 <T id="Batal" en="Cancel" />
               </button>
               <form action={logout}>
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center rounded-control bg-danger px-4 text-sm font-semibold text-on-brand hover:bg-status-gagal"
+                  className="inline-flex min-h-11 items-center rounded-control bg-danger px-4 text-base font-semibold text-on-brand hover:bg-status-gagal"
                 >
                   <T id="Ya, Keluar" en="Yes, Sign Out" />
                 </button>

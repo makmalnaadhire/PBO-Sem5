@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { formatDate } from "@/lib/labels";
 import { localizeCampusText, localizeKnownSentence, type UiLanguage } from "@/lib/localization";
+import { Icon } from "./icons";
 import { localizeMessage } from "@/lib/messages";
 
 export type Language = UiLanguage;
@@ -106,15 +107,11 @@ export function LocalizedDate({ date }: { date: Date | null | undefined }) {
 
 /** Tanda centang untuk status "aktif": status tidak hanya dibedakan lewat warna. */
 function CheckIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m3.5 8.5 3 3 6-7" />
-    </svg>
-  );
+  return <Icon name="check" className="size-4" />;
 }
 
 // Tombol pilihan: aktif = latar brand + centang; tidak aktif = latar permukaan.
-const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-xs font-bold";
+const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-sm font-bold";
 const toggleState = "bg-surface text-text hover:bg-surface-muted aria-pressed:bg-brand aria-pressed:text-on-brand";
 
 export function UiControls() {
@@ -130,7 +127,7 @@ export function UiControls() {
         </button>
       </div>
       <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className={`${toggleBase} ${toggleState} rounded-control border border-border-strong`}>
-        {highContrast && <CheckIcon />}
+        {highContrast ? <CheckIcon /> : <Icon name="contrast" className="size-4" />}
         {highContrast ? <T id="Kontras Tinggi: Aktif" en="High Contrast: On" /> : <T id="Kontras Tinggi" en="High Contrast" />}
       </button>
     </div>
