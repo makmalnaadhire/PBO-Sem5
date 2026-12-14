@@ -18,11 +18,10 @@ async function NewAuditSetup() {
   ]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <Link href="/dashboard/auditor" className="group -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-sm font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><Icon name="arrowBack" /><T id="Kembali ke workspace" en="Back to workspace" /></Link>
-      <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-brand-ink"><T id="Tahap 1 dari 4" en="Step 1 of 4" /></p>
-      <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl"><T id="Setup Audit" en="Audit Setup" /></h1>
-      <p className="mt-1 text-sm text-text-muted"><T id="Pilih institusi, cakupan, periode, dan laporan publik yang akan ditindaklanjuti." en="Choose the institution, scope, period, and public reports to address." /></p>
+    <main className="mx-auto max-w-7xl px-4 py-8">
+      <Link href="/dashboard/auditor" className="group -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-base font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><Icon name="arrowBack" className="size-5" /><T id="Kembali ke workspace" en="Back to workspace" /></Link>
+      <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl"><T id="Buat Audit Baru" en="Create New Audit" /></h1>
+      <p className="mt-1 text-base text-text-muted"><T id="Pilih gedung, cakupan, periode, dan laporan publik yang akan ditindaklanjuti." en="Choose the building, scope, period, and public reports to address." /></p>
       <NewAuditForm
         institutions={institutions.map((item) => ({ id: item.id_institution, name: item.nama_institusi, location: item.lokasi_wilayah }))}
         reports={reports.map((item) => ({
@@ -40,5 +39,5 @@ async function NewAuditSetup() {
 }
 
 export default function NewAuditPage() {
-  return <Suspense fallback={<main className="mx-auto max-w-4xl px-4 py-8"><p role="status"><T id="Memuat form audit..." en="Loading audit form..." /></p></main>}><NewAuditSetup /></Suspense>;
+  return <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8"><p role="status"><T id="Memuat form audit..." en="Loading audit form..." /></p></main>}><NewAuditSetup /></Suspense>;
 }

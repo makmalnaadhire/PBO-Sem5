@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EvidenceImage } from "@/components/evidence-image";
@@ -36,7 +37,7 @@ async function PrintableAudit({ params }: { params: Params }) {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 text-text">
       <div data-print-hide className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="text-sm font-semibold text-brand-ink underline">← <T id="Kembali ke audit" en="Back to audit" /></Link>
+        <Link href={`/dashboard/auditor/audits/${audit.id_audit}`} className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-base font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><Icon name="arrowBack" className="size-5" /><T id="Kembali ke audit" en="Back to audit" /></Link>
         <PrintButton />
       </div>
       <header className="border-b-2 border-border-strong pb-5">

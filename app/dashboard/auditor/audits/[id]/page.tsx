@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuditWizard } from "@/components/audit-wizard";
-import { AuditStatusBadge } from "@/components/compliance";
 import { Icon } from "@/components/icons";
 import { T } from "@/components/ui-preferences";
 import { requireRole } from "@/lib/dal";
@@ -40,8 +39,7 @@ async function AuditEditor({ params }: { params: Params }) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <Link href="/dashboard/auditor" className="group -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-sm font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><Icon name="arrowBack" /><T id="Workspace auditor" en="Auditor workspace" /></Link>
-      <p className="mt-3 flex items-center gap-2 text-sm text-text-muted">Audit #{audit.id_audit} <AuditStatusBadge published={audit.status_audit !== "draft"} /></p>
+      <Link href="/dashboard/auditor" className="group -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-base font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><Icon name="arrowBack" className="size-5" /><T id="Workspace auditor" en="Auditor workspace" /></Link>
       <AuditWizard
         auditId={audit.id_audit}
         institutionId={audit.institution.id_institution}

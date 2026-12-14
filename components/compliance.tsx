@@ -21,8 +21,8 @@ import { T, useUiPreferences } from "./ui-preferences";
 // Bentuk ikon berbeda per status, sehingga status terbaca tanpa bergantung pada warna.
 // Label teks selalu menyertai ikon; ikon sendiri disembunyikan dari pembaca layar.
 const STATUS_ICON: Record<BuildingStatus, IconName> = { patuh: "checkCircle", perlu_perbaikan: "warning", kritis: "cancel", belum: "schedule" };
-const RESPONSE_ICON: Record<ResponseValue, IconName> = { memenuhi: "checkCircle", sebagian: "warning", tidak_memenuhi: "cancel", na: "notApplicable" };
-const REPORT_ICON: Record<string, IconName> = { menunggu: "schedule", ditinjau: "visibility", terjadwal: "event", selesai: "checkCircle", ditolak: "cancel", arsip: "archive" };
+export const RESPONSE_ICON: Record<ResponseValue, IconName> = { memenuhi: "checkCircle", sebagian: "warning", tidak_memenuhi: "cancel", na: "notApplicable" };
+export const REPORT_ICON: Record<string, IconName> = { menunggu: "schedule", ditinjau: "visibility", terjadwal: "event", selesai: "checkCircle", ditolak: "cancel", arsip: "archive" };
 
 export function StatusIcon({ status }: { status: BuildingStatus }) {
   return <Icon name={STATUS_ICON[status]} />;
