@@ -4,7 +4,7 @@ import { homeForRole } from "@/lib/session";
 import { LogoutButton } from "./logout-button";
 import { T } from "./ui-preferences";
 
-const navLink = "rounded px-2 py-1 text-sm font-semibold underline-offset-4 hover:underline";
+const navLink = "inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-text underline-offset-4 hover:bg-surface-muted hover:underline";
 
 export async function AuthNav() {
   const user = await getCurrentUser();
@@ -15,7 +15,7 @@ export async function AuthNav() {
         <Link href="/login" className={navLink}>
           <T id="Masuk" en="Sign in" />
         </Link>
-        <Link href="/register" className="rounded bg-blue-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-900">
+        <Link href="/register" className="inline-flex min-h-11 items-center rounded-control bg-brand px-4 text-sm font-semibold text-on-brand hover:bg-brand-hover">
           <T id="Daftar" en="Register" />
         </Link>
       </div>
@@ -40,7 +40,7 @@ export async function AuthNav() {
           <T id="Dashboard" en="Dashboard" />
         </Link>
       )}
-      <span className="hidden max-w-32 truncate text-sm text-gray-700 sm:inline">{user.nama}</span>
+      <span className="hidden max-w-32 truncate px-1 text-sm text-text-muted sm:inline">{user.nama}</span>
       <LogoutButton />
     </nav>
   );

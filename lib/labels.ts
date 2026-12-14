@@ -38,15 +38,15 @@ export const COMPLIANCE_LABEL_EN: Record<Compliance, string> = {
 };
 
 export const COMPLIANCE_CLASS: Record<Compliance, string> = {
-  patuh: "border-green-800 bg-green-100 text-green-900",
-  perlu_perbaikan: "border-amber-800 bg-amber-100 text-amber-950",
-  kritis: "border-red-800 bg-red-100 text-red-900",
+  patuh: "border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi",
+  perlu_perbaikan: "border-status-sebagian-border bg-status-sebagian-bg text-status-sebagian",
+  kritis: "border-status-gagal-border bg-status-gagal-bg text-status-gagal",
 };
 
 export const COMPLIANCE_BAR: Record<Compliance, string> = {
-  patuh: "bg-green-700",
-  perlu_perbaikan: "bg-amber-600",
-  kritis: "bg-red-700",
+  patuh: "bg-status-memenuhi-solid",
+  perlu_perbaikan: "bg-status-sebagian-solid",
+  kritis: "bg-danger",
 };
 
 export const RESPONSE_LABEL: Record<ResponseValue, string> = {
@@ -64,10 +64,10 @@ export const RESPONSE_LABEL_EN: Record<ResponseValue, string> = {
 };
 
 export const RESPONSE_CLASS: Record<ResponseValue, string> = {
-  memenuhi: "border-green-800 bg-green-100 text-green-900",
-  sebagian: "border-amber-800 bg-amber-100 text-amber-950",
-  tidak_memenuhi: "border-red-800 bg-red-100 text-red-900",
-  na: "border-gray-600 bg-gray-100 text-gray-800",
+  memenuhi: "border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi",
+  sebagian: "border-status-sebagian-border bg-status-sebagian-bg text-status-sebagian",
+  tidak_memenuhi: "border-status-gagal-border bg-status-gagal-bg text-status-gagal",
+  na: "border-status-na-border bg-status-na-bg text-status-na",
 };
 
 export const REPORT_STATUS_LABEL: Record<string, string> = {
@@ -86,6 +86,16 @@ export const REPORT_STATUS_LABEL_EN: Record<string, string> = {
   selesai: "Completed",
   ditolak: "Rejected",
   arsip: "Archived",
+};
+
+// Gaya badge status laporan (token yang sama dengan status audit).
+export const REPORT_STATUS_CLASS: Record<string, string> = {
+  menunggu: "border-status-belum-border bg-status-belum-bg text-status-belum",
+  ditinjau: "border-brand-ink bg-brand-soft text-brand-ink",
+  terjadwal: "border-status-na-border bg-status-na-bg text-status-na",
+  selesai: "border-status-memenuhi-border bg-status-memenuhi-bg text-status-memenuhi",
+  ditolak: "border-status-gagal-border bg-status-gagal-bg text-status-gagal",
+  arsip: "border-border-strong bg-surface-muted text-text-muted",
 };
 
 export function formatDate(date: Date | null | undefined, language: "id" | "en" = "id") {

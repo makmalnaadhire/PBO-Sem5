@@ -104,16 +104,34 @@ export function LocalizedDate({ date }: { date: Date | null | undefined }) {
   return formatDate(date, language);
 }
 
+/** Tanda centang untuk status "aktif": status tidak hanya dibedakan lewat warna. */
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m3.5 8.5 3 3 6-7" />
+    </svg>
+  );
+}
+
+// Tombol pilihan: aktif = latar brand + centang; tidak aktif = latar permukaan.
+const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-xs font-bold";
+const toggleState = "bg-surface text-text hover:bg-surface-muted aria-pressed:bg-brand aria-pressed:text-on-brand";
+
 export function UiControls() {
   const { language, setLanguage, highContrast, setHighContrast } = useUiPreferences();
   return (
-    <div className="flex flex-wrap items-center gap-2" aria-label={language === "en" ? "Display preferences" : "Preferensi tampilan"}>
-      <div className="inline-flex rounded border border-gray-500" role="group" aria-label={language === "en" ? "Language" : "Bahasa"}>
-        <button type="button" aria-pressed={language === "id"} onClick={() => setLanguage("id")} className="px-2 py-1 text-xs font-bold">ID</button>
-        <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className="border-l border-gray-500 px-2 py-1 text-xs font-bold">EN</button>
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={language === "en" ? "Display preferences" : "Preferensi tampilan"}>
+      <div className="inline-flex rounded-control border border-border-strong" role="group" aria-label={language === "en" ? "Language" : "Bahasa"}>
+        <button type="button" aria-pressed={language === "id"} onClick={() => setLanguage("id")} className={`${toggleBase} ${toggleState} rounded-l-control`}>
+          {language === "id" && <CheckIcon />}ID<span className="sr-only"> (<T id="Bahasa Indonesia" en="Indonesian" />)</span>
+        </button>
+        <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={`${toggleBase} ${toggleState} rounded-r-control border-l border-border-strong`}>
+          {language === "en" && <CheckIcon />}EN<span className="sr-only"> (<T id="Bahasa Inggris" en="English" />)</span>
+        </button>
       </div>
-      <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className="rounded border border-gray-700 px-2 py-1 text-xs font-semibold">
-        {language === "en" ? (highContrast ? "High Contrast: On" : "High Contrast") : (highContrast ? "Kontras Tinggi: Aktif" : "Kontras Tinggi")}
+      <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className={`${toggleBase} ${toggleState} rounded-control border border-border-strong`}>
+        {highContrast && <CheckIcon />}
+        {highContrast ? <T id="Kontras Tinggi: Aktif" en="High Contrast: On" /> : <T id="Kontras Tinggi" en="High Contrast" />}
       </button>
     </div>
   );

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toggleReportConfirmation } from "@/app/actions/interactions";
+import { Icon } from "./compliance";
 import { Msg, T } from "./ui-preferences";
 
 export function ConfirmationButton({
@@ -42,11 +43,12 @@ export function ConfirmationButton({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={toggle} disabled={pending} aria-pressed={confirmed} className="inline-flex items-center justify-center rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50 disabled:opacity-60">
+      <button type="button" onClick={toggle} disabled={pending} aria-pressed={confirmed} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border border-brand-ink px-4 text-sm font-semibold text-brand-ink hover:bg-brand-soft aria-pressed:bg-brand-soft disabled:opacity-60">
+        {confirmed && !pending && <Icon name="check" />}
         {pending ? <T id="Memperbarui..." en="Updating..." /> : confirmed ? <T id="Batalkan Konfirmasi" en="Cancel Confirmation" /> : <T id="Konfirmasi / Saya Juga Mengalami" en="Confirm / I Experienced This Too" />}
       </button>
       <p className="text-sm font-semibold" aria-live="polite">{count} <T id="konfirmasi" en="confirmations" /></p>
-      {error && <p role="alert" className="w-full text-sm text-red-800"><Msg text={error} /></p>}
+      {error && <p role="alert" className="w-full text-sm text-danger"><Msg text={error} /></p>}
     </div>
   );
 }

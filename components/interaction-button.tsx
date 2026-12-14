@@ -5,8 +5,8 @@ import type { Role } from "@/lib/session";
 export type Viewer = { role: Role } | null;
 
 const styles = {
-  primary: "bg-blue-800 text-white hover:bg-blue-900 border-blue-800",
-  outline: "border-blue-800 text-blue-800 hover:bg-blue-50",
+  primary: "bg-brand text-on-brand hover:bg-brand-hover border-brand-ink",
+  outline: "border-brand-ink text-brand-ink hover:bg-brand-soft",
 } as const;
 
 export function loginHref(callbackUrl: string) {
@@ -24,7 +24,7 @@ export function InteractionButton({
   variant?: keyof typeof styles;
   children: ReactNode;
 }) {
-  const base = "inline-flex items-center justify-center rounded border px-3 py-1.5 text-sm font-semibold";
+  const base = "inline-flex min-h-11 items-center justify-center rounded-control border px-4 text-sm font-semibold";
 
   if (!viewer) {
     return (

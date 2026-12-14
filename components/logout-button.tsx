@@ -54,7 +54,7 @@ export function LogoutButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="rounded border border-gray-700 px-3 py-1.5 text-sm font-semibold hover:bg-gray-100"
+        className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted"
       >
         <T id="Keluar" en="Sign out" />
       </button>
@@ -71,9 +71,9 @@ export function LogoutButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl"
+            className="w-full max-w-sm rounded-card bg-surface p-6 shadow-overlay"
           >
-            <h2 id={titleId} className="text-lg font-bold text-gray-900">
+            <h2 id={titleId} className="text-lg font-bold text-text">
               <T id="Apakah Anda yakin ingin keluar?" en="Are you sure you want to sign out?" />
             </h2>
             <div className="mt-6 flex justify-end gap-3">
@@ -81,14 +81,14 @@ export function LogoutButton() {
                 ref={cancelRef}
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded border border-gray-700 px-4 py-2 text-sm font-semibold hover:bg-gray-100"
+                className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted"
               >
                 <T id="Batal" en="Cancel" />
               </button>
               <form action={logout}>
                 <button
                   type="submit"
-                  className="rounded bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+                  className="inline-flex min-h-11 items-center rounded-control bg-danger px-4 text-sm font-semibold text-on-brand hover:bg-status-gagal"
                 >
                   <T id="Ya, Keluar" en="Yes, Sign Out" />
                 </button>

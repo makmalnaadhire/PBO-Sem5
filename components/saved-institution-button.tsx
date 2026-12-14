@@ -3,10 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toggleSavedInstitution } from "@/app/actions/interactions";
-import { Msg, useUiPreferences } from "./ui-preferences";
+import { Msg, T } from "./ui-preferences";
 
 export function SavedInstitutionButton({ institutionId, initialSaved }: { institutionId: number; initialSaved: boolean }) {
-  const { language } = useUiPreferences();
   const router = useRouter();
   const [saved, setSaved] = useState(initialSaved);
   const [pending, startTransition] = useTransition();
@@ -27,10 +26,10 @@ export function SavedInstitutionButton({ institutionId, initialSaved }: { instit
 
   return (
     <span className="inline-flex flex-col items-start">
-      <button type="button" onClick={toggle} disabled={pending} aria-pressed={saved} className="inline-flex items-center justify-center rounded border border-blue-800 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-50 disabled:opacity-60">
-        {pending ? (language === "en" ? "Updating..." : "Memperbarui...") : saved ? (language === "en" ? "Remove from Saved" : "Hapus dari Tersimpan") : (language === "en" ? "Save Building" : "Simpan Gedung")}
+      <button type="button" onClick={toggle} disabled={pending} aria-pressed={saved} className="inline-flex min-h-11 items-center justify-center rounded-control border border-brand-ink px-4 text-sm font-semibold text-brand-ink hover:bg-brand-soft disabled:opacity-60">
+        {pending ? <T id="Memperbarui..." en="Updating..." /> : saved ? <T id="Hapus dari Tersimpan" en="Remove from Saved" /> : <T id="Simpan Gedung" en="Save Building" />}
       </button>
-      {error && <span role="alert" className="mt-1 text-xs text-red-800"><Msg text={error} /></span>}
+      {error && <span role="alert" className="mt-1 text-xs text-danger"><Msg text={error} /></span>}
     </span>
   );
 }

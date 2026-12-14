@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuditWizard } from "@/components/audit-wizard";
+import { AuditStatusBadge } from "@/components/compliance";
 import { T } from "@/components/ui-preferences";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
@@ -38,8 +39,8 @@ async function AuditEditor({ params }: { params: Params }) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <Link href="/dashboard/auditor" className="text-sm font-semibold text-blue-800 underline">← <T id="Workspace auditor" en="Auditor workspace" /></Link>
-      <p className="mt-4 text-sm text-gray-600">Audit #{audit.id_audit} · {audit.status_audit === "draft" ? <T id="Draft" en="Draft" /> : <T id="Terbit" en="Published" />}</p>
+      <Link href="/dashboard/auditor" className="group -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-sm font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft"><svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg><T id="Workspace auditor" en="Auditor workspace" /></Link>
+      <p className="mt-3 flex items-center gap-2 text-sm text-text-muted">Audit #{audit.id_audit} <AuditStatusBadge published={audit.status_audit !== "draft"} /></p>
       <AuditWizard
         auditId={audit.id_audit}
         institutionId={audit.institution.id_institution}

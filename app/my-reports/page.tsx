@@ -4,16 +4,7 @@ import { EvidenceImage } from "@/components/evidence-image";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
-import { REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN } from "@/lib/labels";
-
-const STATUS_STYLE: Record<string, string> = {
-  menunggu: "border-gray-500 bg-gray-100 text-gray-900",
-  ditinjau: "border-blue-800 bg-blue-50 text-blue-900",
-  terjadwal: "border-indigo-800 bg-indigo-50 text-indigo-900",
-  selesai: "border-green-800 bg-green-100 text-green-900",
-  ditolak: "border-red-800 bg-red-100 text-red-900",
-  arsip: "border-gray-600 bg-gray-200 text-gray-900",
-};
+import { Icon, ReportStatusBadge } from "@/components/compliance";
 
 async function ReportHistory() {
   const user = await requireRole(["public_user"], "/my-reports");
@@ -28,17 +19,20 @@ async function ReportHistory() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-extrabold"><T id="Laporan Saya" en="My Reports" /></h1>
-      <p className="mt-1 text-sm text-gray-700"><T id="Pantau perkembangan laporan kendala yang pernah Anda kirim." en="Track the progress of barriers you have reported." /></p>
+      <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl"><T id="Laporan Saya" en="My Reports" /></h1>
+      <p className="mt-2 text-text-muted"><T id="Pantau perkembangan laporan kendala yang pernah Anda kirim." en="Track the progress of barriers you have reported." /></p>
       {reports.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-dashed border-gray-400 p-8 text-center text-gray-700">
-          <T id="Anda belum mengirim laporan kendala. Buka halaman detail gedung untuk membuat laporan." en="You have not submitted a report yet. Open a campus building detail page to create one." />
-        </p>
+        <div className="mt-6 rounded-card border border-dashed border-border-strong bg-surface p-8 text-center text-text-muted">
+          <p><T id="Anda belum mengirim laporan kendala. Buka halaman detail gedung untuk membuat laporan." en="You have not submitted a report yet. Open a campus building detail page to create one." /></p>
+          <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-control bg-brand px-4 text-sm font-semibold text-on-brand hover:bg-brand-hover">
+            <T id="Lihat gedung kampus" en="Browse campus buildings" />
+          </Link>
+        </div>
       ) : (
         <ul className="mt-6 space-y-4">
           {reports.map((report) => (
-            <li key={report.id_report} className="grid gap-4 rounded-lg border border-gray-300 bg-white p-4 shadow-sm sm:grid-cols-[12rem_1fr]">
-              <div className="relative aspect-[3/2] overflow-hidden rounded bg-gray-100">
+            <li key={report.id_report} className="grid gap-5 rounded-card border border-border bg-surface p-card shadow-card sm:grid-cols-[12rem_1fr]">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-control border border-border bg-surface-muted">
                 <EvidenceImage
                   src={report.foto_bukti_url}
                   alt={{ id: `Foto bukti: ${report.judul_kendala}`, en: `Evidence photo: ${report.judul_kendala}` }}
@@ -49,22 +43,21 @@ async function ReportHistory() {
               </div>
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h2 className="text-lg font-bold">{report.judul_kendala}</h2>
-                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[report.status_laporan]}`}>
-                    <T id={REPORT_STATUS_LABEL[report.status_laporan]} en={REPORT_STATUS_LABEL_EN[report.status_laporan]} />
-                  </span>
+                  <h2 className="text-lg leading-snug font-bold">{report.judul_kendala}</h2>
+                  <ReportStatusBadge status={report.status_laporan} />
                 </div>
-                <p className="mt-1 text-sm">
-                  <Link href={`/institutions/${report.institution.id_institution}`} className="font-semibold text-blue-800 underline">
+                <p className="text-sm">
+                  <Link href={`/institutions/${report.institution.id_institution}`} className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">
                     {report.institution.nama_institusi}
                   </Link>
                 </p>
-                <p className="mt-1 text-sm text-gray-700"><LocalizedText text={report.zone.nama_zona} /> · <LocalizedText text={report.detail_lokasi} /></p>
-                <p className="mt-1 text-xs text-gray-600"><T id="Dilaporkan" en="Reported" /> <LocalizedDate date={report.created_at} /></p>
+                <p className="text-sm text-text-muted"><LocalizedText text={report.zone.nama_zona} /> · <LocalizedText text={report.detail_lokasi} /></p>
+                <p className="mt-1 text-xs text-text-muted"><T id="Dilaporkan" en="Reported" /> <LocalizedDate date={report.created_at} /></p>
                 <p className="mt-3 text-sm">{report.deskripsi}</p>
                 {report.status_laporan === "ditolak" && report.alasan_tolak && (
-                  <p className="mt-3 rounded border-l-4 border-red-700 bg-red-50 p-3 text-sm text-red-950">
-                    <span className="font-bold"><T id="Alasan penolakan:" en="Reason for rejection:" /></span> {report.alasan_tolak}
+                  <p className="mt-4 flex gap-2 rounded-control border-l-4 border-status-gagal-border bg-status-gagal-bg p-3 text-sm text-status-gagal">
+                    <Icon name="cross" className="mt-0.5 size-4" />
+                    <span><span className="font-bold"><T id="Alasan penolakan:" en="Reason for rejection:" /></span> {report.alasan_tolak}</span>
                   </p>
                 )}
               </div>

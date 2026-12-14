@@ -7,7 +7,7 @@ import { COMPLIANCE_LABEL, COMPLIANCE_VALUES, INSTITUTION_TYPES, TYPE_LABEL } fr
 import { COMPLIANCE_LABEL_EN, TYPE_LABEL_EN } from "@/lib/labels";
 import { T, useUiPreferences } from "./ui-preferences";
 
-const field = "mt-1 w-full rounded border border-gray-500 bg-white px-3 py-2 text-sm";
+const field = "mt-1 min-h-11 w-full rounded-control border border-border-strong bg-surface px-3 text-sm";
 
 export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters }) {
   const { language } = useUiPreferences();
@@ -29,7 +29,7 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <div>
           <label htmlFor="jenis" className="block text-sm font-semibold">
             <T id="Kategori gedung" en="Building category" />
@@ -60,31 +60,31 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
 
       <fieldset>
         <legend className="text-sm font-semibold"><T id="Fasilitas yang memenuhi standar" en="Facilities meeting standards" /></legend>
-        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="mt-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
           {FACILITIES.map((f) => (
-            <label key={f.key} className="flex items-center gap-2 text-sm">
+            <label key={f.key} className="-mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-2 text-sm hover:bg-surface-muted">
               <input
                 type="checkbox"
                 name="fasilitas"
                 value={f.key}
                 defaultChecked={filters.fasilitas.includes(f.key)}
-                className="size-4"
+                className="size-5 shrink-0 accent-brand-ink"
               />
-              {language === "en" ? f.labelEn : f.label}
+              <T id={f.label} en={f.labelEn} />
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 border-t border-border pt-4">
         <button
           type="submit"
-          className="rounded bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900"
+          className="inline-flex min-h-11 items-center rounded-control bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-hover"
         >
           <T id="Terapkan" en="Apply" />
         </button>
         {active && (
-          <Link href="/" className="rounded border border-gray-700 px-4 py-2 text-sm font-semibold hover:bg-gray-100">
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-sm font-semibold hover:bg-surface-muted">
             <T id="Atur ulang" en="Reset" />
           </Link>
         )}

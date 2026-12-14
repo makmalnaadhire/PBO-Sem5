@@ -35,9 +35,9 @@ function Field({
         placeholder={placeholder}
         required
         aria-invalid={!!error}
-        className="mt-1 w-full rounded border border-gray-500 px-3 py-2"
+        className="mt-1 w-full rounded-control border border-border-strong px-3 py-2"
       />
-      {error && <p className="mt-1 text-sm text-red-700"><Msg text={error} /></p>}
+      {error && <p className="mt-1 text-sm text-danger"><Msg text={error} /></p>}
     </div>
   );
 }
@@ -52,10 +52,10 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
   if (state.success) {
     return (
       <div className="space-y-4">
-        <p role="status" className="rounded border border-green-700 bg-green-50 p-3 text-sm text-green-900">
+        <p role="status" className="rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg p-3 text-sm text-status-memenuhi">
           <Msg text={state.success} />
         </p>
-        <Link href="/" className="font-semibold text-blue-800 underline">
+        <Link href="/" className="font-semibold text-brand-ink underline">
           <T id="Kembali ke beranda" en="Back to home" />
         </Link>
       </div>
@@ -117,23 +117,23 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
             placeholder="https://..."
             error={errors.kredensial_url}
           />
-          <p className="mt-1 text-xs text-gray-700">
+          <p className="mt-1 text-xs text-text-muted">
             {language === "en" ? "Auditor accounts remain pending until approved by a Super Admin." : "Akun auditor berstatus pending hingga disetujui Super Admin."}
           </p>
         </div>
       )}
 
-      {errors.form && <p className="text-sm text-red-700"><Msg text={errors.form} /></p>}
+      {errors.form && <p className="text-sm text-danger"><Msg text={errors.form} /></p>}
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded bg-blue-800 px-4 py-2 font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
+        className="w-full rounded-control bg-brand px-4 py-2 font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60"
       >
         {pending ? (language === "en" ? "Processing..." : "Memproses...") : tipe === "auditor" ? (language === "en" ? "Submit Auditor Application" : "Ajukan Pendaftaran Auditor") : <T id="Daftar" en="Register" />}
       </button>
       <p className="text-sm">
         <T id="Sudah punya akun?" en="Already have an account?" />{" "}
-        <Link href={loginHref} className="font-semibold text-blue-800 underline">
+        <Link href={loginHref} className="font-semibold text-brand-ink underline">
           <T id="Masuk" en="Sign in" />
         </Link>
       </p>

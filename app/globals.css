@@ -1,27 +1,147 @@
 @import "tailwindcss";
 
+/*
+ * ============================================================
+ * DESIGN TOKEN EDUTRAX
+ * Nilai mentah ada di :root; mode Kontras Tinggi cukup menimpa
+ * nilai-nilai ini (lihat blok html[data-high-contrast="true"]).
+ * Rasio kontras WCAG 2.x tiap pasangan dicatat di samping nilai
+ * (dihitung, bukan ditebak). Teks normal minimal 4.5:1, garis
+ * komponen UI & isi meter minimal 3:1 (WCAG 1.4.11).
+ * ============================================================
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
+  /* Brand: biru navy kelembagaan */
+  --brand: #1b4f72;        /* putih di atasnya 8.72:1; sebagai tautan di surface 8.72:1, di page 8.19:1 */
+  --brand-hover: #133a55;  /* putih di atasnya 11.90:1 */
+  --brand-soft: #e8f1f7;   /* latar lembut; teks brand di atasnya 7.62:1 */
+  --on-brand: #ffffff;
+  --brand-ink: var(--brand); /* teks & garis berwarna brand (bukan isi blok); 8.72:1 di surface */
+  --link: var(--brand);
+
+  /* Permukaan */
+  --page: #f6f8fa;          /* latar halaman */
+  --surface: #ffffff;       /* kartu, panel, form */
+  --surface-muted: #eef2f5; /* blok sekunder, baris tabel */
+
+  /* Garis */
+  --border: #d3dbe3;        /* dekoratif/pemisah (bukan batas kontrol) */
+  --border-strong: #6b7885; /* batas input & kontrol: 4.52:1 di surface */
+
+  /* Teks */
+  --text: #15212c;          /* 16.33:1 di surface · 15.34:1 di page · 14.51:1 di surface-muted */
+  --text-muted: #4b5a68;    /* 7.09:1 di surface · 6.66:1 di page · 6.30:1 di surface-muted */
+  --danger: #a32020;        /* 7.54:1 di surface · 6.44:1 di status-gagal-bg */
+
+  /* Status audit: teks / latar / garis / isi meter */
+  --status-memenuhi: #14532d;          /* 8.02:1 di latarnya */
+  --status-memenuhi-bg: #e6f4ea;
+  --status-memenuhi-border: #2f7d4f;   /* 4.44:1 di latarnya */
+  --status-memenuhi-solid: #2f7d4f;    /* 3.90:1 di meter-track */
+
+  --status-sebagian: #6a4300;          /* 7.74:1 di latarnya */
+  --status-sebagian-bg: #fcf1d6;
+  --status-sebagian-border: #a86b00;   /* 3.92:1 di latarnya */
+  --status-sebagian-solid: #a86b00;    /* 3.41:1 di meter-track */
+
+  --status-gagal: #8f1d1d;             /* tidak memenuhi · 7.59:1 di latarnya */
+  --status-gagal-bg: #fbe9e9;
+  --status-gagal-border: #b42318;      /* 5.61:1 di latarnya */
+  --status-gagal-solid: #b42318;       /* 5.08:1 di meter-track */
+
+  --status-belum: #3e4853;             /* belum diaudit · 8.06:1 di latarnya */
+  --status-belum-bg: #eceff2;
+  --status-belum-border: #6b7885;      /* 3.91:1 di latarnya */
+
+  --status-na: #3c4a63;                /* tidak berlaku · 7.82:1 di latarnya */
+  --status-na-bg: #edf0f6;
+  --status-na-border: #6e7c96;         /* 3.69:1 di latarnya */
+
+  --meter-track: #dde3e9;
+
+  /* Fokus: kuning + cincin gelap (kuning vs cincin 10.66:1) */
+  --focus: #facc15;
+  --focus-ring: var(--text);
 }
 
+/* Warna didaftarkan inline agar override variabel di :root/Kontras Tinggi langsung berlaku. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-link: var(--link);
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-danger: var(--danger);
+
+  --color-status-memenuhi: var(--status-memenuhi);
+  --color-status-memenuhi-bg: var(--status-memenuhi-bg);
+  --color-status-memenuhi-border: var(--status-memenuhi-border);
+  --color-status-memenuhi-solid: var(--status-memenuhi-solid);
+  --color-status-sebagian: var(--status-sebagian);
+  --color-status-sebagian-bg: var(--status-sebagian-bg);
+  --color-status-sebagian-border: var(--status-sebagian-border);
+  --color-status-sebagian-solid: var(--status-sebagian-solid);
+  --color-status-gagal: var(--status-gagal);
+  --color-status-gagal-bg: var(--status-gagal-bg);
+  --color-status-gagal-border: var(--status-gagal-border);
+  --color-status-gagal-solid: var(--status-gagal-solid);
+  --color-status-belum: var(--status-belum);
+  --color-status-belum-bg: var(--status-belum-bg);
+  --color-status-belum-border: var(--status-belum-border);
+  --color-status-na: var(--status-na);
+  --color-status-na-bg: var(--status-na-bg);
+  --color-status-na-border: var(--status-na-border);
+  --color-meter-track: var(--meter-track);
+  --color-focus: var(--focus);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-face);
+}
+
+/* Skala radius, bayangan, dan spasi semantik (utilitas: rounded-card, shadow-card, p-card, gap-stack, ...). */
+@theme {
+  --radius-control: 0.375rem; /* input, tombol */
+  --radius-card: 0.75rem;     /* kartu, panel */
+  --radius-panel: 1rem;       /* blok besar, dialog */
+  --radius-pill: 9999px;      /* badge status */
+
+  --shadow-card: 0 1px 2px rgb(21 33 44 / 0.06), 0 1px 3px rgb(21 33 44 / 0.08);
+  --shadow-raised: 0 4px 12px rgb(21 33 44 / 0.08), 0 2px 4px rgb(21 33 44 / 0.06);
+  --shadow-overlay: 0 16px 40px rgb(21 33 44 / 0.18);
+
+  --spacing-gutter: 1rem;     /* jarak tepi halaman (mobile) */
+  --spacing-stack: 1rem;      /* jarak antarelemen dalam kartu */
+  --spacing-card: 1.25rem;    /* padding kartu */
+  --spacing-section: 2rem;    /* jarak antarseksi halaman */
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display-face), var(--font-geist-sans), Arial, sans-serif;
+    letter-spacing: -0.01em;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--page);
+  color: var(--text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid #facc15;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
-  box-shadow: 0 0 0 2px #111827;
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 .skip-link {
@@ -30,35 +150,62 @@ body {
   top: 0.5rem;
   left: 0.5rem;
   transform: translateY(-160%);
-  border-radius: 0.25rem;
-  background: #111827;
-  color: #fff;
+  border-radius: var(--radius-control);
+  background: var(--brand);   /* putih di atasnya 8.72:1; di Kontras Tinggi hitam + tautan kuning 17.20:1 */
+  color: var(--on-brand);
   padding: 0.75rem 1rem;
   font-weight: 700;
 }
 
 .skip-link:focus { transform: translateY(0); }
 
-html[data-high-contrast="true"] body {
-  background: #000 !important;
-  color: #fff !important;
+/*
+ * ============================================================
+ * MODE KONTRAS TINGGI
+ * Hanya menimpa nilai token. Hasil: latar hitam, teks putih,
+ * tautan & fokus kuning (#ffeb3b, 17.20:1 di hitam), teks 21:1.
+ * ============================================================
+ */
+html[data-high-contrast="true"] {
+  --brand: #000000;
+  --brand-hover: #000000;
+  --brand-soft: #000000;
+  --on-brand: #ffffff;
+  --brand-ink: #ffffff;
+  --link: #ffeb3b;
+
+  --page: #000000;
+  --surface: #000000;
+  --surface-muted: #000000;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+  --text: #ffffff;
+  --text-muted: #ffffff;
+  --danger: #ffeb3b;
+
+  --status-memenuhi: #ffeb3b;  --status-memenuhi-bg: #000000;  --status-memenuhi-border: #ffeb3b;  --status-memenuhi-solid: #ffeb3b;
+  --status-sebagian: #ffeb3b;  --status-sebagian-bg: #000000;  --status-sebagian-border: #ffeb3b;  --status-sebagian-solid: #ffeb3b;
+  --status-gagal: #ffeb3b;     --status-gagal-bg: #000000;     --status-gagal-border: #ffeb3b;     --status-gagal-solid: #ffeb3b;
+  --status-belum: #ffeb3b;     --status-belum-bg: #000000;     --status-belum-border: #ffeb3b;
+  --status-na: #ffeb3b;        --status-na-bg: #000000;        --status-na-border: #ffeb3b;
+
+  --meter-track: #444444;      /* isi kuning di atasnya 7.98:1 */
+  --focus: #ffeb3b;
+  --focus-ring: #000000;
+  /* Bayangan tidak ditimpa: Tailwind menanam nilainya di utilitas, dan bayangan gelap tak terlihat di latar hitam. */
 }
 
-html[data-high-contrast="true"] body :not(img):not(svg):not(path) {
-  color: #fff !important;
-  border-color: #fff !important;
-}
-
-html[data-high-contrast="true"] body :is(main, section, article, aside, form, fieldset, li, nav, header, footer, div, input, select, textarea) {
-  background-color: #000 !important;
-}
-
-html[data-high-contrast="true"] body a { color: #ffeb3b !important; text-decoration: underline !important; }
-html[data-high-contrast="true"] body button { border: 2px solid #ffeb3b !important; background: #000 !important; color: #fff !important; }
-html[data-high-contrast="true"] body :is(.rounded-full, [role="status"], [role="alert"]) { border: 2px solid #ffeb3b !important; background: #000 !important; color: #ffeb3b !important; }
-html[data-high-contrast="true"] [role="meter"] { background: #444 !important; }
-html[data-high-contrast="true"] [role="meter"] > div { background: #ffeb3b !important; }
-html[data-high-contrast="true"] :focus-visible { outline-color: #ffeb3b; box-shadow: 0 0 0 3px #000; }
+/*
+ * Aturan perilaku yang tidak bisa diwakili token warna saja:
+ * tautan kuning bergaris bawah (tautan aktif bergaris kuning),
+ * tombol bergaris kuning dengan latar hitam, kontrol form hitam
+ * (termasuk daftar <option> bawaan browser), dan cincin fokus tebal.
+ */
+html[data-high-contrast="true"] a { color: var(--link); text-decoration: underline; }
+html[data-high-contrast="true"] a[aria-current] { border-color: var(--link); }
+html[data-high-contrast="true"] :is(input, select, textarea, option) { background-color: var(--surface); color: var(--text); }
+html[data-high-contrast="true"] button { border: 2px solid var(--link); background-color: var(--surface); color: var(--text); }
+html[data-high-contrast="true"] :focus-visible { box-shadow: 0 0 0 3px var(--focus-ring); }
 
 @media print {
   [data-site-nav], [data-print-hide] { display: none !important; }
