@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { safeCallback } from "@/lib/session";
 import { LoginForm } from "../login-form";
+import { AuthCard } from "@/components/auth-card";
 import { T } from "@/components/ui-preferences";
 
 async function LoginContent({ searchParams }: { searchParams: Promise<{ callbackUrl?: string }> }) {
@@ -10,11 +11,10 @@ async function LoginContent({ searchParams }: { searchParams: Promise<{ callback
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <main className="mx-auto w-full max-w-md px-4 py-12">
-      <h1 className="mb-6 text-2xl font-bold"><T id="Masuk ke EduTrax" en="Sign in to EduTrax" /></h1>
-      <Suspense fallback={<p><T id="Memuat..." en="Loading..." /></p>}>
-        <LoginContent searchParams={searchParams as Promise<{ callbackUrl?: string }>} />
-      </Suspense>
-    </main>
+    <AuthCard icon="login" title={<T id="Masuk ke EduTrax" en="Sign in to EduTrax" />} intro={<T id="Masuk untuk melapor kendala, mengonfirmasi laporan, atau mengelola audit." en="Sign in to report barriers, confirm reports, or manage audits." />}>
+        <Suspense fallback={<p><T id="Memuat..." en="Loading..." /></p>}>
+          <LoginContent searchParams={searchParams as Promise<{ callbackUrl?: string }>} />
+        </Suspense>
+    </AuthCard>
   );
 }

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { safeCallback } from "@/lib/session";
 import { RegisterForm } from "../register-form";
+import { AuthCard } from "@/components/auth-card";
 import { T } from "@/components/ui-preferences";
 
 async function RegisterContent({ searchParams }: { searchParams: Promise<{ callbackUrl?: string }> }) {
@@ -10,11 +11,10 @@ async function RegisterContent({ searchParams }: { searchParams: Promise<{ callb
 
 export default function RegisterPage({ searchParams }: PageProps<"/register">) {
   return (
-    <main className="mx-auto w-full max-w-md px-4 py-12">
-      <h1 className="mb-6 text-2xl font-bold"><T id="Daftar Akun EduTrax" en="Create an EduTrax Account" /></h1>
-      <Suspense fallback={<p><T id="Memuat..." en="Loading..." /></p>}>
-        <RegisterContent searchParams={searchParams as Promise<{ callbackUrl?: string }>} />
-      </Suspense>
-    </main>
+    <AuthCard icon="person" title={<T id="Daftar Akun EduTrax" en="Create an EduTrax Account" />} intro={<T id="Pengguna umum langsung aktif. Akun auditor menunggu persetujuan Super Admin." en="Public users are active immediately. Auditor accounts await Super Admin approval." />}>
+        <Suspense fallback={<p><T id="Memuat..." en="Loading..." /></p>}>
+          <RegisterContent searchParams={searchParams as Promise<{ callbackUrl?: string }>} />
+        </Suspense>
+    </AuthCard>
   );
 }

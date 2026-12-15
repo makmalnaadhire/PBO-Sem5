@@ -8,6 +8,7 @@ import { T } from "./ui-preferences";
 export function LogoutButton() {
   const [open, setOpen] = useState(false);
   const titleId = useId();
+  const descId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -63,7 +64,7 @@ export function LogoutButton() {
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
@@ -73,25 +74,33 @@ export function LogoutButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="w-full max-w-sm rounded-card bg-surface p-6 text-text shadow-overlay"
+            aria-describedby={descId}
+            className="w-full max-w-sm overflow-hidden rounded-card border-2 border-outline bg-surface text-text shadow-overlay"
           >
-            <h2 id={titleId} className="text-lg font-bold text-text">
-              <T id="Apakah Anda yakin ingin keluar?" en="Are you sure you want to sign out?" />
-            </h2>
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="flex items-center gap-3 border-b-4 border-accent bg-brand-strong px-6 py-4 text-on-brand">
+              <Icon name="logout" className="size-6" />
+              <h2 id={titleId} className="text-lg font-bold">
+                <T id="Apakah Anda yakin ingin keluar?" en="Are you sure you want to sign out?" />
+              </h2>
+            </div>
+            <p id={descId} className="px-6 pt-4 text-base text-text-muted">
+              <T id="Anda perlu masuk lagi untuk melapor, mengonfirmasi, atau mengelola audit." en="You will need to sign in again to report, confirm, or manage audits." />
+            </p>
+            <div className="flex flex-wrap justify-end gap-3 p-6">
               <button
                 ref={cancelRef}
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center rounded-control border border-border-strong px-4 text-base font-semibold hover:bg-surface-muted"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-outline bg-surface px-4 text-base font-semibold text-text hover:bg-surface-muted"
               >
                 <T id="Batal" en="Cancel" />
               </button>
               <form action={logout}>
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center rounded-control bg-danger px-4 text-base font-semibold text-on-brand hover:bg-status-gagal"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-danger px-4 text-base font-semibold text-on-brand hover:bg-status-gagal"
                 >
+                  <Icon name="logout" className="size-5" />
                   <T id="Ya, Keluar" en="Yes, Sign Out" />
                 </button>
               </form>

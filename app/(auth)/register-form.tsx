@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
+import { Icon } from "@/components/icons";
 import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
@@ -14,6 +15,7 @@ function Field({
   autoComplete,
   error,
   placeholder,
+  hint,
 }: {
   id: string;
   label: string;
@@ -21,10 +23,11 @@ function Field({
   autoComplete?: string;
   error?: string;
   placeholder?: string;
+  hint?: string;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-base font-semibold">
         {label}
       </label>
       <input
@@ -35,9 +38,11 @@ function Field({
         placeholder={placeholder}
         required
         aria-invalid={!!error}
-        className="mt-1 w-full rounded-control border border-border-strong px-3 py-2"
+        aria-describedby={[error ? `${id}-error` : "", hint ? `${id}-hint` : ""].filter(Boolean).join(" ") || undefined}
+        className="mt-1.5 min-h-11 w-full rounded-control border border-outline bg-surface px-3 py-2 text-base aria-invalid:border-2 aria-invalid:border-danger"
       />
-      {error && <p className="mt-1 text-sm text-danger"><Msg text={error} /></p>}
+      {hint && <p id={`${id}-hint`} className="mt-1.5 text-base text-text-muted">{hint}</p>}
+      {error && <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-base font-medium text-danger"><Icon name="warning" className="mt-0.5 size-5" /><Msg text={error} /></p>}
     </div>
   );
 }
@@ -52,10 +57,12 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
   if (state.success) {
     return (
       <div className="space-y-4">
-        <p role="status" className="rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg p-3 text-sm text-status-memenuhi">
+        <p role="status" className="flex items-start gap-2 rounded-control border border-status-memenuhi-border bg-status-memenuhi-bg p-3 text-base font-semibold text-status-memenuhi">
+          <Icon name="checkCircle" className="mt-0.5 size-5" />
           <Msg text={state.success} />
         </p>
-        <Link href="/" className="font-semibold text-brand-ink underline">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">
+          <Icon name="arrowBack" className="size-5" />
           <T id="Kembali ke beranda" en="Back to home" />
         </Link>
       </div>
@@ -63,29 +70,33 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
   }
 
   return (
-    <form action={action} className="space-y-4" noValidate>
+    <form action={action} className="space-y-5" noValidate>
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
       <fieldset>
-        <legend className="text-sm font-semibold"><T id="Daftar sebagai" en="Register as" /></legend>
-        <div className="mt-1 flex gap-4">
-          <label className="flex items-center gap-2 text-sm">
+        <legend className="text-base font-semibold"><T id="Daftar sebagai" en="Register as" /></legend>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <label className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-control border px-3 py-2 text-base font-semibold ${tipe === "public_user" ? "border-2 border-brand-ink bg-brand-soft" : "border-outline bg-surface hover:bg-surface-muted"}`}>
             <input
               type="radio"
               name="tipe"
               value="public_user"
+              className="size-5 shrink-0 accent-brand-ink"
               checked={tipe === "public_user"}
               onChange={() => setTipe("public_user")}
             />
+            <Icon name="person" className="size-5" />
             <T id="Pengguna Umum" en="Public User" />
           </label>
-          <label className="flex items-center gap-2 text-sm">
+          <label className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-control border px-3 py-2 text-base font-semibold ${tipe === "auditor" ? "border-2 border-brand-ink bg-brand-soft" : "border-outline bg-surface hover:bg-surface-muted"}`}>
             <input
               type="radio"
               name="tipe"
               value="auditor"
+              className="size-5 shrink-0 accent-brand-ink"
               checked={tipe === "auditor"}
               onChange={() => setTipe("auditor")}
             />
+            <Icon name="verified" className="size-5" />
             <T id="Auditor" en="Auditor" />
           </label>
         </div>
@@ -109,31 +120,28 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
       />
 
       {tipe === "auditor" && (
-        <div>
-          <Field
-            id="kredensial_url"
-            label={language === "en" ? "Identity and assignment credentials link" : "Tautan identitas & kredensial penugasan"}
-            type="url"
-            placeholder="https://..."
-            error={errors.kredensial_url}
-          />
-          <p className="mt-1 text-xs text-text-muted">
-            {language === "en" ? "Auditor accounts remain pending until approved by a Super Admin." : "Akun auditor berstatus pending hingga disetujui Super Admin."}
-          </p>
-        </div>
+        <Field
+          id="kredensial_url"
+          label={language === "en" ? "Identity and assignment credentials link" : "Tautan identitas & kredensial penugasan"}
+          type="url"
+          placeholder="https://..."
+          error={errors.kredensial_url}
+          hint={language === "en" ? "Auditor accounts remain pending until approved by a Super Admin." : "Akun auditor berstatus pending hingga disetujui Super Admin."}
+        />
       )}
 
-      {errors.form && <p className="text-sm text-danger"><Msg text={errors.form} /></p>}
+      {errors.form && <p role="alert" className="flex items-start gap-2 rounded-control border border-status-gagal-border bg-status-gagal-bg p-3 text-base font-semibold text-status-gagal"><Icon name="warning" className="mt-0.5 size-5" /><Msg text={errors.form} /></p>}
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-control bg-brand px-4 py-2 font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-control bg-brand px-4 text-base font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60"
       >
+        <Icon name={tipe === "auditor" ? "verified" : "person"} className="size-5" />
         {pending ? (language === "en" ? "Processing..." : "Memproses...") : tipe === "auditor" ? (language === "en" ? "Submit Auditor Application" : "Ajukan Pendaftaran Auditor") : <T id="Daftar" en="Register" />}
       </button>
-      <p className="text-sm">
+      <p className="border-t border-border pt-4 text-base">
         <T id="Sudah punya akun?" en="Already have an account?" />{" "}
-        <Link href={loginHref} className="font-semibold text-brand-ink underline">
+        <Link href={loginHref} className="inline-flex min-h-11 items-center rounded-control px-1 font-semibold text-brand-ink underline underline-offset-4 hover:bg-brand-soft">
           <T id="Masuk" en="Sign in" />
         </Link>
       </p>

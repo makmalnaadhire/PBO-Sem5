@@ -65,6 +65,7 @@
   --status-na-border: var(--outline);  /* 4.04:1 di latarnya */
 
   --meter-track: #e1ddd2;
+  --scrim: rgb(15 41 34 / 0.65); /* latar gelap di belakang dialog modal */
 
   /* Fokus: kuning + cincin gelap (kuning vs cincin 10.71:1) */
   --focus: #facc15;
@@ -113,6 +114,7 @@
   --color-status-na-bg: var(--status-na-bg);
   --color-status-na-border: var(--status-na-border);
   --color-meter-track: var(--meter-track);
+  --color-scrim: var(--scrim);
   --color-focus: var(--focus);
 
   /* Dua keluarga huruf: Red Hat Display (judul) + Commissioner (isi & angka skor). */
@@ -209,6 +211,7 @@ html[data-high-contrast="true"] {
   --status-na: #ffeb3b;        --status-na-bg: #000000;        --status-na-border: #ffeb3b;
 
   --meter-track: #444444;      /* isi kuning di atasnya 7.98:1 */
+  --scrim: rgb(0 0 0 / 0.85);
   --focus: #ffeb3b;
   --focus-ring: #000000;
   /* Bayangan tidak ditimpa: Tailwind menanam nilainya di utilitas, dan bayangan gelap tak terlihat di latar hitam. */
