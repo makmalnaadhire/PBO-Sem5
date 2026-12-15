@@ -235,6 +235,14 @@ html[data-high-contrast="true"] :focus-visible { box-shadow: 0 0 0 3px var(--foc
  * ============================================================
  */
 
+/*
+ * Bahasa: <T>, <Msg>, dan Localized* merender versi ID & EN sekaligus; hanya versi yang cocok
+ * dengan <html lang> yang tampil. lang dipasang script inline di <head> sebelum paint, jadi teks
+ * EN tidak sempat tampil sebagai ID. display:none juga menyembunyikannya dari pembaca layar.
+ */
+html:not([lang="en"]) [data-i18n="en"],
+html[lang="en"] [data-i18n="id"] { display: none !important; }
+
 /* Ukuran teks: font-size root; semua utilitas Tailwind berbasis rem ikut membesar. */
 html[data-text-size="besar"] { font-size: 112.5%; }
 html[data-text-size="sangat-besar"] { font-size: 125%; }

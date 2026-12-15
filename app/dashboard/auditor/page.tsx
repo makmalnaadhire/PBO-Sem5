@@ -8,7 +8,7 @@ import { ReportReviewForm } from "@/components/report-review-form";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/db";
 import { formatScore, REPORT_STATUS_LABEL, REPORT_STATUS_LABEL_EN } from "@/lib/labels";
-import { LocalizedDate, LocalizedText, T } from "@/components/ui-preferences";
+import { LocalizedDate, LocalizedText, T, TOption } from "@/components/ui-preferences";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const REPORT_STATUSES = ["menunggu", "ditinjau", "terjadwal", "selesai", "ditolak", "arsip"] as const;
@@ -91,8 +91,8 @@ async function AuditorWorkspace({ searchParams }: { searchParams: SearchParams }
             <div>
               <label htmlFor="report-status" className="block text-base font-semibold"><T id="Filter status" en="Filter status" /></label>
               <select id="report-status" name="status" defaultValue={validStatus} className="mt-1 min-h-11 rounded-control border border-outline bg-surface px-3 text-base">
-                <option value=""><T id="Semua kecuali arsip" en="All except archived" /></option>
-                {REPORT_STATUSES.map((status) => <option key={status} value={status}><T id={REPORT_STATUS_LABEL[status]} en={REPORT_STATUS_LABEL_EN[status]} /></option>)}
+                <option value=""><TOption id="Semua kecuali arsip" en="All except archived" /></option>
+                {REPORT_STATUSES.map((status) => <option key={status} value={status}><TOption id={REPORT_STATUS_LABEL[status]} en={REPORT_STATUS_LABEL_EN[status]} /></option>)}
               </select>
             </div>
             <button type="submit" className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-outline bg-surface px-4 text-base font-semibold hover:bg-brand-soft"><Icon name="tune" className="size-5" /><T id="Terapkan" en="Apply" /></button>

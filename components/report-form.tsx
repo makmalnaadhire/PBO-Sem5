@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { createPublicReport, type ReportActionState } from "@/app/actions/interactions";
 import { reportSchema, type ReportFormFields } from "@/lib/report-schema";
 import { Icon } from "@/components/icons";
-import { LocalizedText, Msg, T } from "@/components/ui-preferences";
+import { Msg, T, TOption, LocalizedTextOption } from "@/components/ui-preferences";
 
 const field = "mt-1.5 block min-h-11 w-full rounded-control border border-outline bg-surface px-3 py-2 text-base aria-invalid:border-danger aria-invalid:border-2";
 const label = "block text-base font-semibold";
@@ -68,8 +68,8 @@ export function ReportForm({
         <div>
           <label htmlFor="report-zone" className={label}><T id="Zona audit" en="Audit zone" /></label>
           <select id="report-zone" name="zoneId" required defaultValue="" className={field} aria-invalid={fieldErrors.zoneId ? true : undefined} aria-describedby={fieldErrors.zoneId ? "report-zone-error" : undefined}>
-            <option value="" disabled><T id="Pilih zona fasilitas" en="Choose a facility zone" /></option>
-            {zones.map((zone) => <option key={zone.id} value={zone.id}><LocalizedText text={zone.nama} /></option>)}
+            <option value="" disabled><TOption id="Pilih zona fasilitas" en="Choose a facility zone" /></option>
+            {zones.map((zone) => <option key={zone.id} value={zone.id}><LocalizedTextOption text={zone.nama} /></option>)}
           </select>
           {fieldErrors.zoneId && <p id="report-zone-error" className={fieldError}><Icon name="warning" className="mt-0.5 size-4" /><Msg text={fieldErrors.zoneId} /></p>}
         </div>

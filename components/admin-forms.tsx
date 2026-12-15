@@ -14,7 +14,7 @@ import {
   type AdminActionState,
 } from "@/app/actions/admin";
 import { Icon, type IconName } from "@/components/icons";
-import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T, useUiPreferences, TOption } from "@/components/ui-preferences";
 import { TYPE_LABEL, TYPE_LABEL_EN, ZONE_STAGES, type InstitutionType } from "@/lib/labels";
 import { localizeCampusText, pickLanguage, type Bilingual } from "@/lib/localization";
 
@@ -37,7 +37,7 @@ export function CampusBuildingForm({
     <form action={action} className="grid gap-4 rounded-card border border-border bg-surface p-card shadow-card md:grid-cols-2">
       <input type="hidden" name="id" value={building?.id ?? ""} />
       <div><label htmlFor={`building-name-${building?.id ?? "new"}`} className={labelText}><T id="Nama gedung" en="Building name" /></label><input id={`building-name-${building?.id ?? "new"}`} name="name" required minLength={2} maxLength={150} defaultValue={building?.name ?? ""} className={field} /></div>
-      <div><label htmlFor={`building-type-${building?.id ?? "new"}`} className={labelText}><T id="Kategori gedung" en="Building category" /></label><select id={`building-type-${building?.id ?? "new"}`} name="type" defaultValue={building?.type ?? "kampus"} className={field}>{(["sekolah", "kampus", "pelatihan", "layanan_publik"] as InstitutionType[]).map((type) => <option key={type} value={type}><T id={TYPE_LABEL[type]} en={TYPE_LABEL_EN[type]} /></option>)}</select></div>
+      <div><label htmlFor={`building-type-${building?.id ?? "new"}`} className={labelText}><T id="Kategori gedung" en="Building category" /></label><select id={`building-type-${building?.id ?? "new"}`} name="type" defaultValue={building?.type ?? "kampus"} className={field}>{(["sekolah", "kampus", "pelatihan", "layanan_publik"] as InstitutionType[]).map((type) => <option key={type} value={type}><TOption id={TYPE_LABEL[type]} en={TYPE_LABEL_EN[type]} /></option>)}</select></div>
       <div><label htmlFor={`building-location-${building?.id ?? "new"}`} className={labelText}><T id="Lantai / area" en="Floor / area" /></label><input id={`building-location-${building?.id ?? "new"}`} name="location" required minLength={2} maxLength={150} defaultValue={building?.location ?? ""} className={field} placeholder={language === "en" ? "Example: 4 Floors · No Elevator (Stairs)" : "Contoh: 4 Lantai · Tanpa Lift (Tangga)"} /></div>
       <div><label htmlFor={`building-address-${building?.id ?? "new"}`} className={labelText}><T id="Alamat kampus" en="Campus address" /></label><textarea id={`building-address-${building?.id ?? "new"}`} name="address" required minLength={5} maxLength={2000} rows={2} defaultValue={building?.address ?? "Universitas Mulia Balikpapan, Jl. Letjen Zaini Azhar Maulani No. 9, Damai Bahagia, Balikpapan Selatan"} className={field} /></div>
       <div className="md:col-span-2">
@@ -193,8 +193,7 @@ export function ReportModeration({ id, archived }: { id: number; archived: boole
  * Teks selalu menyebut angkanya, jadi tidak bergantung pada warna. aria-live agar perubahan diumumkan.
  */
 export function WeightTotal({ total, label, note, variant = "zona" }: { total: number; label: Bilingual; note?: Bilingual; variant?: "zona" | "indikator" }) {
-  const { language } = useUiPreferences();
-  const value = <span>{pickLanguage(label, language)}: <span className="tabular-nums">{total.toFixed(2).replace(/\.00$/, "")}%</span></span>;
+  const value = <span><T id={label.id} en={label.en} />: <span className="tabular-nums">{total.toFixed(2).replace(/\.00$/, "")}%</span></span>;
 
   if (variant === "indikator") {
     return (

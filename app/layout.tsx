@@ -6,6 +6,7 @@ import { AuthNav } from "@/components/auth-nav";
 import { Icon } from "@/components/icons";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
 import { T, UiPreferencesProvider } from "@/components/ui-preferences";
+import { PREFERENCES_SCRIPT } from "@/lib/ui-preferences-config";
 import "./globals.css";
 
 // Dua keluarga huruf (Aturan Redesain UI): Commissioner untuk isi, label, dan
@@ -28,7 +29,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}>
+    // suppressHydrationWarning hanya di <html>: script di <head> mengubah lang & atribut data-* sebelum hydration.
+    <html lang="id" suppressHydrationWarning className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}>
+      <head>
+        {/* Berjalan sinkron sebelum paint pertama: pasang preferensi tersimpan (kontras, ukuran teks, dll.) agar tidak berkedip. */}
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <UiPreferencesProvider>
           <a href="#main-content" className="skip-link"><T id="Lewati ke konten utama" en="Skip to main content" /></a>

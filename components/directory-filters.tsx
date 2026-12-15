@@ -7,7 +7,7 @@ import { FACILITIES } from "@/lib/facilities";
 import type { DirectoryFilters } from "@/lib/institutions";
 import { COMPLIANCE_LABEL, COMPLIANCE_VALUES, INSTITUTION_TYPES, TYPE_LABEL } from "@/lib/labels";
 import { COMPLIANCE_LABEL_EN, TYPE_LABEL_EN } from "@/lib/labels";
-import { T, useUiPreferences } from "./ui-preferences";
+import { T, useUiPreferences, TOption } from "./ui-preferences";
 
 const field = "mt-1 min-h-11 w-full rounded-control border border-outline bg-surface px-3 text-base";
 
@@ -61,10 +61,10 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
             <T id="Kategori gedung" en="Building category" />
           </label>
           <select id="jenis" name="jenis" defaultValue={filters.jenis} className={field}>
-            <option value=""><T id="Semua kategori" en="All categories" /></option>
+            <option value=""><TOption id="Semua kategori" en="All categories" /></option>
             {INSTITUTION_TYPES.map((t) => (
               <option key={t} value={t}>
-                <T id={TYPE_LABEL[t]} en={TYPE_LABEL_EN[t]} />
+                <TOption id={TYPE_LABEL[t]} en={TYPE_LABEL_EN[t]} />
               </option>
             ))}
           </select>
@@ -74,10 +74,10 @@ export function DirectoryFiltersForm({ filters }: { filters: DirectoryFilters })
             <T id="Status kepatuhan" en="Compliance status" />
           </label>
           <select id="status" name="status" defaultValue={filters.status} className={field}>
-            <option value=""><T id="Semua status" en="All statuses" /></option>
+            <option value=""><TOption id="Semua status" en="All statuses" /></option>
             {COMPLIANCE_VALUES.map((s) => (
               <option key={s} value={s}>
-                <T id={COMPLIANCE_LABEL[s]} en={COMPLIANCE_LABEL_EN[s]} />
+                <TOption id={COMPLIANCE_LABEL[s]} en={COMPLIANCE_LABEL_EN[s]} />
               </option>
             ))}
           </select>

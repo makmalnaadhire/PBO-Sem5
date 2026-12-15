@@ -56,7 +56,7 @@ export function HeaderNav({ items, account }: { items: NavItem[]; account: NavAc
 
       {/* Desktop: menu akun atau tombol Masuk/Daftar. */}
       <div className="order-4 ml-auto hidden lg:flex">
-        {account ? <AccountMenu account={account} items={items} pathname={pathname} /> : <GuestLinks />}
+        {account ? <AccountMenu account={account} /> : <GuestLinks />}
       </div>
 
       <MobileMenu items={items} account={account} pathname={pathname} />
@@ -88,12 +88,9 @@ function GuestLinks({ stacked = false }: { stacked?: boolean }) {
   );
 }
 
-function AccountMenu({ account, items, pathname }: { account: NavAccount; items: NavItem[]; pathname: string }) {
-  const { open, toggle, close, buttonRef, wrapperRef } = useDisclosure();
-
-  function closeOnLink(event: MouseEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest("a")) close();
-  }
+/** Desktop: panel akun hanya berisi identitas (nama, email, badge role) dan Keluar. Tautan role ada di navigasi tengah. */
+function AccountMenu({ account }: { account: NavAccount }) {
+  const { open, toggle, buttonRef, wrapperRef } = useDisclosure();
 
   return (
     <div ref={wrapperRef}>
@@ -115,7 +112,6 @@ function AccountMenu({ account, items, pathname }: { account: NavAccount; items:
       <div
         id="account-menu-panel"
         hidden={!open}
-        onClick={closeOnLink}
         className="absolute top-full right-4 z-40 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-card border-2 border-outline bg-surface p-card text-text shadow-overlay"
       >
         <div className="border-b border-border pb-3">
@@ -123,24 +119,7 @@ function AccountMenu({ account, items, pathname }: { account: NavAccount; items:
           <p className="text-base break-all text-text-muted">{account.email}</p>
           <p className="mt-2"><RoleBadge role={account.role} tone="light" /></p>
         </div>
-        <ul className="mt-3 space-y-1">
-          {items.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-control border-l-4 px-3 text-base font-semibold text-text hover:bg-surface-muted ${active ? "border-brand-ink bg-brand-soft font-bold underline underline-offset-4" : "border-transparent"}`}
-                >
-                  <Icon name={item.icon} className="size-5 text-brand-ink" />
-                  <T id={item.id} en={item.en} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-3 border-t border-border pt-3">
+        <div className="mt-3">
           <LogoutButton tone="light" />
         </div>
       </div>

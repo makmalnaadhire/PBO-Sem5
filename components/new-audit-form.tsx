@@ -3,7 +3,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { createAuditDraft, type AuditActionState } from "@/app/actions/audits";
 import { Icon } from "@/components/icons";
-import { LocalizedText, Msg, T, useUiPreferences } from "@/components/ui-preferences";
+import { LocalizedText, Msg, T, useUiPreferences, TOption } from "@/components/ui-preferences";
 import { localizeCampusText } from "@/lib/localization";
 
 type ReportOption = { id: number; institutionId: number; title: string; institution: string; zone: string; location: string; confirmations: number };
@@ -58,7 +58,7 @@ export function NewAuditForm({
       <div>
         <label htmlFor="audit-institution" className={labelClass}><T id="Gedung kampus" en="Campus building" /></label>
         <select id="audit-institution" name="institutionId" value={institutionId} onChange={(event) => setInstitutionId(event.target.value)} required className={fieldClass}>
-          <option value=""><T id="Pilih gedung kampus" en="Choose a campus building" /></option>
+          <option value=""><TOption id="Pilih gedung kampus" en="Choose a campus building" /></option>
           {institutions.map((institution) => <option key={institution.id} value={institution.id}>{institution.name} · {localizeCampusText(institution.location, language)}</option>)}
         </select>
         {state.fieldErrors?.institutionId && <p className={errorClass}><Icon name="warning" className="mt-0.5 size-5" /><Msg text={state.fieldErrors.institutionId} /></p>}

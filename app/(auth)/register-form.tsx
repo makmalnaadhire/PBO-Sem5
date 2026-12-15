@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
 import { Icon } from "@/components/icons";
-import { Msg, T, useUiPreferences } from "@/components/ui-preferences";
+import { Msg, T } from "@/components/ui-preferences";
 
 const initial: AuthState = {};
 
@@ -18,12 +18,12 @@ function Field({
   hint,
 }: {
   id: string;
-  label: string;
+  label: ReactNode;
   type?: string;
   autoComplete?: string;
   error?: string;
   placeholder?: string;
-  hint?: string;
+  hint?: ReactNode;
 }) {
   return (
     <div>
@@ -49,7 +49,6 @@ function Field({
 
 export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
   const [state, action, pending] = useActionState(register, initial);
-  const { language } = useUiPreferences();
   const [tipe, setTipe] = useState<"public_user" | "auditor">("public_user");
   const errors = state.fieldErrors ?? {};
   const loginHref = callbackUrl ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/login";
@@ -102,18 +101,18 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
         </div>
       </fieldset>
 
-      <Field id="nama" label={language === "en" ? "Full name" : "Nama lengkap"} autoComplete="name" error={errors.nama} />
+      <Field id="nama" label={<T id="Nama lengkap" en="Full name" />} autoComplete="name" error={errors.nama} />
       <Field id="email" label="Email" type="email" autoComplete="email" error={errors.email} />
       <Field
         id="password"
-        label={language === "en" ? "Password (min. 8 characters)" : "Kata sandi (min. 8 karakter)"}
+        label={<T id="Kata sandi (min. 8 karakter)" en="Password (min. 8 characters)" />}
         type="password"
         autoComplete="new-password"
         error={errors.password}
       />
       <Field
         id="konfirmasi"
-        label={language === "en" ? "Confirm password" : "Konfirmasi kata sandi"}
+        label={<T id="Konfirmasi kata sandi" en="Confirm password" />}
         type="password"
         autoComplete="new-password"
         error={errors.konfirmasi}
@@ -122,11 +121,11 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
       {tipe === "auditor" && (
         <Field
           id="kredensial_url"
-          label={language === "en" ? "Identity and assignment credentials link" : "Tautan identitas & kredensial penugasan"}
+          label={<T id="Tautan identitas & kredensial penugasan" en="Identity and assignment credentials link" />}
           type="url"
           placeholder="https://..."
           error={errors.kredensial_url}
-          hint={language === "en" ? "Auditor accounts remain pending until approved by a Super Admin." : "Akun auditor berstatus pending hingga disetujui Super Admin."}
+          hint={<T id="Akun auditor berstatus pending hingga disetujui Super Admin." en="Auditor accounts remain pending until approved by a Super Admin." />}
         />
       )}
 
@@ -137,7 +136,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl: string }) {
         className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-control bg-brand px-4 text-base font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60"
       >
         <Icon name={tipe === "auditor" ? "verified" : "person"} className="size-5" />
-        {pending ? (language === "en" ? "Processing..." : "Memproses...") : tipe === "auditor" ? (language === "en" ? "Submit Auditor Application" : "Ajukan Pendaftaran Auditor") : <T id="Daftar" en="Register" />}
+        {pending ? <T id="Memproses..." en="Processing..." /> : tipe === "auditor" ? <T id="Ajukan Pendaftaran Auditor" en="Submit Auditor Application" /> : <T id="Daftar" en="Register" />}
       </button>
       <p className="border-t border-border pt-4 text-base">
         <T id="Sudah punya akun?" en="Already have an account?" />{" "}
