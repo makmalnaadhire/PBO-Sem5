@@ -5,7 +5,8 @@ import { logout } from "@/app/actions/auth";
 import { Icon } from "./icons";
 import { T } from "./ui-preferences";
 
-export function LogoutButton() {
+/** tone "dark" (bawaan) untuk latar header hijau tua; "light" untuk panel terang (menu akun desktop). Alur dialog tidak berubah. */
+export function LogoutButton({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const descId = useId();
@@ -56,7 +57,7 @@ export function LogoutButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-on-brand px-4 text-base font-semibold text-on-brand hover:bg-brand"
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-control border px-4 text-base font-semibold ${tone === "light" ? "border-outline bg-surface text-text hover:bg-surface-muted" : "border-on-brand text-on-brand hover:bg-brand"}`}
       >
         <Icon name="logout" className="size-5" />
         <T id="Keluar" en="Sign out" />

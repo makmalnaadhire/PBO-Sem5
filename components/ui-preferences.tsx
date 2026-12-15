@@ -3,23 +3,30 @@
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { formatDate } from "@/lib/labels";
 import { localizeCampusText, localizeKnownSentence, type UiLanguage } from "@/lib/localization";
-import { Icon } from "./icons";
 import { localizeMessage } from "@/lib/messages";
 
 export type Language = UiLanguage;
 
+/** Ukuran teks root: normal 100%, besar 112.5%, sangat besar 125% (lihat globals.css). */
+export type TextSize = "normal" | "besar" | "sangat-besar";
+
 // Preferensi disimpan di store eksternal (localStorage) dan dibaca lewat useSyncExternalStore.
 // Selama hydration, setiap komponen — termasuk yang berada di dalam <Suspense> dan hydrate belakangan —
-// memakai snapshot server ("id", kontras normal) sehingga cocok dengan HTML dari server,
-// lalu React otomatis merender ulang dengan nilai tersimpan. Ini mencegah hydration mismatch.
+// memakai snapshot server (nilai bawaan: "id", kontras normal, teks normal, tanpa garis bawah paksa,
+// animasi normal) sehingga cocok dengan HTML dari server, lalu React otomatis merender ulang
+// dengan nilai tersimpan. Ini mencegah hydration mismatch.
 const LANGUAGE_KEY = "edutrax-language";
 const CONTRAST_KEY = "edutrax-high-contrast";
+const TEXT_SIZE_KEY = "edutrax-text-size";
+const UNDERLINE_KEY = "edutrax-underline-links";
+const MOTION_KEY = "edutrax-reduce-motion";
+const ALL_KEYS = [LANGUAGE_KEY, CONTRAST_KEY, TEXT_SIZE_KEY, UNDERLINE_KEY, MOTION_KEY];
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => {
-    if (event.key === LANGUAGE_KEY || event.key === CONTRAST_KEY) listener();
+    if (event.key && ALL_KEYS.includes(event.key)) listener();
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -36,11 +43,24 @@ function readLanguage(): Language {
   }
 }
 
-function readHighContrast(): boolean {
+function readFlag(key: string): boolean {
   try {
-    return localStorage.getItem(CONTRAST_KEY) === "true";
+    return localStorage.getItem(key) === "true";
   } catch {
     return false;
+  }
+}
+
+const readHighContrast = () => readFlag(CONTRAST_KEY);
+const readUnderlineLinks = () => readFlag(UNDERLINE_KEY);
+const readReduceMotion = () => readFlag(MOTION_KEY);
+
+function readTextSize(): TextSize {
+  try {
+    const value = localStorage.getItem(TEXT_SIZE_KEY);
+    return value === "besar" || value === "sangat-besar" ? value : "normal";
+  } catch {
+    return "normal";
   }
 }
 
@@ -61,13 +81,30 @@ function setHighContrast(enabled: boolean) {
   write(CONTRAST_KEY, String(enabled));
 }
 
-export function UiPreferencesProvider({ children }: { children: ReactNode }) {
-  const { language, highContrast } = useUiPreferences();
+function setTextSize(size: TextSize) {
+  write(TEXT_SIZE_KEY, size);
+}
 
+function setUnderlineLinks(enabled: boolean) {
+  write(UNDERLINE_KEY, String(enabled));
+}
+
+function setReduceMotion(enabled: boolean) {
+  write(MOTION_KEY, String(enabled));
+}
+
+export function UiPreferencesProvider({ children }: { children: ReactNode }) {
+  const { language, highContrast, textSize, underlineLinks, reduceMotion } = useUiPreferences();
+
+  // Atribut di <html> diset setelah hydration (sama seperti sebelumnya), jadi tidak ada mismatch.
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dataset.highContrast = highContrast ? "true" : "false";
-  }, [language, highContrast]);
+    const root = document.documentElement;
+    root.lang = language;
+    root.dataset.highContrast = highContrast ? "true" : "false";
+    root.dataset.textSize = textSize;
+    root.dataset.underlineLinks = underlineLinks ? "true" : "false";
+    root.dataset.reduceMotion = reduceMotion ? "true" : "false";
+  }, [language, highContrast, textSize, underlineLinks, reduceMotion]);
 
   return children;
 }
@@ -75,7 +112,16 @@ export function UiPreferencesProvider({ children }: { children: ReactNode }) {
 export function useUiPreferences() {
   const language = useSyncExternalStore(subscribe, readLanguage, () => "id" as Language);
   const highContrast = useSyncExternalStore(subscribe, readHighContrast, () => false);
-  return { language, highContrast, setLanguage, setHighContrast };
+  const textSize = useSyncExternalStore(subscribe, readTextSize, () => "normal" as TextSize);
+  const underlineLinks = useSyncExternalStore(subscribe, readUnderlineLinks, () => false);
+  const reduceMotion = useSyncExternalStore(subscribe, readReduceMotion, () => false);
+  return {
+    language, setLanguage,
+    highContrast, setHighContrast,
+    textSize, setTextSize,
+    underlineLinks, setUnderlineLinks,
+    reduceMotion, setReduceMotion,
+  };
 }
 
 export function T({ id, en }: { id: string; en: string }) {
@@ -103,34 +149,4 @@ export function LocalizedNote({ text }: { text: string }) {
 export function LocalizedDate({ date }: { date: Date | null | undefined }) {
   const { language } = useUiPreferences();
   return formatDate(date, language);
-}
-
-/** Tanda centang untuk status "aktif": status tidak hanya dibedakan lewat warna. */
-function CheckIcon() {
-  return <Icon name="check" className="size-4" />;
-}
-
-// Tombol pilihan: aktif = latar brand + centang; tidak aktif = latar permukaan.
-const toggleBase = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 text-base font-bold";
-// Kontrol ini hanya dipakai di header gelap: tidak aktif = garis putih, aktif = blok aksen mint.
-const toggleState = "bg-brand-strong text-on-brand hover:bg-brand aria-pressed:bg-accent-fill aria-pressed:text-on-accent";
-
-export function UiControls() {
-  const { language, setLanguage, highContrast, setHighContrast } = useUiPreferences();
-  return (
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={language === "en" ? "Display preferences" : "Preferensi tampilan"}>
-      <div className="inline-flex rounded-control border border-on-brand" role="group" aria-label={language === "en" ? "Language" : "Bahasa"}>
-        <button type="button" aria-pressed={language === "id"} onClick={() => setLanguage("id")} className={`${toggleBase} ${toggleState} rounded-l-control`}>
-          {language === "id" && <CheckIcon />}ID<span className="sr-only"> (<T id="Bahasa Indonesia" en="Indonesian" />)</span>
-        </button>
-        <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")} className={`${toggleBase} ${toggleState} rounded-r-control border-l border-on-brand`}>
-          {language === "en" && <CheckIcon />}EN<span className="sr-only"> (<T id="Bahasa Inggris" en="English" />)</span>
-        </button>
-      </div>
-      <button type="button" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)} className={`${toggleBase} ${toggleState} rounded-control border border-on-brand`}>
-        {highContrast ? <CheckIcon /> : <Icon name="contrast" className="size-4" />}
-        {highContrast ? <T id="Kontras Tinggi: Aktif" en="High Contrast: On" /> : <T id="Kontras Tinggi" en="High Contrast" />}
-      </button>
-    </div>
-  );
 }

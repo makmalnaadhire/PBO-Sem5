@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { Commissioner, Red_Hat_Display } from "next/font/google";
 import { AuthNav } from "@/components/auth-nav";
 import { Icon } from "@/components/icons";
-import { SiteMenu } from "@/components/site-menu";
-import { T, UiControls, UiPreferencesProvider } from "@/components/ui-preferences";
+import { AccessibilityMenu } from "@/components/accessibility-menu";
+import { T, UiPreferencesProvider } from "@/components/ui-preferences";
 import "./globals.css";
 
 // Dua keluarga huruf (Aturan Redesain UI): Commissioner untuk isi, label, dan
@@ -32,23 +32,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <UiPreferencesProvider>
           <a href="#main-content" className="skip-link"><T id="Lewati ke konten utama" en="Skip to main content" /></a>
-          {/* Header gaya papan petunjuk: hijau tua + garis aksen mint 4px. */}
+          {/*
+            Header gaya papan petunjuk: hijau tua + garis aksen mint 4px.
+            Satu baris flex; urutan diatur dengan `order` (lihat components/header-nav.tsx):
+            desktop = logo · navigasi role · Aksesibilitas · akun; mobile = logo · Aksesibilitas · Menu (+ panel).
+            `relative` di kontainer = jangkar panel Aksesibilitas & menu akun.
+          */}
           <header data-site-nav className="border-b-4 border-accent bg-brand-strong text-on-brand">
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
-              <Link href="/" className="inline-flex min-h-11 items-center gap-3 rounded-control pr-1 text-on-brand">
+            <div className="relative mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
+              <Link href="/" className="order-1 mr-auto inline-flex min-h-11 shrink-0 items-center gap-3 rounded-control pr-1 text-on-brand">
                 <span aria-hidden="true" className="grid size-11 place-items-center rounded-control bg-accent-fill text-on-accent">
                   <Icon name="accessibleForward" className="size-7" />
                 </span>
                 <span className="font-display text-xl leading-tight font-extrabold tracking-tight">
-                  EduTrax<span className="sr-only font-bold sm:not-sr-only"> · Universitas Mulia</span>
+                  EduTrax<span className="sr-only font-bold 2xl:not-sr-only"> · Universitas Mulia</span>
                 </span>
               </Link>
-              <SiteMenu>
-                <UiControls />
-                <Suspense fallback={<div className="h-11" />}>
-                  <AuthNav />
-                </Suspense>
-              </SiteMenu>
+              <div className="order-3">
+                <AccessibilityMenu />
+              </div>
+              <Suspense fallback={<div className="order-4 h-11 w-11" />}>
+                <AuthNav />
+              </Suspense>
             </div>
           </header>
           <div id="main-content" tabIndex={-1} className="flex-1">{children}</div>
