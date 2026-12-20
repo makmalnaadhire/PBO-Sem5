@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
-import { NavLinks, SiteNav } from "@/components/site-nav";
-import { Button } from "@/components/ui/button";
+import { SiteFooter } from "@/components/site-footer";
+import { Navigasi, SiteNav } from "@/components/site-nav";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -48,18 +48,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
             </Link>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Suspense fallback={<NavLinks pathname={null} />}>
-                <SiteNav />
-              </Suspense>
-              <Button type="button">Masuk auditor</Button>
-            </div>
+            <Suspense fallback={<Navigasi pathname={null} />}>
+              <SiteNav />
+            </Suspense>
           </div>
         </header>
 
         <main id="konten" className="flex-1">
           {children}
         </main>
+
+        <SiteFooter />
       </body>
     </html>
   );

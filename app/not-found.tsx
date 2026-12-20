@@ -10,7 +10,7 @@ export default function NotFound() {
         Alamat yang Anda buka tidak ada atau fasilitasnya belum terdaftar.
       </p>
       <Link
-        href="/"
+        href="/peta"
         className="mt-6 inline-flex min-h-11 items-center rounded-md bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary-hover"
       >
         Kembali ke peta

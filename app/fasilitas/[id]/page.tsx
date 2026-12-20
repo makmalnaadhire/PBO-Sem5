@@ -94,7 +94,7 @@ export default async function HalamanDetailFasilitas({
       <nav aria-label="Remah roti">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/" className={KELAS_TAUTAN}>
+            <Link href="/peta" className={KELAS_TAUTAN}>
               Peta
             </Link>
           </li>
@@ -142,7 +142,7 @@ export default async function HalamanDetailFasilitas({
         </section>
       )}
 
-      <Link href="/" className={`mt-10 gap-2 ${KELAS_TAUTAN}`}>
+      <Link href="/peta" className={`mt-10 gap-2 ${KELAS_TAUTAN}`}>
         <span aria-hidden="true">←</span> Kembali ke peta
       </Link>
     </div>

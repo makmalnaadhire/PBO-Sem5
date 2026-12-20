@@ -21,6 +21,7 @@ const GAYA_PETA = "https://tiles.openfreemap.org/styles/positron";
 const PUSAT_BALIKPAPAN: [number, number] = [116.8312, -1.2654];
 const ZOOM_AWAL = 12;
 const ZOOM_TERPILIH = 14;
+const PADDING_BATAS = 60;
 
 const LOKAL_ID: Record<string, string> = {
   "Map.Title": "Kanvas peta. Geser dengan tombol panah.",
@@ -126,6 +127,22 @@ export function PetaFasilitas({
     });
     return () => penanda.forEach((m) => m.remove());
   }, [terlihat, wadahPenanda]);
+
+  // Sesuaikan tampilan ke semua penanda yang tampil: saat dimuat (tanpa
+  // animasi) dan tiap kali filter berubah (beranimasi kecuali gerak dikurangi).
+  const sudahDisesuaikanRef = useRef(false);
+  useEffect(() => {
+    const peta = petaRef.current;
+    if (!peta || terlihat.length === 0) return;
+    const batas = new maplibregl.LngLatBounds();
+    for (const f of terlihat) batas.extend([f.lokasi.lng, f.lokasi.lat]);
+    peta.fitBounds(batas, {
+      padding: PADDING_BATAS,
+      maxZoom: ZOOM_TERPILIH,
+      animate: sudahDisesuaikanRef.current && !geraknyaDikurangi(),
+    });
+    sudahDisesuaikanRef.current = true;
+  }, [terlihat]);
 
   useEffect(() => {
     const peta = petaRef.current;

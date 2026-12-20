@@ -15,12 +15,15 @@ export function FacilityCard({
   fasilitas,
   terpilih = false,
   onTampilkanDiPeta,
+  tingkatJudul: Judul = "h2",
 }: {
   fasilitas: Fasilitas;
   /** Kartu disorot karena penandanya dipilih di peta. */
   terpilih?: boolean;
   /** Hanya diisi di beranda; memunculkan tombol "Tampilkan di peta". */
   onTampilkanDiPeta?: () => void;
+  /** Tingkat judul nama fasilitas; "h3" bila kartu berada di bawah h2 lain. */
+  tingkatJudul?: "h2" | "h3";
 }) {
   const { id, nama, jenis, kecamatan, status, skor, ringkasan, tanggalAudit } =
     fasilitas;
@@ -38,7 +41,7 @@ export function FacilityCard({
             Dipilih di peta
           </p>
         )}
-        <h2 className="text-xl font-bold">{nama}</h2>
+        <Judul className="text-xl font-bold">{nama}</Judul>
         <p className="text-muted-foreground">
           {jenis} · {kecamatan}
         </p>
