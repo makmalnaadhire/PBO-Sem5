@@ -1,40 +1,6 @@
 // DATA CONTOH — belum hasil audit lapangan
 
-export type KategoriId =
-  | "akses"
-  | "horizontal"
-  | "vertikal"
-  | "toilet"
-  | "informasi"
-  | "layanan";
-
-export const KATEGORI: { id: KategoriId; label: string }[] = [
-  { id: "akses", label: "Akses menuju & parkir" },
-  { id: "horizontal", label: "Jalur & sirkulasi horizontal" },
-  { id: "vertikal", label: "Sirkulasi vertikal" },
-  { id: "toilet", label: "Toilet aksesibel" },
-  { id: "informasi", label: "Informasi & penanda" },
-  { id: "layanan", label: "Layanan pendukung" },
-];
-
-export type HasilButir = "ya" | "tidak" | "tidak-berlaku";
-
-export type Butir = {
-  id: string;
-  kategori: KategoriId;
-  teks: string;
-  hasil: HasilButir;
-  kritis?: boolean;
-  /** Satuan "rasio" ditampilkan sebagai 1:nilai. */
-  ukuran?: { nilai: number; satuan: string; syarat: string };
-  catatan?: string;
-};
-
-export type AuditFasilitas = {
-  fasilitasId: string;
-  auditor: string;
-  butir: Butir[];
-};
+import type { AuditFasilitas } from "@/lib/types";
 
 export const auditContoh: AuditFasilitas[] = [
   {

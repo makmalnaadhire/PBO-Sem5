@@ -1,0 +1,93 @@
+// Skema EduTrax Balikpapan (Prisma 7 + SQLite).
+// URL database ada di prisma.config.ts, bukan di sini (aturan Prisma 7).
+//
+// Kolom berisi pilihan tetap (jenis, kategori, status, hasil) memakai String.
+// SQLite tidak menegakkan enum di tingkat database, dan nilai seperti
+// "tidak-berlaku" bukan nama enum yang sah. Validasi nilai ada di lib/queries.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Fasilitas {
+  /// Slug, mis. "pelabuhan-semayang".
+  id        String @id
+  /// Urutan tampil di daftar dan peta.
+  urutan    Int    @default(0)
+  nama      String
+  /// Salah satu JENIS_FASILITAS di lib/types.ts.
+  jenis     String
+  kecamatan String
+  lat       Float
+  lng       Float
+  ringkasan String
+
+  /// HANYA untuk fasilitas contoh yang belum punya rincian butir.
+  /// Diabaikan kalau fasilitas punya Audit berstatus "selesai".
+  statusContoh       String?
+  /// HANYA untuk fasilitas contoh yang belum punya rincian butir (0-100).
+  skorContoh         Int?
+  /// HANYA untuk fasilitas contoh yang belum punya rincian butir.
+  tanggalAuditContoh DateTime?
+
+  audit     Audit[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Butir checklist baku. Tidak berisi hasil; hasil ada di HasilButir.
+model ButirTemplate {
+  id         String  @id @default(cuid())
+  /// Kode unik, mis. "1.3".
+  kode       String  @unique
+  /// Salah satu KategoriId di lib/types.ts.
+  kategori   String
+  urutan     Int
+  teks       String
+  kritis     Boolean @default(false)
+  /// "cm", "rasio", dst. Satuan "rasio" berarti 1:nilai.
+  satuan     String?
+  /// "gte" atau "lte", dibandingkan dengan batas.
+  operator   String?
+  batas      Float?
+  /// Syarat untuk ditampilkan, mis. "≤ 1:12".
+  syaratTeks String?
+
+  hasil HasilButir[]
+}
+
+model Audit {
+  id          String    @id @default(cuid())
+  fasilitasId String
+  fasilitas   Fasilitas @relation(fields: [fasilitasId], references: [id], onDelete: Cascade)
+  auditor     String
+  tanggal     DateTime
+  /// "draf" atau "selesai".
+  status      String
+
+  hasil     HasilButir[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([fasilitasId, status, tanggal])
+}
+
+model HasilButir {
+  id         String        @id @default(cuid())
+  auditId    String
+  audit      Audit         @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  templateId String
+  template   ButirTemplate @relation(fields: [templateId], references: [id])
+  /// "ya", "tidak", "tidak-berlaku", atau null kalau belum diisi.
+  hasil      String?
+  /// Hasil ukur, satuannya mengikuti template.
+  nilai      Float?
+  catatan    String?
+
+  @@unique([auditId, templateId])
+}

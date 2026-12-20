@@ -1,4 +1,4 @@
-import type { StatusAkses } from "@/lib/data/fasilitas-contoh";
+import type { StatusAkses } from "@/lib/types";
 
 /** Skor minimum (inklusif) untuk tiap status. Di bawah `sebagian` berarti "tidak". */
 export const AMBANG_SKOR = { aksesibel: 80, sebagian: 50 } as const;

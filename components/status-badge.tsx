@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { StatusAkses } from "@/lib/data/fasilitas-contoh";
+import type { StatusAkses } from "@/lib/types";
 import { INFO_STATUS } from "@/lib/status";
 
 const WARNA: Record<StatusAkses, string> = {

@@ -1,17 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import { FacilityCard } from "@/components/facility-card";
 import { Button } from "@/components/ui/button";
 import {
   JENIS_FASILITAS,
   type Fasilitas,
   type JenisFasilitas,
-} from "@/lib/data/fasilitas-contoh";
+} from "@/lib/types";
 
-type Pilihan = "Semua" | JenisFasilitas;
+export type PilihanJenis = "Semua" | JenisFasilitas;
 
-const PILIHAN: Pilihan[] = ["Semua", ...JENIS_FASILITAS];
+const PILIHAN: PilihanJenis[] = ["Semua", ...JENIS_FASILITAS];
+
+export function saringFasilitas(
+  fasilitas: Fasilitas[],
+  pilihan: PilihanJenis,
+): Fasilitas[] {
+  return pilihan === "Semua"
+    ? fasilitas
+    : fasilitas.filter((f) => f.jenis === pilihan);
+}
 
 function IkonCentang() {
   return (
@@ -31,13 +39,23 @@ function IkonCentang() {
   );
 }
 
-export function FacilityFilter({ fasilitas }: { fasilitas: Fasilitas[] }) {
-  const [pilihan, setPilihan] = useState<Pilihan>("Semua");
-
-  const hasil =
-    pilihan === "Semua"
-      ? fasilitas
-      : fasilitas.filter((f) => f.jenis === pilihan);
+/** Filter jenis + daftar kartu. State dikelola komponen induk. */
+export function FacilityFilter({
+  fasilitas,
+  pilihan,
+  onUbahPilihan,
+  terpilihId,
+  onTampilkanDiPeta,
+  daftarkanKartu,
+}: {
+  fasilitas: Fasilitas[];
+  pilihan: PilihanJenis;
+  onUbahPilihan: (p: PilihanJenis) => void;
+  terpilihId?: string | null;
+  onTampilkanDiPeta?: (id: string) => void;
+  daftarkanKartu?: (id: string, elemen: HTMLElement | null) => void;
+}) {
+  const hasil = saringFasilitas(fasilitas, pilihan);
 
   return (
     <div className="flex flex-col gap-4">
@@ -58,7 +76,7 @@ export function FacilityFilter({ fasilitas }: { fasilitas: Fasilitas[] }) {
                 type="button"
                 variant={aktif ? "default" : "outline"}
                 aria-pressed={aktif}
-                onClick={() => setPilihan(p)}
+                onClick={() => onUbahPilihan(p)}
                 className="text-base"
               >
                 {aktif && <IkonCentang />}
@@ -77,8 +95,21 @@ export function FacilityFilter({ fasilitas }: { fasilitas: Fasilitas[] }) {
       {hasil.length > 0 ? (
         <ul className="grid gap-4">
           {hasil.map((f) => (
-            <li key={f.id} className="flex">
-              <FacilityCard fasilitas={f} />
+            <li
+              key={f.id}
+              ref={(el) => {
+                daftarkanKartu?.(f.id, el);
+                return () => daftarkanKartu?.(f.id, null);
+              }}
+              className="flex scroll-mt-4"
+            >
+              <FacilityCard
+                fasilitas={f}
+                terpilih={f.id === terpilihId}
+                onTampilkanDiPeta={
+                  onTampilkanDiPeta ? () => onTampilkanDiPeta(f.id) : undefined
+                }
+              />
             </li>
           ))}
         </ul>

@@ -1,7 +1,7 @@
 import { StatusIcon } from "@/components/status-badge";
 import { INFO_STATUS, URUTAN_STATUS } from "@/lib/status";
 import { cn } from "@/lib/utils";
-import type { StatusAkses } from "@/lib/data/fasilitas-contoh";
+import type { StatusAkses } from "@/lib/types";
 
 const WARNA_IKON: Record<StatusAkses, string> = {
   aksesibel: "text-status-aksesibel",

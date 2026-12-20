@@ -1,31 +1,6 @@
 // DATA CONTOH — belum hasil audit lapangan
 
-export type StatusAkses = "aksesibel" | "sebagian" | "tidak" | "belum";
-
-export const JENIS_FASILITAS = [
-  "Taman & ruang terbuka",
-  "Transportasi",
-  "Kantor layanan",
-  "Kesehatan",
-  "Tempat ibadah",
-] as const;
-
-export type JenisFasilitas = (typeof JENIS_FASILITAS)[number];
-
-export type Fasilitas = {
-  id: string;
-  nama: string;
-  jenis: JenisFasilitas;
-  kecamatan: string;
-  status: StatusAkses;
-  /** Skor 0–100; null kalau belum diaudit. */
-  skor: number | null;
-  ringkasan: string;
-  /** Tanggal ISO (YYYY-MM-DD); null kalau belum diaudit. */
-  tanggalAudit: string | null;
-  /** Posisi pada peta ilustrasi, dalam persen lebar/tinggi. */
-  posisi: { x: number; y: number };
-};
+import type { Fasilitas } from "@/lib/types";
 
 export const fasilitasContoh: Fasilitas[] = [
   {
@@ -38,7 +13,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: jalur landai ada di area keberangkatan, tetapi akses ke kapal dan papan informasi belum ramah pengguna kursi roda.",
     tanggalAudit: "2026-10-14",
-    posisi: { x: 28, y: 74 },
+    lokasi: { lat: -1.2734299, lng: 116.8054346 },
   },
   {
     id: "taman-bekapai",
@@ -50,7 +25,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: jalur pejalan rata dengan ubin pemandu, ada tempat duduk teduh; beberapa tepi trotoar masih tanpa ram.",
     tanggalAudit: "2026-10-02",
-    posisi: { x: 38, y: 80 },
+    lokasi: { lat: -1.2768268, lng: 116.8338751 },
   },
   {
     id: "kantor-wali-kota",
@@ -62,7 +37,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: loket layanan dapat dijangkau dan ada ram di pintu utama; toilet aksesibel dan parkir khusus masih kurang.",
     tanggalAudit: "2026-09-23",
-    posisi: { x: 44, y: 78 },
+    lokasi: { lat: -1.276619, lng: 116.8276647 }, // Nominatim: "Balai Kota Balikpapan"
   },
   {
     id: "lapangan-merdeka",
@@ -74,7 +49,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: pintu masuk bertangga tanpa ram dan permukaan jalur tidak rata, sehingga butir kritis akses masuk gagal.",
     tanggalAudit: "2026-09-30",
-    posisi: { x: 34, y: 77 },
+    lokasi: { lat: -1.2793649, lng: 116.8160125 }, // Nominatim: "Lapangan Merdeka I" (ada I, II, III)
   },
   {
     id: "masjid-agung-at-taqwa",
@@ -86,7 +61,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: ruang utama bisa dicapai lewat ram samping; tempat wudu dan toilet belum menyediakan fasilitas aksesibel.",
     tanggalAudit: "2026-10-09",
-    posisi: { x: 47, y: 75 },
+    lokasi: { lat: -1.2768303, lng: 116.8292457 }, // Nominatim: "Masjid At Taqwa", Klandasan Ulu
   },
   {
     id: "rsud-beriman",
@@ -98,7 +73,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: lift dan toilet aksesibel tersedia; penanda arah taktil dan informasi suara di ruang tunggu belum ada.",
     tanggalAudit: "2026-11-05",
-    posisi: { x: 36, y: 56 },
+    lokasi: { lat: -1.2636746, lng: 116.8475831 },
   },
   {
     id: "terminal-batu-ampar",
@@ -110,7 +85,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: peron lebih tinggi dari jalan tanpa ram, tidak ada ubin pemandu, dan toilet tidak dapat dimasuki kursi roda.",
     tanggalAudit: "2026-11-12",
-    posisi: { x: 40, y: 30 },
+    lokasi: { lat: -1.2202593, lng: 116.8568074 },
   },
   {
     id: "bandara-sams-sepinggan",
@@ -122,7 +97,7 @@ export const fasilitasContoh: Fasilitas[] = [
     ringkasan:
       "Contoh temuan: akses tanpa tangga dari drop-off hingga ruang tunggu, toilet aksesibel, dan layanan pendampingan tersedia.",
     tanggalAudit: "2026-11-20",
-    posisi: { x: 66, y: 72 },
+    lokasi: { lat: -1.2669684, lng: 116.8970703 },
   },
   {
     id: "pantai-manggar-segara-sari",
@@ -133,7 +108,7 @@ export const fasilitasContoh: Fasilitas[] = [
     skor: null,
     ringkasan: "Belum diaudit. Jadwal audit lapangan belum ditentukan.",
     tanggalAudit: null,
-    posisi: { x: 84, y: 64 },
+    lokasi: { lat: -1.2108197, lng: 116.9783536 }, // Nominatim: "Pantai Manggar", Lamaru
   },
 ];
 

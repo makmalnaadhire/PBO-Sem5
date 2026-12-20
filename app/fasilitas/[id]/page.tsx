@@ -11,18 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  cariAudit,
-  KATEGORI,
-  type AuditFasilitas,
-  type Butir,
-  type HasilButir,
-} from "@/lib/data/checklist-contoh";
-import {
-  cariFasilitas,
-  fasilitasContoh,
-  type Fasilitas,
-} from "@/lib/data/fasilitas-contoh";
+import { detailFasilitas, idFasilitas } from "@/lib/queries";
 import {
   adaKritisGagal,
   rekapButir,
@@ -34,17 +23,24 @@ import {
   type StatusTerhitung,
 } from "@/lib/skor";
 import { INFO_STATUS } from "@/lib/status";
+import {
+  KATEGORI,
+  type AuditFasilitas,
+  type Butir,
+  type Fasilitas,
+  type HasilButir,
+} from "@/lib/types";
 
-export function generateStaticParams() {
-  return fasilitasContoh.map((f) => ({ id: f.id }));
+export async function generateStaticParams() {
+  return (await idFasilitas()).map((id) => ({ id }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/fasilitas/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const fasilitas = cariFasilitas(id);
-  return { title: fasilitas?.nama ?? "Fasilitas tidak ditemukan" };
+  const detail = await detailFasilitas(id);
+  return { title: detail?.fasilitas.nama ?? "Fasilitas tidak ditemukan" };
 }
 
 const formatTanggal = new Intl.DateTimeFormat("id-ID", {
@@ -89,10 +85,9 @@ export default async function HalamanDetailFasilitas({
   params,
 }: PageProps<"/fasilitas/[id]">) {
   const { id } = await params;
-  const fasilitas = cariFasilitas(id);
-  if (!fasilitas) notFound();
-
-  const audit = cariAudit(fasilitas.id);
+  const detail = await detailFasilitas(id);
+  if (!detail) notFound();
+  const { fasilitas, audit } = detail;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -328,7 +323,7 @@ function TemuanLapangan({ butir }: { butir: Butir[] }) {
         Temuan di lapangan
       </h2>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
         {kategoriTerisi.map((k) => (
           <article
             key={k.id}

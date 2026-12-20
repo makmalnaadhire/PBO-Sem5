@@ -1,5 +1,4 @@
-import type { Butir, KategoriId } from "@/lib/data/checklist-contoh";
-import type { StatusAkses } from "@/lib/data/fasilitas-contoh";
+import type { Butir, KategoriId, StatusAkses } from "@/lib/types";
 import { AMBANG_SKOR } from "@/lib/status";
 
 /** Status hasil audit; "belum" tidak pernah muncul dari perhitungan skor. */
