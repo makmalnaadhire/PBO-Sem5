@@ -17,7 +17,7 @@
   --popover: #ffffff;
   --popover-foreground: #0f172a;
   --border: #cbd5e1;
-  --input: #cbd5e1;
+  --input: #64748b; /* border kolom isian, kontras >= 3:1 */
 
   /* Aksi utama */
   --primary: #0f766e;

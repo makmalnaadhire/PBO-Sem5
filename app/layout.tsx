@@ -10,6 +10,8 @@ const atkinson = Atkinson_Hyperlegible_Next({
   weight: ["400", "600", "700", "800"],
   subsets: ["latin", "latin-ext"],
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+  adjustFontFallback: false,
   variable: "--font-atkinson",
 });
 
