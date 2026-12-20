@@ -166,6 +166,7 @@ function TautanAudit({ fasilitasId, teks }: { fasilitasId: string; teks: string 
   return (
     <Link
       href={`/audit/${fasilitasId}`}
+      prefetch={false}
       className={cn(buttonVariants({ variant: "outline" }), "text-base")}
     >
       {teks}

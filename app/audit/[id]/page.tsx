@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { FormAudit } from "@/components/form-audit";
-import { bukaDrafAudit } from "@/lib/audit";
+import { MulaiAudit } from "@/components/mulai-audit";
+import { bacaDrafAudit } from "@/lib/audit";
 
 export const metadata: Metadata = { title: "Form audit" };
 
@@ -18,17 +19,39 @@ export default function HalamanFormAudit({ params }: PageProps<"/audit/[id]">) {
 }
 
 async function IsiFormAudit({ params }: { params: Promise<{ id: string }> }) {
-  // Draf dibaca (dan dibuat bila belum ada) pada tiap permintaan.
+  // Hanya membaca, pada tiap permintaan. Draf dibuat lewat tombol
+  // "Mulai audit" (server action mulaiAudit), tidak pernah saat render.
   await connection();
   const { id } = await params;
-  const draf = await bukaDrafAudit(id);
-  if (!draf) notFound();
+  const halaman = await bacaDrafAudit(id);
+  if (!halaman) notFound();
+
+  const { fasilitas, draf } = halaman;
+
+  if (!draf) {
+    return (
+      <section aria-labelledby="judul-mulai">
+        <p className="inline-flex rounded-md border border-input bg-muted px-3 py-2 font-semibold text-foreground">
+          Mode demo — belum ada login auditor
+        </p>
+        <h1 id="judul-mulai" className="mt-4 text-2xl font-extrabold">
+          Belum ada audit berjalan untuk {fasilitas.nama}
+        </h1>
+        <p className="mt-2">
+          Tombol di bawah membuat draf audit baru dengan semua butir
+          pemeriksaan masih kosong. Draf tersimpan setiap kali Anda berpindah
+          kategori atau memilih Simpan draf.
+        </p>
+        <MulaiAudit fasilitasId={fasilitas.id} />
+      </section>
+    );
+  }
 
   return (
     <FormAudit
       key={draf.auditId}
       auditId={draf.auditId}
-      namaFasilitas={draf.fasilitas.nama}
+      namaFasilitas={fasilitas.nama}
       butir={draf.butir}
       diperbaruiPada={draf.diperbaruiPada}
     />

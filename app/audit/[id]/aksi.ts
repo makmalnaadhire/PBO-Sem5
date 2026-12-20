@@ -11,6 +11,49 @@ import { TAG_FASILITAS } from "@/lib/queries";
 // divalidasi ulang di sini, bukan hanya di form.
 
 const skemaAuditId = z.string().min(1).max(100);
+const skemaFasilitasId = z.string().min(1).max(100);
+
+const AUDITOR_DEMO = "[NAMA AUDITOR]";
+
+/**
+ * Membuat audit "draf" untuk fasilitas, lalu redirect ke form-nya.
+ * Kalau fasilitas sudah punya draf, draf itu yang dipakai (tidak dibuat baru).
+ * Cek dan pembuatan ada dalam satu transaksi interaktif: SQLite hanya
+ * mengizinkan satu penulis, jadi dua klik beruntun tidak membuat dua draf.
+ */
+export async function mulaiAudit(
+  fasilitasId: unknown,
+): Promise<{ pesan: string }> {
+  const id = skemaFasilitasId.safeParse(fasilitasId);
+  if (!id.success) return { pesan: "Fasilitas tidak dikenal." };
+
+  const fasilitas = await db.fasilitas.findUnique({
+    where: { id: id.data },
+    select: { id: true },
+  });
+  if (!fasilitas) return { pesan: "Fasilitas tidak ditemukan." };
+
+  await db.$transaction(async (tx) => {
+    const ada = await tx.audit.findFirst({
+      where: { fasilitasId: fasilitas.id, status: "draf" },
+      select: { id: true },
+    });
+    if (ada) return;
+
+    const template = await tx.butirTemplate.findMany({ select: { id: true } });
+    await tx.audit.create({
+      data: {
+        fasilitasId: fasilitas.id,
+        auditor: AUDITOR_DEMO,
+        tanggal: new Date(),
+        status: "draf",
+        hasil: { create: template.map((t) => ({ templateId: t.id })) },
+      },
+    });
+  });
+
+  redirect(`/audit/${fasilitas.id}`);
+}
 
 const skemaIsian = z
   .array(
