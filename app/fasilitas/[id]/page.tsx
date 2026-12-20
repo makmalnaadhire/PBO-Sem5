@@ -17,6 +17,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { LABEL_JENIS_LAPORAN } from "@/lib/jenis-laporan";
+import { laporanDiterimaFasilitas, type LaporanPublik } from "@/lib/laporan";
 import { detailFasilitas, idFasilitas } from "@/lib/queries";
 import {
   adaKritisGagal,
@@ -94,6 +96,7 @@ export default async function HalamanDetailFasilitas({
   const detail = await detailFasilitas(id);
   if (!detail) notFound();
   const { fasilitas, audit } = detail;
+  const laporan = await laporanDiterimaFasilitas(fasilitas.id);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -154,10 +157,45 @@ export default async function HalamanDetailFasilitas({
         </section>
       )}
 
+      <LaporanWarga laporan={laporan} />
+
       <Link href="/peta" className={`mt-10 gap-2 ${KELAS_TAUTAN}`}>
         <span aria-hidden="true">←</span> Kembali ke peta
       </Link>
     </div>
+  );
+}
+
+const LABEL_KATEGORI: Record<string, string> = Object.fromEntries(
+  KATEGORI.map((k) => [k.id, k.label]),
+);
+
+/** Laporan warga yang sudah diterima auditor. Disembunyikan bila kosong. */
+function LaporanWarga({ laporan }: { laporan: LaporanPublik[] }) {
+  if (laporan.length === 0) return null;
+  return (
+    <section aria-labelledby="judul-laporan-warga" className="mt-10">
+      <h2 id="judul-laporan-warga" className="text-2xl font-bold">
+        Laporan warga
+      </h2>
+      <p className="mt-2 inline-flex rounded-md border border-input bg-muted px-3 py-2 font-semibold text-foreground">
+        Laporan warga — bukan hasil audit dan tidak memengaruhi skor.
+      </p>
+      <ul className="mt-4 flex flex-col gap-3">
+        {laporan.map((l) => (
+          <li key={l.id} className="rounded-xl border border-border bg-card p-5">
+            <p className="font-semibold">
+              <time dateTime={l.tanggal}>{formatTanggal.format(new Date(l.tanggal))}</time>
+              {" · "}
+              {LABEL_JENIS_LAPORAN[l.jenis] ?? l.jenis}
+              {l.kategori && <> · {LABEL_KATEGORI[l.kategori] ?? l.kategori}</>}
+            </p>
+            {/* Teks biasa; React meng-escape isinya. */}
+            <p className="mt-1 break-words whitespace-pre-wrap">{l.uraian}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

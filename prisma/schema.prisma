@@ -36,6 +36,7 @@ model Fasilitas {
   tanggalAuditContoh DateTime?
 
   audit     Audit[]
+  laporan   Laporan[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -96,8 +97,10 @@ model Pengguna {
   peran        String
   createdAt    DateTime @default(now())
 
-  sesi  Sesi[]
-  audit Audit[]
+  sesi     Sesi[]
+  audit    Audit[]
+  laporan  Laporan[] @relation("PelaporLaporan")
+  ditinjau Laporan[] @relation("PeninjauLaporan")
 }
 
 model Sesi {
@@ -125,4 +128,29 @@ model HasilButir {
   catatan    String?
 
   @@unique([auditId, templateId])
+}
+
+/// Laporan warga. TIDAK PERNAH memengaruhi skor atau status fasilitas.
+model Laporan {
+  id             String     @id @default(cuid())
+  /// Pelapor; null bila akunnya terhapus.
+  penggunaId     String?
+  pengguna       Pengguna?  @relation("PelaporLaporan", fields: [penggunaId], references: [id], onDelete: SetNull)
+  /// Null = "fasilitas tidak ada di daftar".
+  fasilitasId    String?
+  fasilitas      Fasilitas? @relation(fields: [fasilitasId], references: [id], onDelete: Cascade)
+  /// "data-salah", "fasilitas-berubah", atau "belum-terdaftar".
+  jenis          String
+  /// KategoriId di lib/types.ts, opsional.
+  kategori       String?
+  uraian         String
+  /// "menunggu", "diterima", atau "ditolak".
+  status         String     @default("menunggu")
+  ditinjauOlehId String?
+  ditinjauOleh   Pengguna?  @relation("PeninjauLaporan", fields: [ditinjauOlehId], references: [id], onDelete: SetNull)
+  ditinjauPada   DateTime?
+  createdAt      DateTime   @default(now())
+
+  @@index([status, createdAt])
+  @@index([fasilitasId, status])
 }

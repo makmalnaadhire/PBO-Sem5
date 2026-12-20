@@ -13,8 +13,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { keluar } from "@/app/masuk/aksi";
-import { TAUTAN_AKSI, TAUTAN_DAFTAR, TAUTAN_UTAMA, tautanAktif } from "@/lib/navigasi";
-import { LABEL_PERAN, type Peran } from "@/lib/peran";
+import {
+  TAUTAN_AKSI,
+  TAUTAN_DAFTAR,
+  TAUTAN_LAPORAN_MASUK,
+  TAUTAN_UTAMA,
+  tautanAktif,
+} from "@/lib/navigasi";
+import { LABEL_PERAN, PERAN_AUDIT, type Peran } from "@/lib/peran";
 import { cn } from "@/lib/utils";
 
 const KELAS_TAUTAN =
@@ -22,10 +28,12 @@ const KELAS_TAUTAN =
 
 function DaftarTautan({
   pathname,
+  akun,
   vertikal = false,
   onPilih,
 }: {
   pathname: string | null;
+  akun: AkunHeader;
   vertikal?: boolean;
   onPilih?: () => void;
 }) {
@@ -43,6 +51,18 @@ function DaftarTautan({
           </Link>
         </li>
       ))}
+      {akun && PERAN_AUDIT.includes(akun.peran) && (
+        <li>
+          <Link
+            href={TAUTAN_LAPORAN_MASUK.href}
+            onClick={onPilih}
+            aria-current={tautanAktif(pathname, TAUTAN_LAPORAN_MASUK.href) ? "page" : undefined}
+            className={cn(KELAS_TAUTAN, vertikal && "w-full text-lg")}
+          >
+            {TAUTAN_LAPORAN_MASUK.label}
+          </Link>
+        </li>
+      )}
     </ul>
   );
 }
@@ -130,7 +150,7 @@ export function Navigasi({
     <>
       <div className="hidden flex-wrap items-center gap-x-4 gap-y-2 md:flex">
         <nav aria-label="Navigasi utama">
-          <DaftarTautan pathname={pathname} />
+          <DaftarTautan pathname={pathname} akun={akun} />
         </nav>
         <TautanAksi pathname={pathname} akun={akun} />
       </div>
@@ -157,7 +177,7 @@ export function Navigasi({
             </SheetClose>
           </div>
           <nav aria-label="Navigasi utama">
-            <DaftarTautan pathname={pathname} vertikal onPilih={tutup} />
+            <DaftarTautan pathname={pathname} akun={akun} vertikal onPilih={tutup} />
           </nav>
           <TautanAksi pathname={pathname} akun={akun} vertikal onPilih={tutup} />
         </SheetContent>
