@@ -6,35 +6,43 @@
 
 /*
  * Token desain EduTrax Balikpapan.
- * Teks tidak boleh memakai abu-abu yang lebih terang dari --muted-foreground (#475569).
+ * Teks tidak boleh memakai abu-abu yang lebih terang dari --muted-foreground (#4A5157).
+ * Aksen tunggal = hijau tua (--primary). Rasio kontras tiap pasangan sudah dihitung
+ * dengan rumus WCAG: teks >= 4,5:1; garis kontrol, cincin fokus >= 3:1.
  */
 :root {
   /* Permukaan */
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f3f4f5;
+  --foreground: #15181b;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #15181b;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --border: #cbd5e1;
-  --input: #64748b; /* border kolom isian, kontras >= 3:1 */
+  --popover-foreground: #15181b;
+  --border: #d5d8db; /* pembatas dekoratif; jangan dipakai untuk kontrol */
+  --input: #868b90; /* garis kontrol form dan tombol, kontras >= 3:1 */
 
   /* Aksi utama */
-  --primary: #0f766e;
+  --primary: #2f4030;
   --primary-foreground: #ffffff;
-  --primary-hover: #115e59;
+  --primary-hover: #3d5340; /* hover sedikit lebih terang */
+  /* Teks sekunder dan latar hover tombol terang di atas header gelap */
+  --primary-foreground-muted: #d3ddd3;
+  --primary-soft-hover: #e1e8e1;
+  /* Bilah "Menu auditor" di bawah header */
+  --bilah: #e1e7e1;
 
   /* Latar netral; teks di atasnya tetap --foreground */
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --secondary: #eef0f1;
+  --secondary-foreground: #15181b;
+  --muted: #eef0f1;
+  --muted-foreground: #4a5157;
+  --accent: #eef0f1;
+  --accent-foreground: #15181b;
   --destructive: #b91c1c;
 
-  /* Fokus */
-  --ring: #0f766e;
+  /* Fokus: biru pekat di permukaan terang, kuning terang di atas header gelap */
+  --ring: #1d4ed8;
+  --ring-gelap: #ffd35c;
 
   /* Status aksesibilitas */
   --status-aksesibel: #15803d;
@@ -51,18 +59,18 @@
   --chart-2: #b45309;
   --chart-3: #b91c1c;
   --chart-4: #4b5563;
-  --chart-5: #0f766e;
+  --chart-5: #2f4030;
 
   --radius: 0.625rem;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f766e;
+  --sidebar-foreground: #15181b;
+  --sidebar-primary: #2f4030;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #cbd5e1;
-  --sidebar-ring: #0f766e;
+  --sidebar-accent: #eef0f1;
+  --sidebar-accent-foreground: #15181b;
+  --sidebar-border: #d5d8db;
+  --sidebar-ring: #1d4ed8;
 }
 
 @theme inline {
@@ -80,6 +88,9 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground-muted: var(--primary-foreground-muted);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-bilah: var(--bilah);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -88,6 +99,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
+  --color-ring-gelap: var(--ring-gelap);
 
   --color-status-aksesibel: var(--status-aksesibel);
   --color-status-aksesibel-bg: var(--status-aksesibel-bg);
@@ -141,6 +153,10 @@
 :focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
+}
+/* Di atas permukaan gelap (header) cincin berganti ke warna terang. */
+.permukaan-gelap :focus-visible {
+  outline-color: var(--ring-gelap);
 }
 
 /* Tombol zoom MapLibre: target sentuh 44x44px dengan border token. */

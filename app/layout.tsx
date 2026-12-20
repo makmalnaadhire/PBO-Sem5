@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { Navigasi } from "@/components/site-nav";
-import { SiteNavAkun } from "@/components/site-nav-akun";
+import { BilahAuditorAkun, SiteNavAkun } from "@/components/site-nav-akun";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -35,16 +35,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Lewati ke konten utama
         </a>
 
-        <header className="border-b border-border bg-card">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
+        <header className="permukaan-gelap border-b border-primary bg-primary text-primary-foreground">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 lg:flex-nowrap">
             <Link
               href="/"
-              className="flex min-h-11 flex-col justify-center rounded-md"
+              className="flex min-h-11 shrink-0 flex-col justify-center rounded-md"
             >
-              <span className="text-xl font-extrabold text-primary">
+              <span className="text-xl font-extrabold text-primary-foreground">
                 EduTrax
               </span>
-              <span className="text-sm text-muted-foreground max-[399px]:sr-only">
+              <span className="text-sm text-primary-foreground-muted max-[399px]:sr-only lg:max-xl:sr-only">
                 Aksesibilitas fasilitas umum · Balikpapan
               </span>
             </Link>
@@ -55,6 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </div>
         </header>
+
+        {/* Hanya auditor/admin; sesi dibaca per permintaan, jadi di dalam Suspense. */}
+        <Suspense fallback={null}>
+          <BilahAuditorAkun />
+        </Suspense>
 
         <main id="konten" className="flex-1">
           {children}

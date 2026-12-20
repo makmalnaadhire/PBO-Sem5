@@ -118,7 +118,10 @@ export default async function HalamanDetailFasilitas({
         </ol>
       </nav>
 
-      <header className="mt-4">
+      {/* Urutan DOM = urutan baca di mobile (judul, status, tombol, isi). Di ≥1024px
+          panel status dan tombol pindah ke kolom kanan lewat penempatan grid. */}
+      <div className="mt-4 grid gap-x-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <header className="lg:col-start-1 lg:row-start-1">
         <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
           {fasilitas.jenis} · {fasilitas.kecamatan}
         </p>
@@ -128,6 +131,7 @@ export default async function HalamanDetailFasilitas({
         </p>
       </header>
 
+      <div className="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
       <PanelStatus fasilitas={fasilitas} audit={audit} />
 
       {/* Membaca sesi per permintaan; tanpa fallback supaya tombol tidak
@@ -135,7 +139,9 @@ export default async function HalamanDetailFasilitas({
       <Suspense fallback={null}>
         <TombolAudit fasilitasId={fasilitas.id} />
       </Suspense>
+      </div>
 
+      <div className="min-w-0 lg:col-start-1 lg:row-start-2">
       {audit ? (
         <>
           <SkorPerKategori butir={audit.butir} />
@@ -162,6 +168,8 @@ export default async function HalamanDetailFasilitas({
       <Link href="/peta" className={`mt-10 gap-2 ${KELAS_TAUTAN}`}>
         <span aria-hidden="true">←</span> Kembali ke peta
       </Link>
+      </div>
+      </div>
     </div>
   );
 }
@@ -250,7 +258,7 @@ function PanelStatus({
   return (
     <section
       aria-label="Status aksesibilitas"
-      className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:gap-8"
+      className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:gap-8 lg:mt-0 lg:flex-col lg:items-start lg:gap-4"
     >
       <StatusBadge status={status} className="px-4 py-2 text-lg" />
 

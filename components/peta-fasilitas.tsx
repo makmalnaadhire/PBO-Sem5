@@ -53,7 +53,7 @@ const WARNA_PENANDA: Record<StatusAkses, string> = {
 };
 
 const KELAS_KELOMPOK =
-  "flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary text-base font-bold text-primary-foreground shadow-md";
+  "flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-card bg-primary text-base font-bold text-primary-foreground shadow-md";
 
 /** Permintaan dari daftar agar peta berpindah ke satu fasilitas. */
 export type PermintaanPeta = { id: string; nomor: number };
@@ -327,7 +327,7 @@ export function PetaFasilitas({
             data-dipilih={dipilih || undefined}
             onClick={() => onPilih(f.id)}
             className={cn(
-              "flex size-11 cursor-pointer items-center justify-center rounded-full border-2 bg-white shadow-md",
+              "flex size-11 cursor-pointer items-center justify-center rounded-full border-2 bg-card shadow-md",
               WARNA_PENANDA[f.status],
               dipilih && "ring-4 ring-primary ring-offset-2",
             )}
