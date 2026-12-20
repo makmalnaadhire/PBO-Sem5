@@ -52,8 +52,12 @@ export default async function HalamanBeranda() {
   }[] = [
     { label: "Fasilitas terdaftar", nilai: fasilitas.length },
     {
-      label: "Sudah diaudit",
-      nilai: fasilitas.filter((f) => f.status !== "belum").length,
+      label: "Punya rincian audit",
+      nilai: fasilitas.filter((f) => f.sumberStatus === "audit").length,
+    },
+    {
+      label: "Status dari data contoh",
+      nilai: fasilitas.filter((f) => f.sumberStatus === "contoh").length,
     },
     {
       label: "Aksesibel",
@@ -102,7 +106,7 @@ export default async function HalamanBeranda() {
         <h2 id="judul-angka" className="text-2xl font-bold">
           Angka ringkas
         </h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {angka.map(({ label, nilai, status }) => (
             <li
               key={label}

@@ -88,15 +88,25 @@ function keButir(audit: BarisAudit): Butir[] {
 }
 
 /**
+ * Asal status: "audit" = dari Audit "selesai" terbaru, "contoh" = dari
+ * statusContoh, "belum" = keduanya kosong.
+ */
+export type SumberStatus = "audit" | "contoh" | "belum";
+
+/** Fasilitas hasil query, ditambah asal statusnya. */
+export type FasilitasTersimpan = Fasilitas & { sumberStatus: SumberStatus };
+
+/**
  * Status dan skor: dihitung dari Audit "selesai" terbaru kalau ada;
  * kalau tidak, pakai statusContoh/skorContoh; kalau keduanya kosong, "belum".
  */
 function keFasilitas(baris: BarisFasilitas): {
-  fasilitas: Fasilitas;
+  fasilitas: FasilitasTersimpan;
   audit: AuditFasilitas | undefined;
 } {
   const auditTerbaru = baris.audit[0];
 
+  let sumberStatus: SumberStatus;
   let status: StatusAkses;
   let skor: number | null;
   let tanggalAudit: string | null;
@@ -108,7 +118,10 @@ function keFasilitas(baris: BarisFasilitas): {
     status = skor === null ? "belum" : statusDariSkor(skor, adaKritisGagal(butir));
     tanggalAudit = tanggalIso(auditTerbaru.tanggal);
     audit = { fasilitasId: baris.id, auditor: auditTerbaru.auditor, butir };
+    sumberStatus = "audit";
   } else {
+    sumberStatus =
+      baris.statusContoh && baris.statusContoh !== "belum" ? "contoh" : "belum";
     status = baris.statusContoh
       ? pastikan(baris.statusContoh, STATUS_AKSES, "statusContoh")
       : "belum";
@@ -127,13 +140,14 @@ function keFasilitas(baris: BarisFasilitas): {
       ringkasan: baris.ringkasan,
       tanggalAudit,
       lokasi: { lat: baris.lat, lng: baris.lng },
+      sumberStatus,
     },
     audit,
   };
 }
 
 /** Semua fasilitas beserta status dan skornya, dalam urutan data contoh. */
-export async function daftarFasilitas(): Promise<Fasilitas[]> {
+export async function daftarFasilitas(): Promise<FasilitasTersimpan[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(TAG_FASILITAS);
@@ -146,7 +160,7 @@ export async function daftarFasilitas(): Promise<Fasilitas[]> {
 }
 
 export type DetailFasilitas = {
-  fasilitas: Fasilitas;
+  fasilitas: FasilitasTersimpan;
   audit: AuditFasilitas | undefined;
 };
 
