@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { CheckIcon, MinusIcon, XIcon } from "lucide-react";
 import { StatusBadge, StatusIcon } from "@/components/status-badge";
+import { buttonVariants } from "@/components/ui/button";
+import { adaDrafAudit } from "@/lib/audit";
+import { cn } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -121,6 +126,14 @@ export default async function HalamanDetailFasilitas({
 
       <PanelStatus fasilitas={fasilitas} audit={audit} />
 
+      <div className="mt-4">
+        <Suspense
+          fallback={<TautanAudit fasilitasId={fasilitas.id} teks="Buka form audit" />}
+        >
+          <TombolAudit fasilitasId={fasilitas.id} />
+        </Suspense>
+      </div>
+
       {audit ? (
         <>
           <SkorPerKategori butir={audit.butir} />
@@ -146,6 +159,29 @@ export default async function HalamanDetailFasilitas({
         <span aria-hidden="true">←</span> Kembali ke peta
       </Link>
     </div>
+  );
+}
+
+function TautanAudit({ fasilitasId, teks }: { fasilitasId: string; teks: string }) {
+  return (
+    <Link
+      href={`/audit/${fasilitasId}`}
+      className={cn(buttonVariants({ variant: "outline" }), "text-base")}
+    >
+      {teks}
+    </Link>
+  );
+}
+
+/** Ada draf atau tidak dibaca per permintaan; sisa halaman tetap prerender. */
+async function TombolAudit({ fasilitasId }: { fasilitasId: string }) {
+  await connection();
+  const adaDraf = await adaDrafAudit(fasilitasId);
+  return (
+    <TautanAudit
+      fasilitasId={fasilitasId}
+      teks={adaDraf ? "Lanjutkan audit" : "Mulai audit"}
+    />
   );
 }
 

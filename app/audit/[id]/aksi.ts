@@ -1,0 +1,165 @@
+"use server";
+
+import { updateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { BATAS_CATATAN, type HasilAksi } from "@/lib/form-audit";
+import { TAG_FASILITAS } from "@/lib/queries";
+
+// Server action bisa dipanggil langsung lewat HTTP, jadi semua masukan
+// divalidasi ulang di sini, bukan hanya di form.
+
+const skemaAuditId = z.string().min(1).max(100);
+
+const skemaIsian = z
+  .array(
+    z.object({
+      templateId: z.string().min(1).max(100),
+      hasil: z
+        .enum(["ya", "tidak", "tidak-berlaku"], {
+          error: "Pilih Ya, Tidak, atau Tidak berlaku.",
+        })
+        .nullable(),
+      nilai: z
+        .number({ error: "Hasil ukur harus berupa angka." })
+        .positive({ error: "Hasil ukur harus lebih dari 0." })
+        .nullable(),
+      catatan: z
+        .string({ error: "Catatan harus berupa teks." })
+        .max(BATAS_CATATAN, {
+          error: `Catatan paling banyak ${BATAS_CATATAN} karakter.`,
+        })
+        .nullable(),
+    }),
+  )
+  .max(500);
+
+type Galat = NonNullable<Extract<HasilAksi, { ok: false }>["galat"]>;
+
+export async function simpanDraf(
+  auditId: string,
+  isian: unknown,
+): Promise<HasilAksi> {
+  const id = skemaAuditId.safeParse(auditId);
+  if (!id.success) return { ok: false, pesan: "Audit tidak dikenal." };
+
+  const audit = await db.audit.findUnique({
+    where: { id: id.data },
+    select: {
+      status: true,
+      hasil: { select: { templateId: true, template: { select: { satuan: true } } } },
+    },
+  });
+  if (!audit) return { ok: false, pesan: "Audit tidak ditemukan." };
+  if (audit.status !== "draf") {
+    return {
+      ok: false,
+      pesan: "Audit ini sudah diselesaikan dan tidak dapat diubah lagi.",
+    };
+  }
+
+  const hasilParse = skemaIsian.safeParse(isian);
+  if (!hasilParse.success) {
+    const galat: Galat = {};
+    const mentah = Array.isArray(isian) ? isian : [];
+    for (const masalah of hasilParse.error.issues) {
+      const [indeks, kolom] = masalah.path;
+      const templateId = (mentah[indeks as number] as { templateId?: unknown })
+        ?.templateId;
+      if (
+        typeof templateId === "string" &&
+        (kolom === "hasil" || kolom === "nilai" || kolom === "catatan")
+      ) {
+        (galat[templateId] ??= {})[kolom] = masalah.message;
+      }
+    }
+    return {
+      ok: false,
+      pesan: "Draf belum tersimpan. Periksa isian yang ditandai di bawah.",
+      galat,
+    };
+  }
+
+  const satuanPerButir = new Map(
+    audit.hasil.map((h) => [h.templateId, h.template.satuan]),
+  );
+  const galat: Galat = {};
+  const dilihat = new Set<string>();
+  for (const b of hasilParse.data) {
+    if (!satuanPerButir.has(b.templateId) || dilihat.has(b.templateId)) {
+      return {
+        ok: false,
+        pesan: "Draf belum tersimpan: ada butir yang bukan bagian dari audit ini.",
+      };
+    }
+    dilihat.add(b.templateId);
+    if (b.nilai !== null && !satuanPerButir.get(b.templateId)) {
+      galat[b.templateId] = { nilai: "Butir ini tidak memiliki hasil ukur." };
+    }
+  }
+  if (Object.keys(galat).length > 0) {
+    return {
+      ok: false,
+      pesan: "Draf belum tersimpan. Periksa isian yang ditandai di bawah.",
+      galat,
+    };
+  }
+
+  const disimpanPada = new Date();
+  await db.$transaction([
+    ...hasilParse.data.map((b) =>
+      db.hasilButir.update({
+        where: { auditId_templateId: { auditId: id.data, templateId: b.templateId } },
+        data: {
+          hasil: b.hasil,
+          nilai: b.nilai,
+          catatan: b.catatan?.trim() ? b.catatan.trim() : null,
+        },
+      }),
+    ),
+    db.audit.update({
+      where: { id: id.data },
+      data: { updatedAt: disimpanPada },
+    }),
+  ]);
+
+  return { ok: true, disimpanPada: disimpanPada.toISOString() };
+}
+
+export async function selesaikanAudit(auditId: string): Promise<HasilAksi> {
+  const id = skemaAuditId.safeParse(auditId);
+  if (!id.success) return { ok: false, pesan: "Audit tidak dikenal." };
+
+  const audit = await db.audit.findUnique({
+    where: { id: id.data },
+    select: {
+      fasilitasId: true,
+      status: true,
+      hasil: { select: { hasil: true } },
+    },
+  });
+  if (!audit) return { ok: false, pesan: "Audit tidak ditemukan." };
+  if (audit.status !== "draf") {
+    return { ok: false, pesan: "Audit ini sudah diselesaikan sebelumnya." };
+  }
+
+  const kosong = audit.hasil.filter((h) => h.hasil === null).length;
+  if (audit.hasil.length === 0 || kosong > 0) {
+    return {
+      ok: false,
+      pesan: `Audit belum dapat diselesaikan: ${kosong} butir belum diisi.`,
+    };
+  }
+
+  await db.audit.update({
+    where: { id: id.data },
+    data: { status: "selesai", tanggal: new Date() },
+  });
+
+  // Semua query fasilitas (beranda, peta, detail) memakai satu tag ini.
+  // updateTag langsung mengosongkan cache, jadi halaman detail tujuan
+  // redirect sudah memakai hasil audit baru (bukan data lama).
+  updateTag(TAG_FASILITAS);
+  redirect(`/fasilitas/${audit.fasilitasId}`);
+}
