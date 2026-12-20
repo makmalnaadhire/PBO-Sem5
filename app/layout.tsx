@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-xl font-extrabold text-primary">
                 EduTrax
               </span>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-muted-foreground max-[399px]:sr-only">
                 Aksesibilitas fasilitas umum · Balikpapan
               </span>
             </Link>

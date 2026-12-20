@@ -15,8 +15,7 @@ export default function HalamanMasuk() {
         id="pemberitahuan-masuk"
         className="mt-6 rounded-md border border-input bg-muted px-4 py-3 font-semibold text-foreground"
       >
-        Login auditor belum aktif. Sementara, form audit dapat dibuka dari
-        halaman detail fasilitas (mode demo).
+        Login auditor belum aktif pada versi ini.
       </p>
 
       <form
