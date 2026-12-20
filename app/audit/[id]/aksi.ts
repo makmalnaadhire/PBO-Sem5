@@ -3,27 +3,36 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { penggunaDenganPeran } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { BATAS_CATATAN, type HasilAksi } from "@/lib/form-audit";
+import { adalahPelanggaranUnik } from "@/lib/galat-db";
+import { PERAN_AUDIT } from "@/lib/peran";
 import { TAG_FASILITAS } from "@/lib/queries";
 
-// Server action bisa dipanggil langsung lewat HTTP, jadi semua masukan
-// divalidasi ulang di sini, bukan hanya di form.
+// Server action bisa dipanggil langsung lewat HTTP, jadi peran pengguna
+// diperiksa di baris pertama setiap action, dan semua masukan divalidasi
+// ulang di sini, bukan hanya di form.
 
 const skemaAuditId = z.string().min(1).max(100);
 const skemaFasilitasId = z.string().min(1).max(100);
 
-const AUDITOR_DEMO = "[NAMA AUDITOR]";
+const PESAN_DITOLAK =
+  "Anda harus masuk sebagai auditor atau admin untuk mengisi audit.";
 
 /**
  * Membuat audit "draf" untuk fasilitas, lalu redirect ke form-nya.
  * Kalau fasilitas sudah punya draf, draf itu yang dipakai (tidak dibuat baru).
- * Cek dan pembuatan ada dalam satu transaksi interaktif: SQLite hanya
- * mengizinkan satu penulis, jadi dua klik beruntun tidak membuat dua draf.
+ * Index unik parsial Audit_satu_draf_per_fasilitas menjamin paling banyak
+ * satu draf per fasilitas; bila dua permintaan berbarengan, yang kalah
+ * mendapat pelanggaran unik dan diarahkan ke draf yang sudah ada.
  */
 export async function mulaiAudit(
   fasilitasId: unknown,
 ): Promise<{ pesan: string }> {
+  const pengguna = await penggunaDenganPeran(...PERAN_AUDIT);
+  if (!pengguna) return { pesan: PESAN_DITOLAK };
+
   const id = skemaFasilitasId.safeParse(fasilitasId);
   if (!id.success) return { pesan: "Fasilitas tidak dikenal." };
 
@@ -33,24 +42,30 @@ export async function mulaiAudit(
   });
   if (!fasilitas) return { pesan: "Fasilitas tidak ditemukan." };
 
-  await db.$transaction(async (tx) => {
-    const ada = await tx.audit.findFirst({
-      where: { fasilitasId: fasilitas.id, status: "draf" },
-      select: { id: true },
-    });
-    if (ada) return;
+  try {
+    await db.$transaction(async (tx) => {
+      const ada = await tx.audit.findFirst({
+        where: { fasilitasId: fasilitas.id, status: "draf" },
+        select: { id: true },
+      });
+      if (ada) return;
 
-    const template = await tx.butirTemplate.findMany({ select: { id: true } });
-    await tx.audit.create({
-      data: {
-        fasilitasId: fasilitas.id,
-        auditor: AUDITOR_DEMO,
-        tanggal: new Date(),
-        status: "draf",
-        hasil: { create: template.map((t) => ({ templateId: t.id })) },
-      },
+      const template = await tx.butirTemplate.findMany({ select: { id: true } });
+      await tx.audit.create({
+        data: {
+          fasilitasId: fasilitas.id,
+          auditor: pengguna.nama,
+          penggunaId: pengguna.id,
+          tanggal: new Date(),
+          status: "draf",
+          hasil: { create: template.map((t) => ({ templateId: t.id })) },
+        },
+      });
     });
-  });
+  } catch (e) {
+    // Draf sudah ada (dibuat permintaan lain): pakai draf itu.
+    if (!adalahPelanggaranUnik(e)) throw e;
+  }
 
   redirect(`/audit/${fasilitas.id}`);
 }
@@ -84,6 +99,10 @@ export async function simpanDraf(
   auditId: string,
   isian: unknown,
 ): Promise<HasilAksi> {
+  if (!(await penggunaDenganPeran(...PERAN_AUDIT))) {
+    return { ok: false, pesan: PESAN_DITOLAK };
+  }
+
   const id = skemaAuditId.safeParse(auditId);
   if (!id.success) return { ok: false, pesan: "Audit tidak dikenal." };
 
@@ -171,6 +190,10 @@ export async function simpanDraf(
 }
 
 export async function selesaikanAudit(auditId: string): Promise<HasilAksi> {
+  if (!(await penggunaDenganPeran(...PERAN_AUDIT))) {
+    return { ok: false, pesan: PESAN_DITOLAK };
+  }
+
   const id = skemaAuditId.safeParse(auditId);
   if (!id.success) return { ok: false, pesan: "Audit tidak dikenal." };
 

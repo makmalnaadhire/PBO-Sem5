@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { FormAudit } from "@/components/form-audit";
 import { MulaiAudit } from "@/components/mulai-audit";
 import { bacaDrafAudit } from "@/lib/audit";
+import { wajibPeran } from "@/lib/auth";
+import { PERAN_AUDIT } from "@/lib/peran";
 
 export const metadata: Metadata = { title: "Form audit" };
 
@@ -23,6 +25,8 @@ async function IsiFormAudit({ params }: { params: Promise<{ id: string }> }) {
   // "Mulai audit" (server action mulaiAudit), tidak pernah saat render.
   await connection();
   const { id } = await params;
+  // Belum masuk → /masuk?ke=...; peran publik → 404.
+  await wajibPeran(`/audit/${id}`, ...PERAN_AUDIT);
   const halaman = await bacaDrafAudit(id);
   if (!halaman) notFound();
 
@@ -31,10 +35,7 @@ async function IsiFormAudit({ params }: { params: Promise<{ id: string }> }) {
   if (!draf) {
     return (
       <section aria-labelledby="judul-mulai">
-        <p className="inline-flex rounded-md border border-input bg-muted px-3 py-2 font-semibold text-foreground">
-          Mode demo — belum ada login auditor
-        </p>
-        <h1 id="judul-mulai" className="mt-4 text-2xl font-extrabold">
+        <h1 id="judul-mulai" className="text-2xl font-extrabold">
           Belum ada audit berjalan untuk {fasilitas.nama}
         </h1>
         <p className="mt-2">

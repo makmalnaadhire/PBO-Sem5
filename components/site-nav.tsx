@@ -12,7 +12,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { TAUTAN_AKSI, TAUTAN_UTAMA, tautanAktif } from "@/lib/navigasi";
+import { keluar } from "@/app/masuk/aksi";
+import { TAUTAN_AKSI, TAUTAN_DAFTAR, TAUTAN_UTAMA, tautanAktif } from "@/lib/navigasi";
+import { LABEL_PERAN, type Peran } from "@/lib/peran";
 import { cn } from "@/lib/utils";
 
 const KELAS_TAUTAN =
@@ -45,18 +47,23 @@ function DaftarTautan({
   );
 }
 
+/** Akun yang tampil di header. undefined = sesi belum terbaca (fallback prerender). */
+export type AkunHeader = { nama: string; peran: Peran } | null | undefined;
+
 function TautanAksi({
   pathname,
+  akun,
   vertikal = false,
   onPilih,
 }: {
   pathname: string | null;
+  akun: AkunHeader;
   vertikal?: boolean;
   onPilih?: () => void;
 }) {
   const [laporkan, masuk] = TAUTAN_AKSI;
   return (
-    <div className={cn("flex gap-2", vertikal ? "flex-col" : "items-center")}>
+    <div className={cn("flex gap-2", vertikal ? "flex-col" : "flex-wrap items-center")}>
       <Link
         href={laporkan.href}
         onClick={onPilih}
@@ -65,20 +72,57 @@ function TautanAksi({
       >
         {laporkan.label}
       </Link>
-      <Link
-        href={masuk.href}
-        onClick={onPilih}
-        aria-current={tautanAktif(pathname, masuk.href) ? "page" : undefined}
-        className={cn(buttonVariants({ className: "text-base" }))}
-      >
-        {masuk.label}
-      </Link>
+
+      {akun === null && (
+        <>
+          <Link
+            href={masuk.href}
+            onClick={onPilih}
+            aria-current={tautanAktif(pathname, masuk.href) ? "page" : undefined}
+            className={cn(buttonVariants({ className: "text-base" }))}
+          >
+            {masuk.label}
+          </Link>
+          <Link
+            href={TAUTAN_DAFTAR.href}
+            onClick={onPilih}
+            aria-current={tautanAktif(pathname, TAUTAN_DAFTAR.href) ? "page" : undefined}
+            className={cn(KELAS_TAUTAN, vertikal && "w-full text-lg")}
+          >
+            {TAUTAN_DAFTAR.label}
+          </Link>
+        </>
+      )}
+
+      {akun && (
+        <form
+          action={keluar}
+          className={cn("flex gap-2", vertikal ? "flex-col" : "items-center")}
+        >
+          <p className="flex flex-col leading-tight">
+            <span className="font-semibold">{akun.nama}</span>
+            <span className="text-sm text-muted-foreground">{LABEL_PERAN[akun.peran]}</span>
+          </p>
+          <button
+            type="submit"
+            className={cn(buttonVariants({ variant: "outline", className: "text-base" }))}
+          >
+            Keluar
+          </button>
+        </form>
+      )}
     </div>
   );
 }
 
 /** Navigasi header. pathname null dipakai sebagai fallback Suspense saat prerender. */
-export function Navigasi({ pathname }: { pathname: string | null }) {
+export function Navigasi({
+  pathname,
+  akun,
+}: {
+  pathname: string | null;
+  akun: AkunHeader;
+}) {
   const [terbuka, setTerbuka] = useState(false);
   const tutup = () => setTerbuka(false);
 
@@ -88,7 +132,7 @@ export function Navigasi({ pathname }: { pathname: string | null }) {
         <nav aria-label="Navigasi utama">
           <DaftarTautan pathname={pathname} />
         </nav>
-        <TautanAksi pathname={pathname} />
+        <TautanAksi pathname={pathname} akun={akun} />
       </div>
 
       <Sheet open={terbuka} onOpenChange={setTerbuka}>
@@ -115,14 +159,14 @@ export function Navigasi({ pathname }: { pathname: string | null }) {
           <nav aria-label="Navigasi utama">
             <DaftarTautan pathname={pathname} vertikal onPilih={tutup} />
           </nav>
-          <TautanAksi pathname={pathname} vertikal onPilih={tutup} />
+          <TautanAksi pathname={pathname} akun={akun} vertikal onPilih={tutup} />
         </SheetContent>
       </Sheet>
     </>
   );
 }
 
-export function SiteNav() {
+export function SiteNav({ akun }: { akun: AkunHeader }) {
   const pathname = usePathname();
-  return <Navigasi pathname={pathname} />;
+  return <Navigasi pathname={pathname} akun={akun} />;
 }

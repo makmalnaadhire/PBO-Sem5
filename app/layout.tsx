@@ -3,7 +3,8 @@ import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
-import { Navigasi, SiteNav } from "@/components/site-nav";
+import { Navigasi } from "@/components/site-nav";
+import { SiteNavAkun } from "@/components/site-nav-akun";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -48,8 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
             </Link>
 
-            <Suspense fallback={<Navigasi pathname={null} />}>
-              <SiteNav />
+            {/* Bagian yang membaca cookie sesi; sisa halaman tetap prerender. */}
+            <Suspense fallback={<Navigasi pathname={null} akun={undefined} />}>
+              <SiteNavAkun />
             </Suspense>
           </div>
         </header>

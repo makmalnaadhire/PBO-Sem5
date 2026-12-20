@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { CheckIcon, MinusIcon, XIcon } from "lucide-react";
 import { StatusBadge, StatusIcon } from "@/components/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { adaDrafAudit } from "@/lib/audit";
+import { penggunaSaatIni } from "@/lib/auth";
+import { PERAN_AUDIT } from "@/lib/peran";
 import { cn } from "@/lib/utils";
 import {
   Table,
@@ -126,13 +127,11 @@ export default async function HalamanDetailFasilitas({
 
       <PanelStatus fasilitas={fasilitas} audit={audit} />
 
-      <div className="mt-4">
-        <Suspense
-          fallback={<TautanAudit fasilitasId={fasilitas.id} teks="Buka form audit" />}
-        >
-          <TombolAudit fasilitasId={fasilitas.id} />
-        </Suspense>
-      </div>
+      {/* Membaca sesi per permintaan; tanpa fallback supaya tombol tidak
+          pernah masuk ke shell statis yang dilihat semua orang. */}
+      <Suspense fallback={null}>
+        <TombolAudit fasilitasId={fasilitas.id} />
+      </Suspense>
 
       {audit ? (
         <>
@@ -174,15 +173,21 @@ function TautanAudit({ fasilitasId, teks }: { fasilitasId: string; teks: string 
   );
 }
 
-/** Ada draf atau tidak dibaca per permintaan; sisa halaman tetap prerender. */
+/**
+ * Hanya untuk auditor/admin. Sesi dan ada-tidaknya draf dibaca per
+ * permintaan; sisa halaman tetap prerender.
+ */
 async function TombolAudit({ fasilitasId }: { fasilitasId: string }) {
-  await connection();
+  const pengguna = await penggunaSaatIni();
+  if (!pengguna || !PERAN_AUDIT.includes(pengguna.peran)) return null;
   const adaDraf = await adaDrafAudit(fasilitasId);
   return (
-    <TautanAudit
-      fasilitasId={fasilitasId}
-      teks={adaDraf ? "Lanjutkan audit" : "Mulai audit"}
-    />
+    <div className="mt-4">
+      <TautanAudit
+        fasilitasId={fasilitasId}
+        teks={adaDraf ? "Lanjutkan audit" : "Mulai audit"}
+      />
+    </div>
   );
 }
 

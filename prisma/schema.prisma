@@ -65,7 +65,11 @@ model Audit {
   id          String    @id @default(cuid())
   fasilitasId String
   fasilitas   Fasilitas @relation(fields: [fasilitasId], references: [id], onDelete: Cascade)
+  /// Nama auditor saat audit dibuat; tetap ada walau akunnya terhapus.
   auditor     String
+  /// Akun yang membuat audit. Null untuk audit contoh dari seed.
+  penggunaId  String?
+  pengguna    Pengguna? @relation(fields: [penggunaId], references: [id], onDelete: SetNull)
   tanggal     DateTime
   /// "draf" atau "selesai".
   status      String
@@ -75,6 +79,37 @@ model Audit {
   updatedAt DateTime     @updatedAt
 
   @@index([fasilitasId, status, tanggal])
+  @@index([penggunaId])
+  // Index unik parsial "Audit_satu_draf_per_fasilitas" (paling banyak satu
+  // draf per fasilitas) ditulis manual di migrasi auth; skema Prisma belum
+  // bisa menyatakan index dengan WHERE.
+}
+
+model Pengguna {
+  id           String   @id @default(cuid())
+  /// Selalu disimpan lowercase.
+  email        String   @unique
+  nama         String
+  /// Format "scrypt$<salt hex>$<hash hex>".
+  hashPassword String
+  /// "publik", "auditor", atau "admin".
+  peran        String
+  createdAt    DateTime @default(now())
+
+  sesi  Sesi[]
+  audit Audit[]
+}
+
+model Sesi {
+  id          String   @id @default(cuid())
+  /// SHA-256 (hex) dari token di cookie. Token aslinya tidak disimpan.
+  hashToken   String   @unique
+  penggunaId  String
+  pengguna    Pengguna @relation(fields: [penggunaId], references: [id], onDelete: Cascade)
+  kedaluwarsa DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([penggunaId])
 }
 
 model HasilButir {

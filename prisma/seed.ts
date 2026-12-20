@@ -1,9 +1,11 @@
-// Mengisi database dari data contoh. Idempoten: semua penulisan memakai upsert
-// dengan kunci tetap, jadi aman dijalankan berulang tanpa duplikat.
+// Mengisi database dari data contoh. Idempoten: penulisan memakai upsert
+// atau create-bila-belum-ada dengan kunci tetap, jadi aman dijalankan
+// berulang tanpa duplikat. Audit contoh yang sudah ada tidak diubah.
 import "dotenv/config";
 import { auditContoh } from "../lib/data/checklist-contoh";
 import { fasilitasContoh } from "../lib/data/fasilitas-contoh";
 import { db } from "../lib/db";
+import { hashSandi } from "../lib/sandi";
 import { KATEGORI } from "../lib/types";
 
 /** Pembanding untuk butir berukuran. Data contoh hanya menyimpan teks syarat. */
@@ -14,7 +16,31 @@ const PEMBANDING: Record<string, { operator: "gte" | "lte"; batas: number }> = {
   "horizontal-1": { operator: "gte", batas: 90 },
 };
 
+/** Akun contoh. Password semuanya dari env SEED_PASSWORD. */
+const AKUN_CONTOH = [
+  { email: "admin@edutrax.test", nama: "Admin EduTrax", peran: "admin" },
+  { email: "auditor@edutrax.test", nama: "Auditor Contoh", peran: "auditor" },
+  { email: "warga@edutrax.test", nama: "Warga Contoh", peran: "publik" },
+] as const;
+
 async function main() {
+  const sandiSeed = process.env.SEED_PASSWORD;
+  if (!sandiSeed || sandiSeed.length < 8) {
+    throw new Error(
+      "SEED_PASSWORD belum diatur (minimal 8 karakter). Tambahkan ke .env, " +
+        "mis. SEED_PASSWORD=ganti-saya, lalu jalankan seed lagi.",
+    );
+  }
+
+  for (const akun of AKUN_CONTOH) {
+    // Password hanya diisi saat akun dibuat; seed ulang tidak menggantinya.
+    await db.pengguna.upsert({
+      where: { email: akun.email },
+      create: { ...akun, hashPassword: await hashSandi(sandiSeed) },
+      update: { nama: akun.nama, peran: akun.peran },
+    });
+  }
+
   const fasilitasBeraudit = new Set(auditContoh.map((a) => a.fasilitasId));
 
   for (const [urutan, f] of fasilitasContoh.entries()) {
@@ -46,17 +72,21 @@ async function main() {
     }
 
     const auditId = `contoh-${audit.fasilitasId}`;
-    const dataAudit = {
-      fasilitasId: audit.fasilitasId,
-      auditor: audit.auditor,
-      tanggal: new Date(fasilitas.tanggalAudit),
-      status: "selesai",
-    };
-    await db.audit.upsert({
-      where: { id: auditId },
-      create: { id: auditId, ...dataAudit },
-      update: dataAudit,
-    });
+    // Audit contoh yang sudah ada tidak ditulis ulang (updatedAt dan
+    // hasilnya tetap); hanya template butir yang diselaraskan.
+    const sudahAda =
+      (await db.audit.count({ where: { id: auditId } })) > 0;
+    if (!sudahAda) {
+      await db.audit.create({
+        data: {
+          id: auditId,
+          fasilitasId: audit.fasilitasId,
+          auditor: audit.auditor,
+          tanggal: new Date(fasilitas.tanggalAudit),
+          status: "selesai",
+        },
+      });
+    }
 
     for (const k of KATEGORI) {
       const butirKategori = audit.butir.filter((b) => b.kategori === k.id);
@@ -79,15 +109,15 @@ async function main() {
           update: dataTemplate,
         });
 
-        const dataHasil = {
-          hasil: b.hasil,
-          nilai: b.ukuran?.nilai ?? null,
-          catatan: b.catatan ?? null,
-        };
-        await db.hasilButir.upsert({
-          where: { auditId_templateId: { auditId, templateId: template.id } },
-          create: { auditId, templateId: template.id, ...dataHasil },
-          update: dataHasil,
+        if (sudahAda) continue;
+        await db.hasilButir.create({
+          data: {
+            auditId,
+            templateId: template.id,
+            hasil: b.hasil,
+            nilai: b.ukuran?.nilai ?? null,
+            catatan: b.catatan ?? null,
+          },
         });
       }
     }

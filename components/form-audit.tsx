@@ -221,11 +221,7 @@ export function FormAudit({
 
   return (
     <div>
-      <p className="inline-flex rounded-md border border-input bg-muted px-3 py-2 font-semibold text-foreground">
-        Mode demo — belum ada login auditor
-      </p>
-
-      <header className="mt-4">
+      <header>
         <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
           Form audit
         </p>

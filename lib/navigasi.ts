@@ -8,8 +8,10 @@ export const TAUTAN_UTAMA = [
 
 export const TAUTAN_AKSI = [
   { href: "/laporkan", label: "Laporkan" },
-  { href: "/masuk", label: "Masuk auditor" },
+  { href: "/masuk", label: "Masuk" },
 ] as const;
+
+export const TAUTAN_DAFTAR = { href: "/daftar", label: "Daftar" } as const;
 
 /** Apakah tautan `href` mewakili rute `pathname` (halaman /fasilitas/* masuk ke "Peta"). */
 export function tautanAktif(pathname: string | null, href: string): boolean {
