@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Acuan tata letak, bukan untuk disalin mentah. {{...}} adalah tempat data, sc-for = perulangan, sc-if = kondisi. Warna di aplikasi memakai token dari tokens.css. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tugas audit</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--m0:#1D3D13;--m1:#355E1E;--m2:#4E7524;--m3:#D3EF9E;--bp:linear-gradient(180deg,#557D28 0%,#3F6B1F 48%,#33591A 52%,#3F6B1F 100%);--bg:#F4F6F2;--sf:#FFFFFF;--ln:#D6DED0;--in:#66755F;--tx:#14230F;--mu:#4B5A45;--pr:#3F6B1F;--op:#FFFFFF;--hero:#355E1E;--trk:#E2E8DC;--bd:transparent;--fc:#14230F;--b1b:#EEF2F4;--b1:#3D4F58;--b2b:#E8F0FB;--b2:#2557A7;--b3b:#F1ECFB;--b3:#5B3FA8;--b4b:#E3F1F4;--b4:#0A5C73;--b5b:#FDF3DC;--b5:#7A4E00;--b6b:#FDEBDD;--b6:#A03D05;--b7b:#2C6A2E;--b7:#FFFFFF;--b8b:#FBE7E5;--b8:#B42318;--b9b:#EFEFEF;--b9:#555555;}
+.t.gelap{--m0:#12240D;--m1:#1F3B15;--m2:#416722;--m3:#A6CF6A;--bp:linear-gradient(180deg,#BFE882 0%,#97CC55 48%,#84B945 52%,#97CC55 100%);--bg:#0F150D;--sf:#192217;--ln:#2D3A28;--in:#71866A;--tx:#EAF0E5;--mu:#A9B8A1;--pr:#97CC55;--op:#0F150D;--hero:#223F18;--trk:#2D3A28;--bd:currentColor;--fc:#FFD23F;--b1b:transparent;--b1:#A9B8A1;--b2b:transparent;--b2:#8AB4F8;--b3b:transparent;--b3:#C4B0F5;--b4b:transparent;--b4:#5CC8D7;--b5b:transparent;--b5:#EFC91F;--b6b:transparent;--b6:#FFA268;--b7b:#7FD08A;--b7:#0F150D;--b8b:transparent;--b8:#FF8A80;--b9b:transparent;--b9:#A9B8A1;}
+.t a{color:var(--pr)}.t a:hover{color:var(--tx)}
+.t .h a{color:#FFFFFF}.t .h a:hover{color:#EFC91F}
+.t input::placeholder,.t textarea::placeholder{color:var(--mu);opacity:1}
+.t :focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.t .h :focus-visible{outline-color:#FFD23F}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@media (max-width:760px){.kilap{display:none}}
+</style>
+</helmet>
+<div class="t {{mode}}" style="min-height: 100vh; background: var(--bg); color: var(--tx); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+<div class="h" style="background: var(--hero); color: #FFFFFF; position: relative; isolation: isolate; overflow: hidden"><!-- MetallicPaint di sini, lihat MetallicPaint.tsx -->
+<header style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><a href="DirektoriHijau.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#EFC91F"></rect><path d="M7 6v16M7 7h13M7 11h6M7 14h10M7 17h6M7 21h13" stroke="#14230F" stroke-width="2" fill="none"></path></svg>EduTrax</a><nav aria-label="Navigasi utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600; font-size: 15px"><a href="#tugas" style="padding: 10px 0; text-decoration: none">Tugas audit</a><a href="#tugas" style="padding: 10px 0; text-decoration: none">Master audit</a><a href="#tugas" style="padding: 10px 0; text-decoration: none">Aktivitas saya</a><button type="button" onClick="{{ganti}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D5E8C2; background: rgba(15,32,9,0.45); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{labelMode}}</button></nav></header>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 36px; box-sizing: border-box">
+<p style="margin: 0; font-weight: 600; color: #F0F7E9">Gedung Layanan Contoh, lantai 1. Anda lead auditor.</p>
+<h1 style="margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-top: 10px; font-size: clamp(28px, 3.4vw, 40px); max-width: 24ch">Pintu toilet terlalu sempit untuk kursi roda</h1>
+</div>
+</div>
+<main id="tugas" style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{tahap}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pilih}}" aria-pressed="{{s.aktif}}" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 10px; border: 2px solid {{s.garis}}; background: var(--sf); color: var(--tx); font: inherit; text-align: left; cursor: pointer">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid {{s.lingkar}}; background: {{s.isi}}; color: {{s.angka}}; display: flex; align-items: center; justify-content: center; font-weight: 800">
+<sc-if value="{{s.selesai}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{s.belum}}" hint-placeholder-val="{{false}}"><span>{{s.no}}</span></sc-if>
+</span>
+<span><span style="display: block; font-weight: 700">Tahap {{s.no}}: {{s.nama}}</span><span style="display: block; font-size: 14px; color: var(--mu)">{{s.ket}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px">
+<section style="flex: 1.5 1 440px; min-width: 0; background: var(--sf); border: 1px solid var(--ln); border-radius: 12px; padding: 28px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">{{kini.indikator}}</h2>
+<p style="margin: 6px 0 0; color: var(--mu)">Tahap {{kini.no}}, bobot {{kini.bobot}}. {{kini.bantuan}}</p>
+<label for="nilai" style="display: block; margin-top: 24px; font-weight: 700">Nilai</label>
+<div style="margin-top: 8px; display: flex; align-items: center; gap: 12px"><input id="nilai" type="number" min="0" max="100" inputmode="numeric" value="{{kini.nilai}}" onChange="{{ubahNilai}}" aria-describedby="bantu" style="box-sizing: border-box; width: 100%; border-radius: 8px; border: 1px solid var(--in); background: var(--sf); color: var(--tx); font: inherit; padding: 12px 14px; width: 148px; min-height: 72px; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums"><span style="font-size: 18px; color: var(--mu)">/ 100</span></div>
+<p id="bantu" style="margin: 8px 0 0; font-size: 15px; color: {{warnaBantu}}">{{teksBantu}}</p>
+<label for="temuan" style="display: block; margin-top: 24px; font-weight: 700">Temuan <span style="font-weight: 400; color: var(--mu)">(opsional)</span></label>
+<textarea id="temuan" rows="4" value="{{kini.temuan}}" onChange="{{ubahTemuan}}" placeholder="Contoh: jalur terhalang kursi tunggu" style="box-sizing: border-box; width: 100%; border-radius: 8px; border: 1px solid var(--in); background: var(--sf); color: var(--tx); font: inherit; padding: 12px 14px; margin-top: 8px; resize: vertical"></textarea>
+<button type="button" onClick="{{simpan}}" style="min-height: 48px; padding: 0 22px; border-radius: 8px; border: 0; background: var(--bp); color: var(--op); font: inherit; font-weight: 700; cursor: pointer; margin-top: 24px">Simpan tahap {{kini.no}}</button>
+</section>
+<aside style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">Skor sementara</h2>
+<p style="margin: 12px 0 18px; font-size: 88px; line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums">{{total}}</p>
+<div aria-hidden="true" style="position: relative; height: 40px; border-radius: 4px; border: 1px solid var(--in); background: var(--trk); overflow: hidden"><div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, var(--in) 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, var(--in) 0 2px, transparent 2px 10%); background-size: 100% 25%, 100% 50%; background-repeat: no-repeat"></div><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{totalLebar}}; overflow: hidden; background: #EFC91F"><div style="position: absolute; left: 0; top: 0; height: 100%; width: {{totalDalam}}; background-image: repeating-linear-gradient(90deg, #14230F 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, #14230F 0 2px, transparent 2px 10%); background-size: 100% 25%, 100% 50%; background-repeat: no-repeat"></div><div style="position: absolute; right: 0; top: 0; bottom: 0; width: 5px; background: #14230F"></div></div></div>
+<p role="status" style="margin: 12px 0 0; color: var(--mu)">{{kemajuan}}</p>
+<sc-if value="{{bisaTerbit}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{bukaTerbit}}" style="min-height: 48px; padding: 0 22px; border-radius: 8px; border: 0; background: var(--bp); color: var(--op); font: inherit; font-weight: 700; cursor: pointer; margin-top: 20px; width: 100%">Terbitkan skor</button></sc-if>
+<sc-if value="{{tanya}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 20px; border-radius: 12px; background: #EFC91F; color: #14230F; padding: 20px">
+<p style="margin: 0; font-size: 18px; font-weight: 800">Terbitkan skor {{total}}?</p>
+<p style="margin: 6px 0 0">Skor langsung tampil di direktori publik dan tidak dapat diubah lagi.</p>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{terbitkan}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #14230F; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Ya, terbitkan</button><button type="button" onClick="{{batal}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #14230F; border-radius: 8px; background: transparent; color: #14230F; font: inherit; font-weight: 700; cursor: pointer">Batal</button></div>
+</div>
+</sc-if>
+<sc-if value="{{terbit}}" hint-placeholder-val="{{false}}"><p style="margin: 20px 0 0"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--bd); background: var(--b7b); color: var(--b7); font-size: 14px; line-height: 1.4; font-weight: 700; white-space: nowrap; "><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M12 2a10 10 0 1 1 0 20a10 10 0 0 1 0-20M8 12l3 3 5-6"></path></svg>Terbit</span> <a href="MainHijau.dc.html" style="margin-left: 8px; font-weight: 700">Lihat di direktori</a></p></sc-if>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; margin-top: 36px">Bukti laporan</h2>
+<div data-picture-slot style="margin-top: 14px; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--trk); color: var(--mu); display: flex; align-items: center; justify-content: center; font-weight: 600">Foto dari pelapor</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"gelap": {"editor": "boolean", "default": true}, "$preview": {"width": 1280, "height": 1020}}'>
+class Component extends DCLogic {
+state = { gelap: null, pilih: 2, salah: false, tanya: false, terbit: false, data: [{ nilai: '80', simpan: 80, temuan: '', selesai: true }, { nilai: '60', simpan: 60, temuan: 'Pegangan hanya ada di satu sisi.', selesai: true }, { nilai: '50', simpan: 0, temuan: 'Jalur terhalang kursi tunggu.', selesai: false }, { nilai: '', simpan: 0, temuan: '', selesai: false }] };
+renderVals() {
+const g = this.state.gelap === null ? (this.props.gelap ?? true) : this.state.gelap;
+const st = this.state;
+const def = [
+{ no: 1, nama: 'Setup', indikator: 'Lebar pintu masuk', bobot: 40, bantuan: 'Ukur bukaan bersih, bukan kusennya.' },
+{ no: 2, nama: 'Eksterior', indikator: 'Kemiringan ramp', bobot: 20, bantuan: 'Ukur di titik paling curam.' },
+{ no: 3, nama: 'Sirkulasi', indikator: 'Lebar koridor', bobot: 20, bantuan: 'Ukur di titik paling sempit.' },
+{ no: 4, nama: 'Foto', indikator: 'Toilet aksesibel', bobot: 20, bantuan: 'Cocokkan dengan foto bukti.' }];
+const t = def.map((d, i) => ({ ...d, ...st.data[i] }));
+const k = t[st.pilih];
+const n = Number(k.nilai);
+const sah = k.nilai !== '' && n >= 0 && n <= 100;
+const jml = t.filter((x) => x.selesai).length;
+const total = Math.round(t.reduce((a, x) => a + (x.selesai ? x.simpan * x.bobot / 100 : 0), 0));
+const ubah = (p) => this.setState({ salah: false, tanya: false, data: st.data.map((x, i) => i === st.pilih ? { ...x, ...p } : x) });
+return {
+mode: g ? 'gelap' : 'terang',
+labelMode: g ? 'Mode terang' : 'Mode gelap',
+ganti: () => this.setState({ gelap: !g }),
+tahap: t.map((x, i) => { const a = i === st.pilih; return { ...x, belum: !x.selesai, aktif: a, garis: a ? 'var(--pr)' : 'var(--ln)', lingkar: x.selesai || a ? 'var(--pr)' : 'var(--in)', isi: x.selesai ? 'var(--pr)' : 'transparent', angka: x.selesai ? 'var(--op)' : 'var(--tx)', ket: x.selesai ? 'Selesai, nilai ' + x.simpan : a ? 'Sedang diisi' : 'Belum diisi', pilih: () => this.setState({ pilih: i, salah: false }) }; }),
+kini: k, total, totalLebar: total + '%', totalDalam: total ? (10000 / total) + '%' : '100%',
+kemajuan: jml + ' dari 4 tahap selesai',
+teksBantu: st.salah ? 'Isi angka 0 sampai 100.' : 'Angka 0 sampai 100.',
+warnaBantu: st.salah ? 'var(--b8)' : 'var(--mu)',
+ubahNilai: (e) => ubah({ nilai: e.target.value, selesai: st.terbit ? k.selesai : false }),
+ubahTemuan: (e) => ubah({ temuan: e.target.value }),
+simpan: () => { if (!sah) return this.setState({ salah: true }); const data = st.data.map((x, i) => i === st.pilih ? { ...x, simpan: n, selesai: true } : x); const next = data.findIndex((x) => !x.selesai); this.setState({ data, salah: false, pilih: next < 0 ? st.pilih : next }); },
+bisaTerbit: jml === 4 && !st.tanya && !st.terbit, tanya: st.tanya && jml === 4, terbit: st.terbit,
+bukaTerbit: () => this.setState({ tanya: true }), batal: () => this.setState({ tanya: false }), terbitkan: () => this.setState({ tanya: false, terbit: true })
+};
+}
+}
+</script>
+</body>
+</html>

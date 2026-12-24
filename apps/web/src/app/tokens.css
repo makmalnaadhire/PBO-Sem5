@@ -1,0 +1,145 @@
+/* EduTrax: hijau metalik. Impor di globals.css setelah @import "tailwindcss". */
+:root,
+[data-theme="light"] {
+  --bg: #F4F6F2;
+  --surface: #FFFFFF;
+  --line: #D6DED0;
+  --input-line: #66755F;
+  --text: #14230F;
+  --text-muted: #4B5A45;
+  --primary: #3F6B1F;
+  --on-primary: #FFFFFF;
+  --primary-button: linear-gradient(180deg,#557D28 0%,#3F6B1F 48%,#33591A 52%,#3F6B1F 100%);
+  --paint-base: #355E1E;
+  --track: #E2E8DC;
+  --focus: #14230F;
+  --paint-shadow: #1D3D13;
+  --paint-body: #355E1E;
+  --paint-lit: #4E7524;
+  --paint-glint: #D3EF9E;
+  --status-submitted-bg: #EEF2F4;
+  --status-submitted-fg: #3D4F58;
+  --status-assigned-bg: #E8F0FB;
+  --status-assigned-fg: #2557A7;
+  --status-in-review-bg: #F1ECFB;
+  --status-in-review-fg: #5B3FA8;
+  --status-in-audit-bg: #E3F1F4;
+  --status-in-audit-fg: #0A5C73;
+  --status-pending-monitor-bg: #FDF3DC;
+  --status-pending-monitor-fg: #7A4E00;
+  --status-revision-required-bg: #FDEBDD;
+  --status-revision-required-fg: #A03D05;
+  --status-published-bg: #2C6A2E;
+  --status-published-fg: #FFFFFF;
+  --status-rejected-bg: #FBE7E5;
+  --status-rejected-fg: #B42318;
+  --status-archived-bg: #EFEFEF;
+  --status-archived-fg: #555555;
+  --status-border: transparent;
+  --score: #EFC91F;
+  --on-score: #14230F;
+  --on-paint: #FFFFFF;
+  --on-paint-muted: #F0F7E9;
+}
+
+[data-theme="dark"] {
+  --bg: #0F150D;
+  --surface: #192217;
+  --line: #2D3A28;
+  --input-line: #71866A;
+  --text: #EAF0E5;
+  --text-muted: #A9B8A1;
+  --primary: #97CC55;
+  --on-primary: #0F150D;
+  --primary-button: linear-gradient(180deg,#BFE882 0%,#97CC55 48%,#84B945 52%,#97CC55 100%);
+  --paint-base: #223F18;
+  --track: #2D3A28;
+  --focus: #FFD23F;
+  --paint-shadow: #12240D;
+  --paint-body: #1F3B15;
+  --paint-lit: #416722;
+  --paint-glint: #A6CF6A;
+  --status-submitted-bg: transparent;
+  --status-submitted-fg: #A9B8A1;
+  --status-assigned-bg: transparent;
+  --status-assigned-fg: #8AB4F8;
+  --status-in-review-bg: transparent;
+  --status-in-review-fg: #C4B0F5;
+  --status-in-audit-bg: transparent;
+  --status-in-audit-fg: #5CC8D7;
+  --status-pending-monitor-bg: transparent;
+  --status-pending-monitor-fg: #EFC91F;
+  --status-revision-required-bg: transparent;
+  --status-revision-required-fg: #FFA268;
+  --status-published-bg: #7FD08A;
+  --status-published-fg: #0F150D;
+  --status-rejected-bg: transparent;
+  --status-rejected-fg: #FF8A80;
+  --status-archived-bg: transparent;
+  --status-archived-fg: #A9B8A1;
+  --status-border: currentColor;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-input-line: var(--input-line);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-paint-base: var(--paint-base);
+  --color-track: var(--track);
+  --color-focus: var(--focus);
+  --color-paint-shadow: var(--paint-shadow);
+  --color-paint-body: var(--paint-body);
+  --color-paint-lit: var(--paint-lit);
+  --color-paint-glint: var(--paint-glint);
+  --color-status-submitted-bg: var(--status-submitted-bg);
+  --color-status-submitted-fg: var(--status-submitted-fg);
+  --color-status-assigned-bg: var(--status-assigned-bg);
+  --color-status-assigned-fg: var(--status-assigned-fg);
+  --color-status-in-review-bg: var(--status-in-review-bg);
+  --color-status-in-review-fg: var(--status-in-review-fg);
+  --color-status-in-audit-bg: var(--status-in-audit-bg);
+  --color-status-in-audit-fg: var(--status-in-audit-fg);
+  --color-status-pending-monitor-bg: var(--status-pending-monitor-bg);
+  --color-status-pending-monitor-fg: var(--status-pending-monitor-fg);
+  --color-status-revision-required-bg: var(--status-revision-required-bg);
+  --color-status-revision-required-fg: var(--status-revision-required-fg);
+  --color-status-published-bg: var(--status-published-bg);
+  --color-status-published-fg: var(--status-published-fg);
+  --color-status-rejected-bg: var(--status-rejected-bg);
+  --color-status-rejected-fg: var(--status-rejected-fg);
+  --color-status-archived-bg: var(--status-archived-bg);
+  --color-status-archived-fg: var(--status-archived-fg);
+  --color-score: var(--score);
+  --color-on-score: var(--on-score);
+  --color-on-paint: var(--on-paint);
+  --color-on-paint-muted: var(--on-paint-muted);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Di atas cat metalik, fokus selalu kuning. */
+.paint-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paint-base);
+  color: var(--on-paint);
+}
+.paint-surface :focus-visible {
+  outline-color: #FFD23F;
+}
+
+/* Garis pantulan dihilangkan di layar sempit karena akan lewat di belakang teks. */
+@media (max-width: 760px) {
+  .paint-glint-line {
+    display: none;
+  }
+}

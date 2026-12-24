@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Acuan tata letak, bukan untuk disalin mentah. {{...}} adalah tempat data, sc-for = perulangan, sc-if = kondisi. Warna di aplikasi memakai token dari tokens.css. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Direktori publik</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--m0:#1D3D13;--m1:#355E1E;--m2:#4E7524;--m3:#D3EF9E;--bp:linear-gradient(180deg,#557D28 0%,#3F6B1F 48%,#33591A 52%,#3F6B1F 100%);--bg:#F4F6F2;--sf:#FFFFFF;--ln:#D6DED0;--in:#66755F;--tx:#14230F;--mu:#4B5A45;--pr:#3F6B1F;--op:#FFFFFF;--hero:#355E1E;--trk:#E2E8DC;--bd:transparent;--fc:#14230F;--b1b:#EEF2F4;--b1:#3D4F58;--b2b:#E8F0FB;--b2:#2557A7;--b3b:#F1ECFB;--b3:#5B3FA8;--b4b:#E3F1F4;--b4:#0A5C73;--b5b:#FDF3DC;--b5:#7A4E00;--b6b:#FDEBDD;--b6:#A03D05;--b7b:#2C6A2E;--b7:#FFFFFF;--b8b:#FBE7E5;--b8:#B42318;--b9b:#EFEFEF;--b9:#555555;}
+.t.gelap{--m0:#12240D;--m1:#1F3B15;--m2:#416722;--m3:#A6CF6A;--bp:linear-gradient(180deg,#BFE882 0%,#97CC55 48%,#84B945 52%,#97CC55 100%);--bg:#0F150D;--sf:#192217;--ln:#2D3A28;--in:#71866A;--tx:#EAF0E5;--mu:#A9B8A1;--pr:#97CC55;--op:#0F150D;--hero:#223F18;--trk:#2D3A28;--bd:currentColor;--fc:#FFD23F;--b1b:transparent;--b1:#A9B8A1;--b2b:transparent;--b2:#8AB4F8;--b3b:transparent;--b3:#C4B0F5;--b4b:transparent;--b4:#5CC8D7;--b5b:transparent;--b5:#EFC91F;--b6b:transparent;--b6:#FFA268;--b7b:#7FD08A;--b7:#0F150D;--b8b:transparent;--b8:#FF8A80;--b9b:transparent;--b9:#A9B8A1;}
+.t a{color:var(--pr)}.t a:hover{color:var(--tx)}
+.t .h a{color:#FFFFFF}.t .h a:hover{color:#EFC91F}
+.t input::placeholder,.t textarea::placeholder{color:var(--mu);opacity:1}
+.t :focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.t .h :focus-visible{outline-color:#FFD23F}
+.tb{border-collapse:separate;border-spacing:0;overflow:clip}
+.tb tbody tr:last-child td,.tb tbody tr:last-child th{border-bottom:0}
+@media (max-width:760px){.kilap{display:none}}
+</style>
+</helmet>
+<div class="t {{mode}}" style="min-height: 100vh; background: var(--bg); color: var(--tx); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+<div class="h" style="background: var(--hero); color: #FFFFFF; position: relative; isolation: isolate; overflow: hidden"><!-- MetallicPaint di sini, lihat MetallicPaint.tsx -->
+<header style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><a href="DirektoriHijau.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#EFC91F"></rect><path d="M7 6v16M7 7h13M7 11h6M7 14h10M7 17h6M7 21h13" stroke="#14230F" stroke-width="2" fill="none"></path></svg>EduTrax</a><nav aria-label="Navigasi utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600; font-size: 15px"><a href="DirektoriHijau.dc.html" style="padding: 10px 0; text-decoration: none">Direktori</a><a href="#cari" style="padding: 10px 0; text-decoration: none">Masuk</a><a href="#cari" style="padding: 10px 0; text-decoration: none">Daftar akun</a><button type="button" onClick="{{ganti}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D5E8C2; background: rgba(15,32,9,0.45); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{labelMode}}</button></nav></header>
+<div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box">
+<h1 style="margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; font-size: clamp(34px, 5vw, 60px); max-width: 17ch">Cek aksesibilitas gedung publik di Balikpapan</h1>
+<div style="margin-top: 32px; max-width: 640px">
+<label for="cari" style="display: block; font-weight: 600; margin-bottom: 8px">Cari institusi</label>
+<input id="cari" type="search" value="{{kata}}" onChange="{{cari}}" placeholder="Nama atau lokasi" style="box-sizing: border-box; width: 100%; min-height: 56px; border-radius: 8px; border: 0; background: #FFFFFF; color: #14230F; font: inherit; font-size: 18px; padding: 0 18px">
+</div>
+</div>
+</div>
+<main style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; box-sizing: border-box">
+<p role="status" style="margin: 0 0 16px; font-weight: 700">{{jumlah}}</p>
+<div style="border-top: 2px solid var(--tx)">
+<sc-for list="{{hasil}}" as="i" hint-placeholder-count="5">
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 0; border-bottom: 1px solid var(--ln)">
+<sc-if value="{{i.ada}}" hint-placeholder-val="{{true}}">
+<span style="flex: 0 0 92px; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums">{{i.skor}}</span>
+</sc-if>
+<sc-if value="{{i.kosong}}" hint-placeholder-val="{{false}}">
+<span aria-hidden="true" style="flex: 0 0 92px; box-sizing: border-box; height: 60px; border: 2px dashed var(--in); border-radius: 6px"></span>
+</sc-if>
+<div style="flex: 1 1 260px; min-width: 0">
+<h2 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700"><a href="MainHijau.dc.html" style="color: var(--tx); text-underline-offset: 4px">{{i.nama}}</a></h2>
+<p style="margin: 4px 0 0; color: var(--mu); font-size: 15px">{{i.alamat}}</p>
+</div>
+<div style="flex: 1.3 1 300px; min-width: 0">
+<sc-if value="{{i.ada}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" style="position: relative; height: 26px; border-radius: 4px; border: 1px solid var(--in); background: var(--trk); overflow: hidden"><div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, var(--in) 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, var(--in) 0 2px, transparent 2px 10%); background-size: 100% 25%, 100% 50%; background-repeat: no-repeat"></div><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{i.lebar}}; overflow: hidden; background: #EFC91F"><div style="position: absolute; left: 0; top: 0; height: 100%; width: {{i.dalam}}; background-image: repeating-linear-gradient(90deg, #14230F 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, #14230F 0 2px, transparent 2px 10%); background-size: 100% 25%, 100% 50%; background-repeat: no-repeat"></div><div style="position: absolute; right: 0; top: 0; bottom: 0; width: 5px; background: #14230F"></div></div></div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 15px"><strong>{{i.kategori}}</strong><span style="color: var(--mu)">Diaudit {{i.tanggal}}</span></div>
+</sc-if>
+<sc-if value="{{i.kosong}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0"><strong>Belum diaudit.</strong> <a href="LaporHPHijau.dc.html" style="font-weight: 600">Laporkan kendala di sini</a></p>
+</sc-if>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{nihil}}" hint-placeholder-val="{{false}}">
+<div style="padding: 56px 0; text-align: center"><p style="margin: 0; font-size: 20px; font-weight: 700">Tidak ada institusi yang cocok</p><p style="margin: 8px 0 0; color: var(--mu)">Coba nama lain atau nama jalannya.</p></div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"gelap": {"editor": "boolean", "default": false}, "$preview": {"width": 1280, "height": 1140}}'>
+class Component extends DCLogic {
+state = { gelap: null, kata: '' };
+renderVals() {
+const g = this.state.gelap === null ? (this.props.gelap ?? false) : this.state.gelap;
+const kata = this.state.kata;
+const kat = (n) => n >= 90 ? 'Sangat baik' : n >= 70 ? 'Baik' : n >= 50 ? 'Cukup' : 'Kurang';
+const semua = [['Perpustakaan Contoh','Jl. Contoh No. 8, Balikpapan',92,'20 Des 2026'],['Gedung Layanan Contoh','Jl. Contoh No. 1, Balikpapan',74,'23 Des 2026'],['Puskesmas Contoh','Jl. Contoh No. 14, Balikpapan',61,'16 Des 2026'],['Pasar Contoh','Jl. Contoh No. 30, Balikpapan',44,'11 Des 2026'],['Taman Kota Contoh','Jl. Contoh No. 5, Balikpapan',null,'']]
+.map(([nama, alamat, skor, tanggal]) => ({ nama, alamat, skor, tanggal, ada: skor !== null, kosong: skor === null, lebar: (skor || 0) + '%', dalam: skor ? (10000 / skor) + '%' : '100%', kategori: skor === null ? '' : kat(skor) }));
+const hasil = semua.filter((i) => (i.nama + ' ' + i.alamat).toLowerCase().includes(kata.trim().toLowerCase()));
+return {
+mode: g ? 'gelap' : 'terang',
+labelMode: g ? 'Mode terang' : 'Mode gelap',
+ganti: () => this.setState({ gelap: !g }),
+kata, hasil, nihil: hasil.length === 0,
+cari: (e) => this.setState({ kata: e.target.value }),
+jumlah: hasil.length + ' institusi' 
+};
+}
+}
+</script>
+</body>
+</html>

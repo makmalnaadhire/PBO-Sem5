@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Acuan tata letak, bukan untuk disalin mentah. {{...}} adalah tempat data, sc-for = perulangan, sc-if = kondisi. Warna di aplikasi memakai token dari tokens.css. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail institusi</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--m0:#1D3D13;--m1:#355E1E;--m2:#4E7524;--m3:#D3EF9E;--bp:linear-gradient(180deg,#557D28 0%,#3F6B1F 48%,#33591A 52%,#3F6B1F 100%);--bg:#F4F6F2;--sf:#FFFFFF;--ln:#D6DED0;--in:#66755F;--tx:#14230F;--mu:#4B5A45;--pr:#3F6B1F;--op:#FFFFFF;--hero:#355E1E;--trk:#E2E8DC;--bd:transparent;--fc:#14230F;--b1b:#EEF2F4;--b1:#3D4F58;--b4b:#E3F1F4;--b4:#0A5C73;--b7b:#2C6A2E;--b7:#FFFFFF}
+.t.gelap{--m0:#12240D;--m1:#1F3B15;--m2:#416722;--m3:#A6CF6A;--bp:linear-gradient(180deg,#BFE882 0%,#97CC55 48%,#84B945 52%,#97CC55 100%);--bg:#0F150D;--sf:#192217;--ln:#2D3A28;--in:#71866A;--tx:#EAF0E5;--mu:#A9B8A1;--pr:#97CC55;--op:#0F150D;--hero:#223F18;--trk:#2D3A28;--bd:currentColor;--fc:#FFD23F;--b1b:transparent;--b1:#A9B8A1;--b4b:transparent;--b4:#5CC8D7;--b7b:#7FD08A;--b7:#0F150D}
+.t a{color:var(--pr)}.t a:hover{color:var(--tx)}
+.t .h a{color:#FFFFFF}.t .h a:hover{color:#EFC91F}
+.t .h .cta,.t .h .cta:hover{color:#14230F}
+.t :focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.t .h :focus-visible{outline-color:#FFD23F}
+.pita{display:grid;grid-template-columns:50% 20% 20% 10%}
+@media (max-width:760px){.pita{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}}
+@media (max-width:760px){.kilap{display:none}}
+</style>
+</helmet>
+<div class="t {{mode}}" style="min-height: 100vh; background: var(--bg); color: var(--tx); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+
+<div class="h" style="background: var(--hero); color: #FFFFFF; position: relative; isolation: isolate; overflow: hidden"><!-- MetallicPaint di sini, lihat MetallicPaint.tsx -->
+<header style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="DirektoriHijau.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#EFC91F"></rect><path d="M7 6v16M7 7h13M7 11h6M7 14h10M7 17h6M7 21h13" stroke="#14230F" stroke-width="2" fill="none"></path></svg>
+EduTrax</a>
+<nav aria-label="Navigasi utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600; font-size: 15px">
+<a href="DirektoriHijau.dc.html" style="padding: 10px 0; text-decoration: none">Direktori</a>
+<a href="#laporan" style="padding: 10px 0; text-decoration: none">Area pengguna</a>
+<button type="button" onClick="{{ganti}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D5E8C2; background: rgba(15,32,9,0.45); color: #FFFFFF; font: inherit; cursor: pointer">{{labelMode}}</button>
+</nav>
+</header>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 36px 24px 56px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="flex: 1 1 480px; min-width: 0">
+<h1 style="margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">Gedung Layanan Contoh</h1>
+<p style="margin: 14px 0 0; font-size: 17px; color: #F0F7E9">Jl. Contoh No. 1, Balikpapan</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="cta" href="#laporan" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #EFC91F; font-weight: 700; text-decoration: none">Laporkan kendala</a>
+<button type="button" style="min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #D5E8C2; background: rgba(15,32,9,0.45); color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Simpan institusi</button>
+</div>
+</div>
+<div style="flex: 0 0 auto">
+<div style="display: flex; align-items: baseline; gap: 20px">
+<span style="font-size: clamp(112px, 13vw, 168px); line-height: 0.82; font-weight: 800; letter-spacing: -0.06em; font-variant-numeric: tabular-nums">74</span>
+<span style="font-size: 26px; font-weight: 600; color: #F0F7E9">/ 100</span>
+</div>
+<p style="margin: 36px 0 0; font-size: 22px; font-weight: 700">Aksesibilitas baik</p>
+</div>
+</div>
+
+<div role="img" aria-label="Skor 74 dari 100, masuk kategori baik" style="margin-top: 40px; position: relative; height: 60px; border-radius: 6px; border: 1px solid #8FB574; overflow: hidden">
+<div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, #B4CFA0 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, #F0F7E9 0 2px, transparent 2px 10%); background-size: 100% 14px, 100% 28px; background-repeat: no-repeat"></div>
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 74%; overflow: hidden; background: #EFC91F">
+<div style="position: absolute; left: 0; top: 0; height: 100%; width: 135.135%; background-image: repeating-linear-gradient(90deg, #14230F 0 1px, transparent 1px 2%), repeating-linear-gradient(90deg, #14230F 0 2px, transparent 2px 10%); background-size: 100% 14px, 100% 28px; background-repeat: no-repeat"></div>
+<div style="position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: #FFFFFF; border-left: 2px solid #14230F"></div>
+</div>
+</div>
+<div class="pita" style="margin-top: 8px; font-size: 14px; line-height: 1.4; color: #F0F7E9"><span style="padding-top: 8px; border-top: 4px solid transparent; "><strong style="display: block; font-weight: 600">Kurang</strong>0–49</span><span style="padding-top: 8px; border-top: 4px solid transparent; "><strong style="display: block; font-weight: 600">Cukup</strong>50–69</span><span style="padding-top: 8px; border-top: 4px solid #EFC91F; color: #FFFFFF"><strong style="display: block; font-weight: 800">Baik</strong>70–89</span><span style="padding-top: 8px; border-top: 4px solid transparent; "><strong style="display: block; font-weight: 600">Sangat baik</strong>90–100</span></div>
+</div>
+</div>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+<section style="flex: 1.35 1 480px; min-width: 0">
+<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Rincian per zona</h2>
+<p style="margin: 8px 0 0; color: var(--mu)">Diaudit 23 Desember 2026, terbit di hari yang sama. <a href="#laporan" style="font-weight: 600">Baca laporan resmi</a></p>
+<div style="margin-top: 24px; border-top: 2px solid var(--tx)">
+<sc-for list="{{zona}}" as="z" hint-placeholder-count="4">
+<div style="padding: 20px 0; border-bottom: 1px solid var(--ln); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">{{z.nama}}</h3>
+<span style="font-size: 28px; line-height: 1; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums">{{z.skor}}</span>
+<p style="margin: 0; color: var(--mu); font-size: 15px">{{z.temuan}}</p>
+<span style="font-size: 14px; color: var(--mu); text-align: right">Bobot {{z.bobot}}</span>
+<div aria-hidden="true" style="grid-column: 1 / -1; margin-top: 10px; height: 10px; border-radius: 3px; background: var(--trk); overflow: hidden"><div style="height: 100%; background: var(--pr); width: {{z.lebar}}"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="laporan" style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Laporan warga</h2>
+<p style="margin: 8px 0 0; color: var(--mu)">Tanpa identitas pelapor dan foto bukti.</p>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px">
+<article style="background: var(--sf); border: 1px solid var(--ln); border-radius: 12px; padding: 20px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--bd); background: var(--b1b); color: var(--b1); font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>Terkirim</span>
+<h3 style="margin: 12px 0 0; font-size: 17px; line-height: 1.4; font-weight: 700">Tidak ada guiding block dari trotoar ke pintu masuk</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--mu)">Trotoar depan · 23 Des 2026</p>
+<button type="button" onClick="{{dukung}}" aria-pressed="{{didukung}}" style="margin-top: 16px; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--in); background: transparent; color: var(--tx); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{teksDukung}}</button>
+</article>
+<article style="background: var(--sf); border: 1px solid var(--ln); border-radius: 12px; padding: 20px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--bd); background: var(--b4b); color: var(--b4); font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M9 12h6M9 16h6"></path></svg>Audit berjalan</span>
+<h3 style="margin: 12px 0 0; font-size: 17px; line-height: 1.4; font-weight: 700">Pintu toilet terlalu sempit untuk kursi roda</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--mu)">Lantai 1 · 21 Des 2026 · 12 dukungan, sudah ditutup</p>
+</article>
+<article style="background: var(--sf); border: 1px solid var(--ln); border-radius: 12px; padding: 20px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--bd); background: var(--b7b); color: var(--b7); font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20a10 10 0 0 1 0-20M8 12l3 3 5-6"></path></svg>Terbit</span>
+<h3 style="margin: 12px 0 0; font-size: 17px; line-height: 1.4; font-weight: 700">Ramp pintu samping terlalu curam</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--mu)">Pintu samping · 18 Des 2026 · <a href="#laporan" style="font-weight: 600">Baca laporan resmi</a></p>
+</article>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"gelap":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+state = { gelap: null, didukung: false };
+renderVals() {
+const g = this.state.gelap === null ? (this.props.gelap ?? false) : this.state.gelap;
+const v = this.state.didukung;
+return {
+mode: g ? 'gelap' : 'terang',
+labelMode: g ? 'Mode terang' : 'Mode gelap',
+ganti: () => this.setState({ gelap: !g }),
+didukung: v,
+teksDukung: v ? 'Didukung · 5' : 'Dukung laporan · 4',
+dukung: () => this.setState({ didukung: !v }),
+zona: [
+{ nama: 'Area masuk', skor: 80, lebar: '80%', bobot: 40, temuan: 'Lebar pintu utama memadai.' },
+{ nama: 'Ramp', skor: 60, lebar: '60%', bobot: 20, temuan: 'Pegangan hanya ada di satu sisi.' },
+{ nama: 'Koridor', skor: 50, lebar: '50%', bobot: 20, temuan: 'Jalur terhalang kursi tunggu.' },
+{ nama: 'Toilet aksesibel', skor: 100, lebar: '100%', bobot: 20, temuan: 'Tidak ada temuan.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "edutrax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EduTrax, platform pelaporan dan audit aksesibilitas institusi dan fasilitas publik Kota Balikpapan",
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names web,api --prefix-colors cyan,magenta \"npm --prefix apps/web run dev\" \"npm --prefix apps/api run dev\"",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run dev",
+    "build": "npm --prefix apps/web run build && npm --prefix apps/api run build",
+    "lint": "npm --prefix apps/web run lint && npm --prefix apps/api run lint",
+    "test": "npm --prefix apps/web run test && npm --prefix apps/api run test && npm --prefix apps/api run test:e2e",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:generate": "npm --prefix apps/api run prisma:generate",
+    "db:migrate": "npm --prefix apps/api run prisma:migrate",
+    "db:migrate:deploy": "npm --prefix apps/api run prisma:migrate:deploy",
+    "db:seed": "npm --prefix apps/api run prisma:seed",
+    "db:studio": "npm --prefix apps/api run prisma:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,1124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+                  id="Definitions_EduTrax"
+                  targetNamespace="http://bpmn.io/schema/bpmn"
+                  exporter="Camunda Modeler"
+                  exporterVersion="5.53.0"
+                  modeler:executionPlatform="Camunda Cloud"
+                  modeler:executionPlatformVersion="8.6.0">
+
+  <bpmn:collaboration id="Collaboration_EduTrax">
+    <bpmn:participant id="Participant_EduTrax" name="BPMN Swimlane EduTrax — Audit Aksesibilitas Infrastruktur Fisik" processRef="Process_EduTrax" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_EduTrax" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_EduTrax">
+      <bpmn:lane id="Lane_Admin" name="Super Admin">
+        <bpmn:flowNodeRef>Task_AdminLogin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AdminVal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AdminMenu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A1_Verif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A1_DB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A2_Inst</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A2_DB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A3_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A3_DB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A4_Mod</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A4_DB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A5_Assign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_A5_NeedMonitor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A5_PickMonitor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_A5_AssignMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_A5_Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AdminLanjut</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AdminLogout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Admin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Auditor" name="Institutional Auditor (Lead / Monitor)">
+        <bpmn:flowNodeRef>GW_AudAkun</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudLogin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudVal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudReg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudPend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_AudPend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AudQueueMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudAntrean</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudTinjau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AudValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudTolak</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudTolakDB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudStep12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudStep34</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AudNeedMonitor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MonitorTinjau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_MonitorSetuju</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AudScoreMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudKonfirmasi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudSkor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudEkspor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AudLanjut</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AudLogout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Aud</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_User" name="Pengguna Terdaftar (Login)">
+        <bpmn:flowNodeRef>GW_UserAkun</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UserLogin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UserVal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UserReg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UserSave</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_UserFitur</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U1_Lapor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U1_Simpan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U2_Upvote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U2_Simpan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U3_Bookmark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U3_Simpan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U4_Pantau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_U4_Tampil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_UserLanjut</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UserLogout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_User</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Guest" name="Guest (Tanpa Login)">
+        <bpmn:flowNodeRef>Start_BukaWeb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_PilihPeran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CariDirektori</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TampilDetail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_KlikInteraksi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Guest</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- ============ GUEST ============ -->
+    <bpmn:startEvent id="Start_BukaWeb" name="Buka Web EduTrax">
+      <bpmn:outgoing>Flow_G1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="GW_PilihPeran" name="Pilih Akses / Peran?">
+      <bpmn:incoming>Flow_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToUser</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToAuditor</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToAdmin</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_CariDirektori" name="Cari &amp; Filter Direktori Institusi">
+      <bpmn:incoming>Flow_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_G3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_TampilDetail" name="Tampilkan Skor Zona &amp; Laporan">
+      <bpmn:incoming>Flow_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_G4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_KlikInteraksi" name="Klik Interaksi?">
+      <bpmn:incoming>Flow_G4</bpmn:incoming>
+      <bpmn:outgoing>Flow_G5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AuthGate</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Guest" name="Selesai (Read-Only)">
+      <bpmn:incoming>Flow_G5</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ============ PENGGUNA TERDAFTAR ============ -->
+    <bpmn:exclusiveGateway id="GW_UserAkun" name="Punya Akun?">
+      <bpmn:incoming>Flow_ToUser</bpmn:incoming>
+      <bpmn:incoming>Flow_AuthGate</bpmn:incoming>
+      <bpmn:outgoing>Flow_U1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_U2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_UserLogin" name="Login Pengguna Umum">
+      <bpmn:incoming>Flow_U1</bpmn:incoming>
+      <bpmn:outgoing>Flow_U3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_UserVal" name="Validasi Kredensial &amp; Redirect">
+      <bpmn:incoming>Flow_U3</bpmn:incoming>
+      <bpmn:outgoing>Flow_U5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_UserReg" name="Registrasi Akun Pengguna">
+      <bpmn:incoming>Flow_U2</bpmn:incoming>
+      <bpmn:outgoing>Flow_U4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_UserSave" name="Validasi Zod &amp; Simpan Akun Aktif">
+      <bpmn:incoming>Flow_U4</bpmn:incoming>
+      <bpmn:outgoing>Flow_U6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_UserFitur" name="Pilih Interaksi">
+      <bpmn:incoming>Flow_U5</bpmn:incoming>
+      <bpmn:incoming>Flow_U6</bpmn:incoming>
+      <bpmn:incoming>Flow_UserLoop</bpmn:incoming>
+      <bpmn:outgoing>Flow_U7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_U8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_U9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_U10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_U1_Lapor" name="Lapor Kendala Fisik &amp; Foto">
+      <bpmn:incoming>Flow_U7</bpmn:incoming>
+      <bpmn:outgoing>Flow_U11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_U1_Simpan" name="Simpan Laporan ke DB">
+      <bpmn:incoming>Flow_U11</bpmn:incoming>
+      <bpmn:outgoing>Flow_U15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_U2_Upvote" name="Konfirmasi Laporan (Upvote)">
+      <bpmn:incoming>Flow_U8</bpmn:incoming>
+      <bpmn:outgoing>Flow_U12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_U2_Simpan" name="Cek Unik &amp; Toggle Upvote DB">
+      <bpmn:incoming>Flow_U12</bpmn:incoming>
+      <bpmn:outgoing>Flow_U16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_U3_Bookmark" name="Simpan (Bookmark) Institusi">
+      <bpmn:incoming>Flow_U9</bpmn:incoming>
+      <bpmn:outgoing>Flow_U13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_U3_Simpan" name="Update Bookmark di DB">
+      <bpmn:incoming>Flow_U13</bpmn:incoming>
+      <bpmn:outgoing>Flow_U17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_U4_Pantau" name="Pantau Riwayat &amp; Status Laporan">
+      <bpmn:incoming>Flow_U10</bpmn:incoming>
+      <bpmn:outgoing>Flow_U14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_U4_Tampil" name="Tampilkan Progres Status DB">
+      <bpmn:incoming>Flow_U14</bpmn:incoming>
+      <bpmn:outgoing>Flow_U18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_UserLanjut" name="Lanjut Fitur Lain?">
+      <bpmn:incoming>Flow_U15</bpmn:incoming>
+      <bpmn:incoming>Flow_U16</bpmn:incoming>
+      <bpmn:incoming>Flow_U17</bpmn:incoming>
+      <bpmn:incoming>Flow_U18</bpmn:incoming>
+      <bpmn:outgoing>Flow_U19</bpmn:outgoing>
+      <bpmn:outgoing>Flow_UserLoop</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_UserLogout" name="Logout Pengguna">
+      <bpmn:incoming>Flow_U19</bpmn:incoming>
+      <bpmn:outgoing>Flow_U20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_User" name="Selesai">
+      <bpmn:incoming>Flow_U20</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ============ INSTITUTIONAL AUDITOR ============ -->
+    <bpmn:exclusiveGateway id="GW_AudAkun" name="Punya Akun Active?">
+      <bpmn:incoming>Flow_ToAuditor</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Au2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AudLogin" name="Login Auditor">
+      <bpmn:incoming>Flow_Au1</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_AudVal" name="Validasi Kredensial, RBAC &amp; Penugasan">
+      <bpmn:documentation>Validasi akun auditor aktif dan penugasan (lead atau monitor). Akses hanya untuk laporan, bukti, dan data institusi yang ditugaskan admin. Identitas pelapor disamarkan; master checklist read-only; kredensial auditor lain dan data admin tidak dapat diakses.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_AudReg" name="Daftar Auditor &amp; Unggah Kredensial">
+      <bpmn:incoming>Flow_Au2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_AudPend" name="Validasi Zod &amp; Simpan Pending">
+      <bpmn:incoming>Flow_Au4</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_AudPend" name="Menunggu Verifikasi Admin">
+      <bpmn:incoming>Flow_Au5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GW_AudQueueMerge" name="Mulai Antrean Tugas">
+      <bpmn:incoming>Flow_Au6</bpmn:incoming>
+      <bpmn:incoming>Flow_AudLoop</bpmn:incoming>
+      <bpmn:outgoing>Flow_AuQueue</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_AudAntrean" name="Tampilkan Tugas yang Ditugaskan">
+      <bpmn:documentation>Hanya menampilkan laporan yang ditugaskan admin kepada auditor ini, baik sebagai lead maupun monitor, diurutkan berdasarkan prioritas/upvote. Ini bukan antrean global dan bukan klaim mandiri auditor.</bpmn:documentation>
+      <bpmn:incoming>Flow_AuQueue</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_AudTinjau" name="Tinjau Bukti Foto &amp; Validasi">
+      <bpmn:documentation>Lead hanya membuka laporan yang ditugaskan admin. Identitas pelapor disamarkan; foto dan bukti hanya untuk audit ini dan tidak dapat diunduh massal. Data di luar penugasan tidak ditampilkan. Monitor eksternal, bila ditugaskan, mendapat akses read-only.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au7</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_AudValid" name="Laporan Valid?">
+      <bpmn:incoming>Flow_Au8</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Au12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AudTolak" name="Ubah Status Ditolak &amp; Alasan">
+      <bpmn:incoming>Flow_Au9</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_AudTolakDB" name="Update Status Ditolak di DB">
+      <bpmn:incoming>Flow_Au10</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_AudStep12" name="Audit Tahap 1-2: Eksterior &amp; Pintu Masuk">
+      <bpmn:documentation>Lead mengisi checklist audit untuk institusi yang ditugaskan. Master zona, indikator, dan bobot bersifat read-only. Monitor eksternal dapat memantau progres, bukti, dan temuan secara read-only serta memberi catatan.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au12</bpmn:incoming>
+      <bpmn:incoming>Flow_Au23</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AudStep34" name="Audit Tahap 3-4: Sirkulasi &amp; Fasilitas">
+      <bpmn:documentation>Lead melanjutkan checklist dan bukti audit; monitor eksternal tetap dapat memantau secara read-only. Jika monitor menolak hasil, alur kembali ke Tahap 1-2 untuk revisi.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au13</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_AudNeedMonitor" name="Wajib Monitor Eksternal?">
+      <bpmn:incoming>Flow_Au14</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au19</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Au20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_MonitorTinjau" name="Tinjau Audit sebagai Monitor Eksternal">
+      <bpmn:documentation>Monitor eksternal adalah auditor aktif lain dengan home_institution_id berbeda dari institusi yang diaudit. Ia memantau checklist, bukti, dan temuan secara read-only serta dapat memberi catatan tanpa mengubah temuan lead. Persetujuan monitor wajib sebelum skor dipublikasikan dan harus dikonfirmasi secara eksplisit sebelum publikasi.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au19</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_MonitorSetuju" name="Monitor Setuju?">
+      <bpmn:incoming>Flow_Au21</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au22</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Au23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AudKonfirmasi" name="Konfirmasi Penerbitan Skor">
+      <bpmn:documentation>Lead tanpa monitor memeriksa ringkasan nilai lalu mengonfirmasi penerbitan skor. Menyimpan tahap audit tidak pernah langsung menerbitkan skor. Tombol Batal tidak mengubah data.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au20</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au25</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_AudScoreMerge" name="Siap Hitung Skor">
+      <bpmn:incoming>Flow_Au25</bpmn:incoming>
+      <bpmn:incoming>Flow_Au22</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_AudSkor" name="Hitung Skor &amp; Publikasi">
+      <bpmn:documentation>Skor hanya dihitung dan dipublikasikan setelah persetujuan monitor bila monitor_required. Auditor hanya dapat memicu proses untuk penugasan aktif pada institusi terkait; skor disimpan sebagai snapshot publikasi.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au24</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_AudEkspor" name="Ekspor Laporan Resmi (PDF/CSV)">
+      <bpmn:documentation>Ekspor hanya laporan resmi institusi yang ditugaskan; tidak mencakup data mentah di luar penugasan. Aktivitas ekspor dicatat dalam audit trail.</bpmn:documentation>
+      <bpmn:incoming>Flow_Au15</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_AudLanjut" name="Lanjut Audit?">
+      <bpmn:incoming>Flow_Au11</bpmn:incoming>
+      <bpmn:incoming>Flow_Au16</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AudLoop</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AudLogout" name="Logout Auditor">
+      <bpmn:incoming>Flow_Au17</bpmn:incoming>
+      <bpmn:outgoing>Flow_Au18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Aud" name="Selesai">
+      <bpmn:incoming>Flow_Au18</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ============ SUPER ADMIN ============ -->
+    <bpmn:userTask id="Task_AdminLogin" name="Login Super Admin">
+      <bpmn:incoming>Flow_ToAdmin</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_AdminVal" name="Validasi Kredensial &amp; RBAC Admin">
+      <bpmn:incoming>Flow_Ad1</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_AdminMenu" name="Pilih Menu Admin">
+      <bpmn:incoming>Flow_Ad2</bpmn:incoming>
+      <bpmn:incoming>Flow_AdminLoop</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Ad4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Ad5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Ad6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AdA5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_A1_Verif" name="Verifikasi Auditor &amp; Institusi Asal">
+      <bpmn:documentation>Admin memverifikasi kredensial, mencatat institusi asal (home_institution_id) untuk deteksi self-audit, lalu mengaktifkan akun auditor. Penugasan audit per laporan dilakukan melalui menu Penugasan Audit.</bpmn:documentation>
+      <bpmn:incoming>Flow_Ad3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_A1_DB" name="Update Status &amp; Institusi Asal Auditor DB">
+      <bpmn:incoming>Flow_Ad7</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_A2_Inst" name="Kelola Master Institusi">
+      <bpmn:incoming>Flow_Ad4</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_A2_DB" name="Simpan / Update Institusi DB">
+      <bpmn:incoming>Flow_Ad8</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_A3_Check" name="Kelola Zona, Indikator &amp; Bobot">
+      <bpmn:incoming>Flow_Ad5</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_A3_DB" name="Update Master Checklist DB">
+      <bpmn:incoming>Flow_Ad9</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_A4_Mod" name="Moderasi Laporan Publik (Spam)">
+      <bpmn:incoming>Flow_Ad6</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_A4_DB" name="Arsipkan Laporan DB">
+      <bpmn:incoming>Flow_Ad10</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_A5_Assign" name="Pilih Laporan &amp; Lead Auditor">
+      <bpmn:documentation>Admin melihat antrean laporan urut upvote dan memilih lead auditor per laporan/audit. Penugasan dilakukan per laporan, bukan klaim mandiri auditor. Satu auditor dapat ditugaskan ke banyak institusi melalui banyak penugasan.</bpmn:documentation>
+      <bpmn:incoming>Flow_AdA5</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_A5_NeedMonitor" name="Self-audit?">
+      <bpmn:documentation>Self-audit terdeteksi jika institusi asal lead sama dengan institusi yang diaudit. Jika ya, monitor eksternal wajib dipilih sebelum penugasan disimpan.</bpmn:documentation>
+      <bpmn:incoming>Flow_Ad17</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Ad19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_A5_PickMonitor" name="Pilih Monitor Eksternal">
+      <bpmn:documentation>Wajib untuk self-audit. Monitor harus auditor aktif lain, tidak sama dengan lead, dan home_institution_id-nya berbeda dari institusi yang diaudit.</bpmn:documentation>
+      <bpmn:incoming>Flow_Ad18</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_A5_AssignMerge" name="Simpan Penugasan">
+      <bpmn:incoming>Flow_Ad19</bpmn:incoming>
+      <bpmn:incoming>Flow_Ad20</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_A5_Save" name="Validasi Penugasan &amp; Simpan DB">
+      <bpmn:documentation>Service memvalidasi aturan monitor (wajib dan eksternal untuk self-audit), lalu menyimpan lead_auditor_id, monitor_auditor_id, monitor_required, dan status penugasan laporan di DB.</bpmn:documentation>
+      <bpmn:incoming>Flow_Ad21</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_AdminLanjut" name="Lanjut Kelola?">
+      <bpmn:incoming>Flow_Ad11</bpmn:incoming>
+      <bpmn:incoming>Flow_Ad12</bpmn:incoming>
+      <bpmn:incoming>Flow_Ad13</bpmn:incoming>
+      <bpmn:incoming>Flow_Ad14</bpmn:incoming>
+      <bpmn:incoming>Flow_Ad22</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad15</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AdminLoop</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AdminLogout" name="Logout Super Admin">
+      <bpmn:incoming>Flow_Ad15</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ad16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Admin" name="Selesai">
+      <bpmn:incoming>Flow_Ad16</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ============ SEQUENCE FLOWS ============ -->
+    <bpmn:sequenceFlow id="Flow_G1" sourceRef="Start_BukaWeb" targetRef="GW_PilihPeran" />
+    <bpmn:sequenceFlow id="Flow_G2" name="Guest (Baca)" sourceRef="GW_PilihPeran" targetRef="Task_CariDirektori" />
+    <bpmn:sequenceFlow id="Flow_G3" sourceRef="Task_CariDirektori" targetRef="Task_TampilDetail" />
+    <bpmn:sequenceFlow id="Flow_G4" sourceRef="Task_TampilDetail" targetRef="GW_KlikInteraksi" />
+    <bpmn:sequenceFlow id="Flow_G5" name="Tidak" sourceRef="GW_KlikInteraksi" targetRef="End_Guest" />
+    <bpmn:sequenceFlow id="Flow_ToUser" name="Pengguna Umum" sourceRef="GW_PilihPeran" targetRef="GW_UserAkun" />
+    <bpmn:sequenceFlow id="Flow_ToAuditor" name="Auditor" sourceRef="GW_PilihPeran" targetRef="GW_AudAkun" />
+    <bpmn:sequenceFlow id="Flow_ToAdmin" name="Super Admin" sourceRef="GW_PilihPeran" targetRef="Task_AdminLogin" />
+    <bpmn:sequenceFlow id="Flow_AuthGate" name="Ya (Auth Gate: Wajib Login)" sourceRef="GW_KlikInteraksi" targetRef="GW_UserAkun" />
+
+    <bpmn:sequenceFlow id="Flow_U1" name="Sudah" sourceRef="GW_UserAkun" targetRef="Task_UserLogin" />
+    <bpmn:sequenceFlow id="Flow_U2" name="Belum" sourceRef="GW_UserAkun" targetRef="Task_UserReg" />
+    <bpmn:sequenceFlow id="Flow_U3" sourceRef="Task_UserLogin" targetRef="Task_UserVal" />
+    <bpmn:sequenceFlow id="Flow_U4" sourceRef="Task_UserReg" targetRef="Task_UserSave" />
+    <bpmn:sequenceFlow id="Flow_U5" sourceRef="Task_UserVal" targetRef="GW_UserFitur" />
+    <bpmn:sequenceFlow id="Flow_U6" sourceRef="Task_UserSave" targetRef="GW_UserFitur" />
+    <bpmn:sequenceFlow id="Flow_U7" sourceRef="GW_UserFitur" targetRef="Task_U1_Lapor" />
+    <bpmn:sequenceFlow id="Flow_U8" sourceRef="GW_UserFitur" targetRef="Task_U2_Upvote" />
+    <bpmn:sequenceFlow id="Flow_U9" sourceRef="GW_UserFitur" targetRef="Task_U3_Bookmark" />
+    <bpmn:sequenceFlow id="Flow_U10" sourceRef="GW_UserFitur" targetRef="Task_U4_Pantau" />
+    <bpmn:sequenceFlow id="Flow_U11" sourceRef="Task_U1_Lapor" targetRef="Task_U1_Simpan" />
+    <bpmn:sequenceFlow id="Flow_U12" sourceRef="Task_U2_Upvote" targetRef="Task_U2_Simpan" />
+    <bpmn:sequenceFlow id="Flow_U13" sourceRef="Task_U3_Bookmark" targetRef="Task_U3_Simpan" />
+    <bpmn:sequenceFlow id="Flow_U14" sourceRef="Task_U4_Pantau" targetRef="Task_U4_Tampil" />
+    <bpmn:sequenceFlow id="Flow_U15" sourceRef="Task_U1_Simpan" targetRef="GW_UserLanjut" />
+    <bpmn:sequenceFlow id="Flow_U16" sourceRef="Task_U2_Simpan" targetRef="GW_UserLanjut" />
+    <bpmn:sequenceFlow id="Flow_U17" sourceRef="Task_U3_Simpan" targetRef="GW_UserLanjut" />
+    <bpmn:sequenceFlow id="Flow_U18" sourceRef="Task_U4_Tampil" targetRef="GW_UserLanjut" />
+    <bpmn:sequenceFlow id="Flow_U19" name="Tidak" sourceRef="GW_UserLanjut" targetRef="Task_UserLogout" />
+    <bpmn:sequenceFlow id="Flow_U20" sourceRef="Task_UserLogout" targetRef="End_User" />
+    <bpmn:sequenceFlow id="Flow_UserLoop" name="Ya" sourceRef="GW_UserLanjut" targetRef="GW_UserFitur" />
+
+    <bpmn:sequenceFlow id="Flow_Au1" name="Sudah" sourceRef="GW_AudAkun" targetRef="Task_AudLogin" />
+    <bpmn:sequenceFlow id="Flow_Au2" name="Belum" sourceRef="GW_AudAkun" targetRef="Task_AudReg" />
+    <bpmn:sequenceFlow id="Flow_Au3" sourceRef="Task_AudLogin" targetRef="Task_AudVal" />
+    <bpmn:sequenceFlow id="Flow_Au4" sourceRef="Task_AudReg" targetRef="Task_AudPend" />
+    <bpmn:sequenceFlow id="Flow_Au5" sourceRef="Task_AudPend" targetRef="End_AudPend" />
+    <bpmn:sequenceFlow id="Flow_Au6" sourceRef="Task_AudVal" targetRef="GW_AudQueueMerge" />
+    <bpmn:sequenceFlow id="Flow_AuQueue" sourceRef="GW_AudQueueMerge" targetRef="Task_AudAntrean" />
+    <bpmn:sequenceFlow id="Flow_Au7" sourceRef="Task_AudAntrean" targetRef="Task_AudTinjau" />
+    <bpmn:sequenceFlow id="Flow_Au8" sourceRef="Task_AudTinjau" targetRef="GW_AudValid" />
+    <bpmn:sequenceFlow id="Flow_Au9" name="Tidak" sourceRef="GW_AudValid" targetRef="Task_AudTolak" />
+    <bpmn:sequenceFlow id="Flow_Au10" sourceRef="Task_AudTolak" targetRef="Task_AudTolakDB" />
+    <bpmn:sequenceFlow id="Flow_Au11" sourceRef="Task_AudTolakDB" targetRef="GW_AudLanjut" />
+    <bpmn:sequenceFlow id="Flow_Au12" name="Ya" sourceRef="GW_AudValid" targetRef="Task_AudStep12" />
+    <bpmn:sequenceFlow id="Flow_Au13" sourceRef="Task_AudStep12" targetRef="Task_AudStep34" />
+    <bpmn:sequenceFlow id="Flow_Au14" sourceRef="Task_AudStep34" targetRef="GW_AudNeedMonitor" />
+    <bpmn:sequenceFlow id="Flow_Au19" name="Ya (Wajib Monitor)" sourceRef="GW_AudNeedMonitor" targetRef="Task_MonitorTinjau" />
+    <bpmn:sequenceFlow id="Flow_Au20" name="Tidak (Lead Eksternal)" sourceRef="GW_AudNeedMonitor" targetRef="Task_AudKonfirmasi" />
+    <bpmn:sequenceFlow id="Flow_Au25" sourceRef="Task_AudKonfirmasi" targetRef="GW_AudScoreMerge" />
+    <bpmn:sequenceFlow id="Flow_Au21" sourceRef="Task_MonitorTinjau" targetRef="GW_MonitorSetuju" />
+    <bpmn:sequenceFlow id="Flow_Au22" name="Setuju" sourceRef="GW_MonitorSetuju" targetRef="GW_AudScoreMerge" />
+    <bpmn:sequenceFlow id="Flow_Au23" name="Tidak (Revisi)" sourceRef="GW_MonitorSetuju" targetRef="Task_AudStep12" />
+    <bpmn:sequenceFlow id="Flow_Au24" sourceRef="GW_AudScoreMerge" targetRef="Task_AudSkor" />
+    <bpmn:sequenceFlow id="Flow_Au15" sourceRef="Task_AudSkor" targetRef="Task_AudEkspor" />
+    <bpmn:sequenceFlow id="Flow_Au16" sourceRef="Task_AudEkspor" targetRef="GW_AudLanjut" />
+    <bpmn:sequenceFlow id="Flow_Au17" name="Tidak" sourceRef="GW_AudLanjut" targetRef="Task_AudLogout" />
+    <bpmn:sequenceFlow id="Flow_Au18" sourceRef="Task_AudLogout" targetRef="End_Aud" />
+    <bpmn:sequenceFlow id="Flow_AudLoop" name="Ya" sourceRef="GW_AudLanjut" targetRef="GW_AudQueueMerge" />
+
+    <bpmn:sequenceFlow id="Flow_Ad1" sourceRef="Task_AdminLogin" targetRef="Task_AdminVal" />
+    <bpmn:sequenceFlow id="Flow_Ad2" sourceRef="Task_AdminVal" targetRef="GW_AdminMenu" />
+    <bpmn:sequenceFlow id="Flow_Ad3" sourceRef="GW_AdminMenu" targetRef="Task_A1_Verif" />
+    <bpmn:sequenceFlow id="Flow_Ad4" sourceRef="GW_AdminMenu" targetRef="Task_A2_Inst" />
+    <bpmn:sequenceFlow id="Flow_Ad5" sourceRef="GW_AdminMenu" targetRef="Task_A3_Check" />
+    <bpmn:sequenceFlow id="Flow_Ad6" sourceRef="GW_AdminMenu" targetRef="Task_A4_Mod" />
+    <bpmn:sequenceFlow id="Flow_AdA5" sourceRef="GW_AdminMenu" targetRef="Task_A5_Assign" />
+    <bpmn:sequenceFlow id="Flow_Ad7" sourceRef="Task_A1_Verif" targetRef="Task_A1_DB" />
+    <bpmn:sequenceFlow id="Flow_Ad8" sourceRef="Task_A2_Inst" targetRef="Task_A2_DB" />
+    <bpmn:sequenceFlow id="Flow_Ad9" sourceRef="Task_A3_Check" targetRef="Task_A3_DB" />
+    <bpmn:sequenceFlow id="Flow_Ad10" sourceRef="Task_A4_Mod" targetRef="Task_A4_DB" />
+    <bpmn:sequenceFlow id="Flow_Ad11" sourceRef="Task_A1_DB" targetRef="GW_AdminLanjut" />
+    <bpmn:sequenceFlow id="Flow_Ad12" sourceRef="Task_A2_DB" targetRef="GW_AdminLanjut" />
+    <bpmn:sequenceFlow id="Flow_Ad13" sourceRef="Task_A3_DB" targetRef="GW_AdminLanjut" />
+    <bpmn:sequenceFlow id="Flow_Ad14" sourceRef="Task_A4_DB" targetRef="GW_AdminLanjut" />
+    <bpmn:sequenceFlow id="Flow_Ad17" sourceRef="Task_A5_Assign" targetRef="GW_A5_NeedMonitor" />
+    <bpmn:sequenceFlow id="Flow_Ad18" name="Ya" sourceRef="GW_A5_NeedMonitor" targetRef="Task_A5_PickMonitor" />
+    <bpmn:sequenceFlow id="Flow_Ad19" name="Tidak" sourceRef="GW_A5_NeedMonitor" targetRef="GW_A5_AssignMerge" />
+    <bpmn:sequenceFlow id="Flow_Ad20" sourceRef="Task_A5_PickMonitor" targetRef="GW_A5_AssignMerge" />
+    <bpmn:sequenceFlow id="Flow_Ad21" sourceRef="GW_A5_AssignMerge" targetRef="Task_A5_Save" />
+    <bpmn:sequenceFlow id="Flow_Ad22" sourceRef="Task_A5_Save" targetRef="GW_AdminLanjut" />
+    <bpmn:sequenceFlow id="Flow_Ad15" name="Tidak" sourceRef="GW_AdminLanjut" targetRef="Task_AdminLogout" />
+    <bpmn:sequenceFlow id="Flow_Ad16" sourceRef="Task_AdminLogout" targetRef="End_Admin" />
+    <bpmn:sequenceFlow id="Flow_AdminLoop" name="Ya" sourceRef="GW_AdminLanjut" targetRef="GW_AdminMenu" />
+  </bpmn:process>
+
+  <!-- ============ BPMN DIAGRAM LAYOUT (DI) ============ -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_EduTrax">
+    <bpmndi:BPMNPlane id="BPMNPlane_EduTrax" bpmnElement="Collaboration_EduTrax">
+
+      <!-- POOL & LANES -->
+      <bpmndi:BPMNShape id="Participant_EduTrax_di" bpmnElement="Participant_EduTrax" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2600" height="1560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2570" height="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Auditor_di" bpmnElement="Lane_Auditor" isHorizontal="true">
+        <dc:Bounds x="190" y="480" width="2570" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_User_di" bpmnElement="Lane_User" isHorizontal="true">
+        <dc:Bounds x="190" y="900" width="2570" height="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Guest_di" bpmnElement="Lane_Guest" isHorizontal="true">
+        <dc:Bounds x="190" y="1300" width="2570" height="340" />
+      </bpmndi:BPMNShape>
+
+      <!-- SHAPES: GUEST -->
+      <bpmndi:BPMNShape id="Start_BukaWeb_di" bpmnElement="Start_BukaWeb">
+        <dc:Bounds x="252" y="1452" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_PilihPeran_di" bpmnElement="GW_PilihPeran" isMarkerVisible="true">
+        <dc:Bounds x="345" y="1445" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CariDirektori_di" bpmnElement="Task_CariDirektori">
+        <dc:Bounds x="470" y="1430" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TampilDetail_di" bpmnElement="Task_TampilDetail">
+        <dc:Bounds x="650" y="1430" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_KlikInteraksi_di" bpmnElement="GW_KlikInteraksi" isMarkerVisible="true">
+        <dc:Bounds x="835" y="1445" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Guest_di" bpmnElement="End_Guest">
+        <dc:Bounds x="972" y="1452" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <!-- SHAPES: PENGGUNA TERDAFTAR -->
+      <bpmndi:BPMNShape id="GW_UserAkun_di" bpmnElement="GW_UserAkun" isMarkerVisible="true">
+        <dc:Bounds x="475" y="1075" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UserLogin_di" bpmnElement="Task_UserLogin">
+        <dc:Bounds x="590" y="970" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UserVal_di" bpmnElement="Task_UserVal">
+        <dc:Bounds x="760" y="970" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UserReg_di" bpmnElement="Task_UserReg">
+        <dc:Bounds x="590" y="1140" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UserSave_di" bpmnElement="Task_UserSave">
+        <dc:Bounds x="760" y="1140" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_UserFitur_di" bpmnElement="GW_UserFitur" isMarkerVisible="true">
+        <dc:Bounds x="955" y="1075" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U1_Lapor_di" bpmnElement="Task_U1_Lapor">
+        <dc:Bounds x="1080" y="915" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U1_Simpan_di" bpmnElement="Task_U1_Simpan">
+        <dc:Bounds x="1260" y="915" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U2_Upvote_di" bpmnElement="Task_U2_Upvote">
+        <dc:Bounds x="1080" y="1005" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U2_Simpan_di" bpmnElement="Task_U2_Simpan">
+        <dc:Bounds x="1260" y="1005" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U3_Bookmark_di" bpmnElement="Task_U3_Bookmark">
+        <dc:Bounds x="1080" y="1095" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U3_Simpan_di" bpmnElement="Task_U3_Simpan">
+        <dc:Bounds x="1260" y="1095" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U4_Pantau_di" bpmnElement="Task_U4_Pantau">
+        <dc:Bounds x="1080" y="1185" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_U4_Tampil_di" bpmnElement="Task_U4_Tampil">
+        <dc:Bounds x="1260" y="1185" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_UserLanjut_di" bpmnElement="GW_UserLanjut" isMarkerVisible="true">
+        <dc:Bounds x="1475" y="1075" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UserLogout_di" bpmnElement="Task_UserLogout">
+        <dc:Bounds x="1600" y="1060" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_User_di" bpmnElement="End_User">
+        <dc:Bounds x="1772" y="1082" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <!-- SHAPES: INSTITUTIONAL AUDITOR -->
+      <bpmndi:BPMNShape id="GW_AudAkun_di" bpmnElement="GW_AudAkun" isMarkerVisible="true">
+        <dc:Bounds x="475" y="655" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudLogin_di" bpmnElement="Task_AudLogin">
+        <dc:Bounds x="590" y="560" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudVal_di" bpmnElement="Task_AudVal">
+        <dc:Bounds x="760" y="560" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudReg_di" bpmnElement="Task_AudReg">
+        <dc:Bounds x="590" y="740" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudPend_di" bpmnElement="Task_AudPend">
+        <dc:Bounds x="760" y="740" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_AudPend_di" bpmnElement="End_AudPend">
+        <dc:Bounds x="952" y="762" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AudQueueMerge_di" bpmnElement="GW_AudQueueMerge" isMarkerVisible="true">
+        <dc:Bounds x="900" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudAntrean_di" bpmnElement="Task_AudAntrean">
+        <dc:Bounds x="970" y="560" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudTinjau_di" bpmnElement="Task_AudTinjau">
+        <dc:Bounds x="1120" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AudValid_di" bpmnElement="GW_AudValid" isMarkerVisible="true">
+        <dc:Bounds x="1295" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudTolak_di" bpmnElement="Task_AudTolak">
+        <dc:Bounds x="1255" y="720" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudTolakDB_di" bpmnElement="Task_AudTolakDB">
+        <dc:Bounds x="1450" y="720" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudStep12_di" bpmnElement="Task_AudStep12">
+        <dc:Bounds x="1400" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudStep34_di" bpmnElement="Task_AudStep34">
+        <dc:Bounds x="1580" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AudNeedMonitor_di" bpmnElement="GW_AudNeedMonitor" isMarkerVisible="true">
+        <dc:Bounds x="1740" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_MonitorTinjau_di" bpmnElement="Task_MonitorTinjau">
+        <dc:Bounds x="1830" y="720" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_MonitorSetuju_di" bpmnElement="GW_MonitorSetuju" isMarkerVisible="true">
+        <dc:Bounds x="2010" y="735" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudKonfirmasi_di" bpmnElement="Task_AudKonfirmasi">
+        <dc:Bounds x="1880" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AudScoreMerge_di" bpmnElement="GW_AudScoreMerge" isMarkerVisible="true">
+        <dc:Bounds x="2155" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudSkor_di" bpmnElement="Task_AudSkor">
+        <dc:Bounds x="2240" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudEkspor_di" bpmnElement="Task_AudEkspor">
+        <dc:Bounds x="2240" y="720" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AudLanjut_di" bpmnElement="GW_AudLanjut" isMarkerVisible="true">
+        <dc:Bounds x="2440" y="655" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AudLogout_di" bpmnElement="Task_AudLogout">
+        <dc:Bounds x="2500" y="640" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Aud_di" bpmnElement="End_Aud">
+        <dc:Bounds x="2632" y="662" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <!-- SHAPES: SUPER ADMIN -->
+      <bpmndi:BPMNShape id="Task_AdminLogin_di" bpmnElement="Task_AdminLogin">
+        <dc:Bounds x="470" y="240" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AdminVal_di" bpmnElement="Task_AdminVal">
+        <dc:Bounds x="650" y="240" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AdminMenu_di" bpmnElement="GW_AdminMenu" isMarkerVisible="true">
+        <dc:Bounds x="835" y="255" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A1_Verif_di" bpmnElement="Task_A1_Verif">
+        <dc:Bounds x="960" y="105" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A1_DB_di" bpmnElement="Task_A1_DB">
+        <dc:Bounds x="1150" y="105" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A2_Inst_di" bpmnElement="Task_A2_Inst">
+        <dc:Bounds x="960" y="170" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A2_DB_di" bpmnElement="Task_A2_DB">
+        <dc:Bounds x="1150" y="170" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A3_Check_di" bpmnElement="Task_A3_Check">
+        <dc:Bounds x="960" y="235" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A3_DB_di" bpmnElement="Task_A3_DB">
+        <dc:Bounds x="1150" y="235" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A4_Mod_di" bpmnElement="Task_A4_Mod">
+        <dc:Bounds x="960" y="300" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A4_DB_di" bpmnElement="Task_A4_DB">
+        <dc:Bounds x="1150" y="300" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A5_Assign_di" bpmnElement="Task_A5_Assign">
+        <dc:Bounds x="960" y="365" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_A5_NeedMonitor_di" bpmnElement="GW_A5_NeedMonitor" isMarkerVisible="true">
+        <dc:Bounds x="1140" y="370" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A5_PickMonitor_di" bpmnElement="Task_A5_PickMonitor">
+        <dc:Bounds x="1230" y="365" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_A5_AssignMerge_di" bpmnElement="GW_A5_AssignMerge" isMarkerVisible="true">
+        <dc:Bounds x="1410" y="370" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_A5_Save_di" bpmnElement="Task_A5_Save">
+        <dc:Bounds x="1490" y="365" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AdminLanjut_di" bpmnElement="GW_AdminLanjut" isMarkerVisible="true">
+        <dc:Bounds x="1375" y="255" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AdminLogout_di" bpmnElement="Task_AdminLogout">
+        <dc:Bounds x="1500" y="240" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Admin_di" bpmnElement="End_Admin">
+        <dc:Bounds x="1682" y="262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <!-- EDGES: GUEST & CROSS-LANE -->
+      <bpmndi:BPMNEdge id="Flow_G1_di" bpmnElement="Flow_G1">
+        <di:waypoint x="288" y="1470" />
+        <di:waypoint x="345" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_di" bpmnElement="Flow_G2">
+        <di:waypoint x="395" y="1470" />
+        <di:waypoint x="470" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_di" bpmnElement="Flow_G3">
+        <di:waypoint x="590" y="1470" />
+        <di:waypoint x="650" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_di" bpmnElement="Flow_G4">
+        <di:waypoint x="770" y="1470" />
+        <di:waypoint x="835" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G5_di" bpmnElement="Flow_G5">
+        <di:waypoint x="885" y="1470" />
+        <di:waypoint x="972" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToUser_di" bpmnElement="Flow_ToUser">
+        <di:waypoint x="370" y="1445" />
+        <di:waypoint x="370" y="1100" />
+        <di:waypoint x="475" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToAuditor_di" bpmnElement="Flow_ToAuditor">
+        <di:waypoint x="370" y="1445" />
+        <di:waypoint x="370" y="680" />
+        <di:waypoint x="475" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToAdmin_di" bpmnElement="Flow_ToAdmin">
+        <di:waypoint x="370" y="1445" />
+        <di:waypoint x="370" y="280" />
+        <di:waypoint x="470" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AuthGate_di" bpmnElement="Flow_AuthGate">
+        <di:waypoint x="860" y="1445" />
+        <di:waypoint x="860" y="1340" />
+        <di:waypoint x="500" y="1340" />
+        <di:waypoint x="500" y="1125" />
+      </bpmndi:BPMNEdge>
+
+      <!-- EDGES: PENGGUNA TERDAFTAR -->
+      <bpmndi:BPMNEdge id="Flow_U1_di" bpmnElement="Flow_U1">
+        <di:waypoint x="500" y="1075" />
+        <di:waypoint x="500" y="1010" />
+        <di:waypoint x="590" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U2_di" bpmnElement="Flow_U2">
+        <di:waypoint x="500" y="1125" />
+        <di:waypoint x="500" y="1180" />
+        <di:waypoint x="590" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U3_di" bpmnElement="Flow_U3">
+        <di:waypoint x="710" y="1010" />
+        <di:waypoint x="760" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U4_di" bpmnElement="Flow_U4">
+        <di:waypoint x="710" y="1180" />
+        <di:waypoint x="760" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U5_di" bpmnElement="Flow_U5">
+        <di:waypoint x="880" y="1010" />
+        <di:waypoint x="980" y="1010" />
+        <di:waypoint x="980" y="1075" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U6_di" bpmnElement="Flow_U6">
+        <di:waypoint x="880" y="1180" />
+        <di:waypoint x="980" y="1180" />
+        <di:waypoint x="980" y="1125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U7_di" bpmnElement="Flow_U7">
+        <di:waypoint x="1005" y="1100" />
+        <di:waypoint x="1040" y="1100" />
+        <di:waypoint x="1040" y="950" />
+        <di:waypoint x="1080" y="950" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U8_di" bpmnElement="Flow_U8">
+        <di:waypoint x="1005" y="1100" />
+        <di:waypoint x="1040" y="1100" />
+        <di:waypoint x="1040" y="1040" />
+        <di:waypoint x="1080" y="1040" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U9_di" bpmnElement="Flow_U9">
+        <di:waypoint x="1005" y="1100" />
+        <di:waypoint x="1040" y="1100" />
+        <di:waypoint x="1040" y="1130" />
+        <di:waypoint x="1080" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U10_di" bpmnElement="Flow_U10">
+        <di:waypoint x="1005" y="1100" />
+        <di:waypoint x="1040" y="1100" />
+        <di:waypoint x="1040" y="1220" />
+        <di:waypoint x="1080" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U11_di" bpmnElement="Flow_U11">
+        <di:waypoint x="1210" y="950" />
+        <di:waypoint x="1260" y="950" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U12_di" bpmnElement="Flow_U12">
+        <di:waypoint x="1210" y="1040" />
+        <di:waypoint x="1260" y="1040" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U13_di" bpmnElement="Flow_U13">
+        <di:waypoint x="1210" y="1130" />
+        <di:waypoint x="1260" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U14_di" bpmnElement="Flow_U14">
+        <di:waypoint x="1210" y="1220" />
+        <di:waypoint x="1260" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U15_di" bpmnElement="Flow_U15">
+        <di:waypoint x="1390" y="950" />
+        <di:waypoint x="1435" y="950" />
+        <di:waypoint x="1435" y="1100" />
+        <di:waypoint x="1475" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U16_di" bpmnElement="Flow_U16">
+        <di:waypoint x="1390" y="1040" />
+        <di:waypoint x="1435" y="1040" />
+        <di:waypoint x="1435" y="1100" />
+        <di:waypoint x="1475" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U17_di" bpmnElement="Flow_U17">
+        <di:waypoint x="1390" y="1130" />
+        <di:waypoint x="1435" y="1130" />
+        <di:waypoint x="1435" y="1100" />
+        <di:waypoint x="1475" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U18_di" bpmnElement="Flow_U18">
+        <di:waypoint x="1390" y="1220" />
+        <di:waypoint x="1435" y="1220" />
+        <di:waypoint x="1435" y="1100" />
+        <di:waypoint x="1475" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U19_di" bpmnElement="Flow_U19">
+        <di:waypoint x="1525" y="1100" />
+        <di:waypoint x="1600" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U20_di" bpmnElement="Flow_U20">
+        <di:waypoint x="1710" y="1100" />
+        <di:waypoint x="1772" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_UserLoop_di" bpmnElement="Flow_UserLoop">
+        <di:waypoint x="1500" y="1125" />
+        <di:waypoint x="1500" y="1280" />
+        <di:waypoint x="980" y="1280" />
+        <di:waypoint x="980" y="1125" />
+      </bpmndi:BPMNEdge>
+
+      <!-- EDGES: INSTITUTIONAL AUDITOR -->
+      <bpmndi:BPMNEdge id="Flow_Au1_di" bpmnElement="Flow_Au1">
+        <di:waypoint x="500" y="655" />
+        <di:waypoint x="500" y="600" />
+        <di:waypoint x="590" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au2_di" bpmnElement="Flow_Au2">
+        <di:waypoint x="500" y="705" />
+        <di:waypoint x="500" y="780" />
+        <di:waypoint x="590" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au3_di" bpmnElement="Flow_Au3">
+        <di:waypoint x="710" y="600" />
+        <di:waypoint x="760" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au4_di" bpmnElement="Flow_Au4">
+        <di:waypoint x="710" y="780" />
+        <di:waypoint x="760" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au5_di" bpmnElement="Flow_Au5">
+        <di:waypoint x="880" y="780" />
+        <di:waypoint x="952" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au6_di" bpmnElement="Flow_Au6">
+        <di:waypoint x="880" y="600" />
+        <di:waypoint x="900" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AuQueue_di" bpmnElement="Flow_AuQueue">
+        <di:waypoint x="950" y="600" />
+        <di:waypoint x="970" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au7_di" bpmnElement="Flow_Au7">
+        <di:waypoint x="1090" y="600" />
+        <di:waypoint x="1120" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au8_di" bpmnElement="Flow_Au8">
+        <di:waypoint x="1250" y="600" />
+        <di:waypoint x="1295" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au9_di" bpmnElement="Flow_Au9">
+        <di:waypoint x="1320" y="625" />
+        <di:waypoint x="1320" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au10_di" bpmnElement="Flow_Au10">
+        <di:waypoint x="1385" y="760" />
+        <di:waypoint x="1450" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au11_di" bpmnElement="Flow_Au11">
+        <di:waypoint x="1515" y="800" />
+        <di:waypoint x="1515" y="870" />
+        <di:waypoint x="2465" y="870" />
+        <di:waypoint x="2465" y="705" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au12_di" bpmnElement="Flow_Au12">
+        <di:waypoint x="1345" y="600" />
+        <di:waypoint x="1400" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au13_di" bpmnElement="Flow_Au13">
+        <di:waypoint x="1530" y="600" />
+        <di:waypoint x="1580" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au14_di" bpmnElement="Flow_Au14">
+        <di:waypoint x="1710" y="600" />
+        <di:waypoint x="1740" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au19_di" bpmnElement="Flow_Au19">
+        <di:waypoint x="1765" y="625" />
+        <di:waypoint x="1765" y="760" />
+        <di:waypoint x="1830" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au20_di" bpmnElement="Flow_Au20">
+        <di:waypoint x="1790" y="600" />
+        <di:waypoint x="1880" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au25_di" bpmnElement="Flow_Au25">
+        <di:waypoint x="2010" y="600" />
+        <di:waypoint x="2155" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au21_di" bpmnElement="Flow_Au21">
+        <di:waypoint x="1980" y="760" />
+        <di:waypoint x="2010" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au22_di" bpmnElement="Flow_Au22">
+        <di:waypoint x="2035" y="735" />
+        <di:waypoint x="2035" y="690" />
+        <di:waypoint x="2180" y="690" />
+        <di:waypoint x="2180" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au23_di" bpmnElement="Flow_Au23">
+        <di:waypoint x="2035" y="785" />
+        <di:waypoint x="2035" y="835" />
+        <di:waypoint x="1415" y="835" />
+        <di:waypoint x="1415" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au24_di" bpmnElement="Flow_Au24">
+        <di:waypoint x="2205" y="600" />
+        <di:waypoint x="2240" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au15_di" bpmnElement="Flow_Au15">
+        <di:waypoint x="2270" y="640" />
+        <di:waypoint x="2270" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au16_di" bpmnElement="Flow_Au16">
+        <di:waypoint x="2370" y="760" />
+        <di:waypoint x="2410" y="760" />
+        <di:waypoint x="2410" y="680" />
+        <di:waypoint x="2440" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au17_di" bpmnElement="Flow_Au17">
+        <di:waypoint x="2490" y="680" />
+        <di:waypoint x="2500" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Au18_di" bpmnElement="Flow_Au18">
+        <di:waypoint x="2610" y="680" />
+        <di:waypoint x="2632" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AudLoop_di" bpmnElement="Flow_AudLoop">
+        <di:waypoint x="2465" y="655" />
+        <di:waypoint x="2465" y="510" />
+        <di:waypoint x="925" y="510" />
+        <di:waypoint x="925" y="575" />
+      </bpmndi:BPMNEdge>
+
+      <!-- EDGES: SUPER ADMIN -->
+      <bpmndi:BPMNEdge id="Flow_Ad1_di" bpmnElement="Flow_Ad1">
+        <di:waypoint x="590" y="280" />
+        <di:waypoint x="650" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad2_di" bpmnElement="Flow_Ad2">
+        <di:waypoint x="770" y="280" />
+        <di:waypoint x="835" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad3_di" bpmnElement="Flow_Ad3">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="930" y="280" />
+        <di:waypoint x="930" y="135" />
+        <di:waypoint x="960" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad4_di" bpmnElement="Flow_Ad4">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="930" y="280" />
+        <di:waypoint x="930" y="200" />
+        <di:waypoint x="960" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad5_di" bpmnElement="Flow_Ad5">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="930" y="280" />
+        <di:waypoint x="930" y="265" />
+        <di:waypoint x="960" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad6_di" bpmnElement="Flow_Ad6">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="930" y="280" />
+        <di:waypoint x="930" y="330" />
+        <di:waypoint x="960" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AdA5_di" bpmnElement="Flow_AdA5">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="930" y="280" />
+        <di:waypoint x="930" y="395" />
+        <di:waypoint x="960" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad7_di" bpmnElement="Flow_Ad7">
+        <di:waypoint x="1105" y="135" />
+        <di:waypoint x="1150" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad8_di" bpmnElement="Flow_Ad8">
+        <di:waypoint x="1105" y="200" />
+        <di:waypoint x="1150" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad9_di" bpmnElement="Flow_Ad9">
+        <di:waypoint x="1105" y="265" />
+        <di:waypoint x="1150" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad10_di" bpmnElement="Flow_Ad10">
+        <di:waypoint x="1105" y="330" />
+        <di:waypoint x="1150" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad11_di" bpmnElement="Flow_Ad11">
+        <di:waypoint x="1295" y="135" />
+        <di:waypoint x="1340" y="135" />
+        <di:waypoint x="1340" y="280" />
+        <di:waypoint x="1375" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad12_di" bpmnElement="Flow_Ad12">
+        <di:waypoint x="1295" y="200" />
+        <di:waypoint x="1340" y="200" />
+        <di:waypoint x="1340" y="280" />
+        <di:waypoint x="1375" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad13_di" bpmnElement="Flow_Ad13">
+        <di:waypoint x="1295" y="265" />
+        <di:waypoint x="1340" y="265" />
+        <di:waypoint x="1340" y="280" />
+        <di:waypoint x="1375" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad14_di" bpmnElement="Flow_Ad14">
+        <di:waypoint x="1295" y="330" />
+        <di:waypoint x="1340" y="330" />
+        <di:waypoint x="1340" y="280" />
+        <di:waypoint x="1375" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad17_di" bpmnElement="Flow_Ad17">
+        <di:waypoint x="1105" y="395" />
+        <di:waypoint x="1140" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad18_di" bpmnElement="Flow_Ad18">
+        <di:waypoint x="1190" y="395" />
+        <di:waypoint x="1230" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad19_di" bpmnElement="Flow_Ad19">
+        <di:waypoint x="1165" y="420" />
+        <di:waypoint x="1165" y="445" />
+        <di:waypoint x="1435" y="445" />
+        <di:waypoint x="1435" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad20_di" bpmnElement="Flow_Ad20">
+        <di:waypoint x="1380" y="395" />
+        <di:waypoint x="1410" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad21_di" bpmnElement="Flow_Ad21">
+        <di:waypoint x="1460" y="395" />
+        <di:waypoint x="1490" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad22_di" bpmnElement="Flow_Ad22">
+        <di:waypoint x="1562" y="365" />
+        <di:waypoint x="1562" y="340" />
+        <di:waypoint x="1400" y="340" />
+        <di:waypoint x="1400" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad15_di" bpmnElement="Flow_Ad15">
+        <di:waypoint x="1425" y="280" />
+        <di:waypoint x="1500" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ad16_di" bpmnElement="Flow_Ad16">
+        <di:waypoint x="1620" y="280" />
+        <di:waypoint x="1682" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AdminLoop_di" bpmnElement="Flow_AdminLoop">
+        <di:waypoint x="1400" y="255" />
+        <di:waypoint x="1400" y="90" />
+        <di:waypoint x="860" y="90" />
+        <di:waypoint x="860" y="255" />
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
