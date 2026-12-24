@@ -144,7 +144,7 @@ export default function Home() {
                 type="search"
                 value={inputValue}
                 onChange={(event) => setInputValue(event.target.value)}
-                className="min-h-14 w-full rounded-lg border-0 bg-surface px-[18px] text-[18px] text-text placeholder:text-muted"
+                className="min-h-14 w-full rounded-lg border-0 bg-surface px-[18px] text-[1.125rem] text-text placeholder:text-muted"
                 placeholder="Nama atau lokasi"
                 autoComplete="off"
               />
@@ -324,7 +324,7 @@ export default function Home() {
                           >
                             {institution.latestScore !== null ? (
                               <span
-                                className="min-w-[92px] flex-none text-[60px] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
+                                className="min-w-[92px] flex-none text-[3.75rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
                                 aria-label={`Skor ${formatScoreValue(institution.latestScore)} dari 100`}
                               >
                                 {formatScoreValue(institution.latestScore)}
@@ -345,7 +345,7 @@ export default function Home() {
                                   {institution.name}
                                 </Link>
                               </h3>
-                              <p className="mt-1 text-[15px] break-words text-muted">
+                              <p className="mt-1 text-[0.9375rem] break-words text-muted">
                                 {institution.address}, {institution.city}
                               </p>
                             </div>
@@ -357,7 +357,7 @@ export default function Home() {
                                     score={institution.latestScore}
                                     height={26}
                                   />
-                                  <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[15px]">
+                                  <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[0.9375rem]">
                                     <strong>{category.label}</strong>
                                     <span className="text-muted">
                                       {publishedDate

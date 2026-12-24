@@ -126,23 +126,23 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
             <MetallicPaint variant="short" />
             <div className="flex flex-wrap items-center gap-x-12 gap-y-6">
               <div className="flex min-w-0 flex-[1_1_340px] items-center gap-6">
-                <span className="text-[92px] leading-[0.85] font-extrabold tracking-[-0.05em] text-score tabular-nums">
+                <span className="text-[5.75rem] leading-[0.85] font-extrabold tracking-[-0.05em] text-score tabular-nums">
                   {queue.length}
                 </span>
-                <p className="max-w-[16ch] text-[20px] leading-[1.35] font-bold text-on-paint">
+                <p className="max-w-[16ch] text-[1.25rem] leading-[1.35] font-bold text-on-paint">
                   laporan belum punya auditor
                 </p>
               </div>
-              <dl className="grid min-w-0 flex-[1_1_320px] grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-[16px] text-on-paint">
-                <dt className="text-right text-[20px] leading-tight font-extrabold tabular-nums">
+              <dl className="grid min-w-0 flex-[1_1_320px] grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-[1rem] text-on-paint">
+                <dt className="text-right text-[1.25rem] leading-tight font-extrabold tabular-nums">
                   {pendingAuditors.length}
                 </dt>
                 <dd>auditor menunggu verifikasi</dd>
-                <dt className="text-right text-[20px] leading-tight font-extrabold tabular-nums">
+                <dt className="text-right text-[1.25rem] leading-tight font-extrabold tabular-nums">
                   {waitingMonitor}
                 </dt>
                 <dd>audit menunggu keputusan monitor</dd>
-                <dt className="text-right text-[20px] leading-tight font-extrabold tabular-nums">
+                <dt className="text-right text-[1.25rem] leading-tight font-extrabold tabular-nums">
                   {needsRevision}
                 </dt>
                 <dd>audit sedang direvisi</dd>
@@ -153,7 +153,7 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
           <section aria-labelledby="antrean-penugasan" className="mt-10">
             <h2
               id="antrean-penugasan"
-              className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+              className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
             >
               Antrean penugasan
             </h2>
@@ -172,7 +172,7 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
               </div>
             ) : (
               <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface">
-                <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left text-[15px]">
+                <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left text-[0.9375rem]">
                   <thead>
                     <tr>
                       <th
@@ -244,7 +244,7 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
           <section aria-labelledby="status-laporan" className="mt-10">
             <h2
               id="status-laporan"
-              className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+              className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
             >
               {totalReports} laporan menurut status
             </h2>

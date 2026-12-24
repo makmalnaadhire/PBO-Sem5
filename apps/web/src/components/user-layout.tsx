@@ -59,7 +59,7 @@ export function UserLayout({
               key={item.section}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] font-semibold no-underline motion-full:transition-[color,background-color,border-color] ${
+              className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-semibold no-underline motion-full:transition-[color,background-color,border-color] ${
                 isActive
                   ? "bg-surface text-primary shadow-[inset_0_-3px_0_var(--primary)]"
                   : "text-muted hover:text-text"

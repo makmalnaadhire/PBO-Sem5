@@ -677,7 +677,7 @@ function StageForm({
                         updateValue(item.indicatorId, event.target.value)
                       }
                       onBlur={() => validateValueOnBlur(item.indicatorId)}
-                      className="input-control min-h-[72px] text-[32px] font-extrabold tabular-nums"
+                      className="input-control min-h-[72px] text-[2rem] font-extrabold tabular-nums"
                       placeholder="0"
                     />
                   </Field>
@@ -1961,7 +1961,7 @@ function AuditorTaskDetailContent({
                       <div className="min-w-0">
                         <h2
                           id="active-stage-title"
-                          className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+                          className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
                         >
                           Tahap {activeStage.stage}
                         </h2>
@@ -2026,7 +2026,7 @@ function AuditorTaskDetailContent({
                 aria-label="Skor dan bukti laporan"
                 className="min-w-0 flex-[1_1_320px]"
               >
-                <h2 className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]">
+                <h2 className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]">
                   {task.scoreSnapshot ? "Skor terbit" : "Skor sementara"}
                 </h2>
                 <p className="mt-3 text-[clamp(3.5rem,8vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.05em] tabular-nums">
@@ -2125,7 +2125,7 @@ function AuditorTaskDetailContent({
                   </p>
                 )}
 
-                <h2 className="mt-9 text-[22px] leading-tight font-extrabold tracking-[-0.02em]">
+                <h2 className="mt-9 text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]">
                   Bukti laporan
                 </h2>
                 {task.report.media.length === 0 ? (

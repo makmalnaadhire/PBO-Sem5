@@ -38,7 +38,7 @@ export function ModalDialog({
   initialFocusRef,
   initialFocusSelector,
   dismissible = true,
-  panelClassName = "surface-panel w-full max-w-sm p-5 text-text",
+  panelClassName = "surface-panel max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto p-5 text-text",
   children,
 }: ModalDialogProps) {
   const overlayRef = useRef<HTMLDivElement>(null);

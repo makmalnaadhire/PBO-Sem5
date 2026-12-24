@@ -3,6 +3,7 @@ export type EffectiveMotion = "full" | "reduced";
 
 export const MOTION_STORAGE_KEY = "edutrax-motion";
 export const MOTION_CHANGE_EVENT = "edutrax-motion-change";
+export const DEFAULT_MOTION_PREFERENCE: MotionPreference = "system";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function isMotionPreference(value: string | null): value is MotionPreference {
@@ -12,9 +13,9 @@ function isMotionPreference(value: string | null): value is MotionPreference {
 export function readStoredMotionPreference(): MotionPreference {
   try {
     const stored = window.localStorage.getItem(MOTION_STORAGE_KEY);
-    return isMotionPreference(stored) ? stored : "system";
+    return isMotionPreference(stored) ? stored : DEFAULT_MOTION_PREFERENCE;
   } catch {
-    return "system";
+    return DEFAULT_MOTION_PREFERENCE;
   }
 }
 
@@ -80,6 +81,10 @@ export function currentEffectiveMotion(): EffectiveMotion {
     readStoredMotionPreference(),
     prefersReducedMotion(),
   );
+}
+
+export function resetMotionPreference(): void {
+  setMotionPreference(DEFAULT_MOTION_PREFERENCE);
 }
 
 export function subscribeMotion(listener: () => void): () => void {

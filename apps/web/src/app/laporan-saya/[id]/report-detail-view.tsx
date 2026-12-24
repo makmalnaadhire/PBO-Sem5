@@ -213,7 +213,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
         <section aria-labelledby="riwayat-status" className="mt-9">
           <h2
             id="riwayat-status"
-            className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
           >
             Perjalanan laporan
           </h2>
@@ -290,7 +290,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
         <section aria-labelledby="bukti-foto" className="mt-10">
           <h2
             id="bukti-foto"
-            className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
           >
             Foto Anda
           </h2>
@@ -335,7 +335,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
         <section aria-labelledby="ringkasan-laporan" className="mt-10">
           <h2
             id="ringkasan-laporan"
-            className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]"
+            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
           >
             Detail laporan
           </h2>

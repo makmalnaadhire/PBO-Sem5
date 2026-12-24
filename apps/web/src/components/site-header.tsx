@@ -12,7 +12,6 @@ import { useCurrentUser } from "@/lib/use-current-user";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { MetallicPaint } from "./MetallicPaint";
-import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
   minimal?: boolean;
@@ -42,7 +41,7 @@ export function SiteHeader({
         }
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-3 sm:px-6">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
@@ -50,18 +49,9 @@ export function SiteHeader({
           <BrandMark />
           <span>EduTrax</span>
         </Link>
-        <button
-          type="button"
-          className="on-paint-control md:hidden"
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          {menuOpen ? "Tutup menu" : "Menu"}
-        </button>
         <div
           id={menuId}
-          className={`${menuOpen ? "flex" : "hidden"} w-full min-w-0 flex-col items-stretch gap-3 md:flex md:w-auto md:flex-row md:items-center md:gap-x-3`}
+          className={`${menuOpen ? "flex" : "hidden"} order-3 w-full min-w-0 flex-col items-stretch gap-3 md:order-2 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-x-5`}
         >
           <nav
             aria-label="Navigasi utama"
@@ -76,7 +66,7 @@ export function SiteHeader({
             </Link>
             {session.status === "loading" && (
               <span
-                className="inline-flex min-h-11 items-center text-[15px] text-on-paint-muted"
+                className="inline-flex min-h-11 items-center text-[0.9375rem] text-on-paint-muted"
                 role="status"
               >
                 Memeriksa sesi...
@@ -102,10 +92,18 @@ export function SiteHeader({
               </Link>
             )}
           </nav>
-          <div className="flex flex-wrap items-center gap-2 md:justify-end">
-            <ThemeToggle />
-            <AccessibilityMenu />
-          </div>
+        </div>
+        <div className="order-2 flex shrink-0 items-center gap-2 md:order-3">
+          <button
+            type="button"
+            className="on-paint-control md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={() => setMenuOpen((current) => !current)}
+          >
+            {menuOpen ? "Tutup menu" : "Menu"}
+          </button>
+          <AccessibilityMenu />
         </div>
       </div>
     </header>

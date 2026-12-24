@@ -1,6 +1,7 @@
 /* EduTrax: hijau metalik. Impor di globals.css setelah @import "tailwindcss". */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #F4F6F2;
   --surface: #FFFFFF;
   --line: #D6DED0;
@@ -43,6 +44,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0F150D;
   --surface: #192217;
   --line: #2D3A28;

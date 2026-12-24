@@ -20,17 +20,32 @@ export const metadata: Metadata = {
 };
 
 const bootstrapScript = `(() => {
+  const root = document.documentElement;
+  let themePreference = "system";
   try {
     const stored = localStorage.getItem("edutrax-theme");
-    const theme = stored === "dark" || stored === "light"
-      ? stored
-      : window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    document.documentElement.dataset.theme = theme;
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      themePreference = stored;
+    }
   } catch {
-    document.documentElement.dataset.theme = "light";
+    themePreference = "system";
   }
+  let prefersDark = false;
+  try {
+    prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    prefersDark = false;
+  }
+  const theme =
+    themePreference === "system"
+      ? prefersDark
+        ? "dark"
+        : "light"
+      : themePreference;
+  root.dataset.theme = theme;
+  root.dataset.themePreference = themePreference;
+  root.style.colorScheme = theme;
+
   let motionPreference = "system";
   try {
     const storedMotion = localStorage.getItem("edutrax-motion");
@@ -52,13 +67,49 @@ const bootstrapScript = `(() => {
   } catch {
     prefersReduced = false;
   }
-  document.documentElement.dataset.motion =
+  root.dataset.motion =
     motionPreference === "system"
       ? prefersReduced
         ? "reduced"
         : "full"
       : motionPreference;
-  document.documentElement.dataset.motionPreference = motionPreference;
+  root.dataset.motionPreference = motionPreference;
+
+  let textSize = "normal";
+  try {
+    const storedSize = localStorage.getItem("edutrax-text-size");
+    if (
+      storedSize === "normal" ||
+      storedSize === "large" ||
+      storedSize === "xlarge"
+    ) {
+      textSize = storedSize;
+    }
+  } catch {
+    textSize = "normal";
+  }
+  root.style.fontSize =
+    textSize === "large" ? "115%" : textSize === "xlarge" ? "130%" : "100%";
+  root.dataset.textSize = textSize;
+
+  let textSpacing = "normal";
+  try {
+    const storedSpacing = localStorage.getItem("edutrax-text-spacing");
+    if (storedSpacing === "normal" || storedSpacing === "loose") {
+      textSpacing = storedSpacing;
+    }
+  } catch {
+    textSpacing = "normal";
+  }
+  root.dataset.textSpacing = textSpacing;
+
+  let underlineLinks = false;
+  try {
+    underlineLinks = localStorage.getItem("edutrax-underline-links") === "on";
+  } catch {
+    underlineLinks = false;
+  }
+  root.dataset.underlineLinks = underlineLinks ? "on" : "off";
 })();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

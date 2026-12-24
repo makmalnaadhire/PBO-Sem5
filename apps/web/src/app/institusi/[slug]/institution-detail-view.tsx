@@ -264,7 +264,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
               <h1 className="max-w-[24ch] text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] break-words text-balance text-on-paint">
                 {institution.name}
               </h1>
-              <p className="mt-3.5 text-[17px] break-words text-on-paint-muted">
+              <p className="mt-3.5 text-[1.0625rem] break-words text-on-paint-muted">
                 {institution.address}, {institution.city}
               </p>
 
@@ -315,23 +315,23 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="flex flex-none flex-col items-start sm:items-end">
+            <div className="flex max-w-full min-w-0 flex-none flex-col items-start sm:items-end">
               {latestScore && category ? (
                 <>
                   <div className="flex items-baseline gap-5">
-                    <span className="text-[clamp(6.5rem,13vw,10.5rem)] leading-[0.82] font-extrabold tracking-[-0.06em] tabular-nums text-on-paint">
+                    <span className="score-odometer-frame text-[clamp(6.5rem,13vw,10.5rem)] leading-[0.82] font-extrabold tracking-[-0.06em] tabular-nums text-on-paint">
                       <span className="sr-only">Skor total </span>
                       <ScoreOdometer score={latestScore.totalScore} />
                     </span>
-                    <span className="text-[26px] font-semibold text-on-paint-muted">
+                    <span className="text-[1.625rem] font-semibold text-on-paint-muted">
                       / 100
                     </span>
                   </div>
-                  <p className="mt-6 text-[22px] font-bold text-on-paint">
+                  <p className="mt-6 text-[1.375rem] font-bold text-on-paint">
                     Aksesibilitas {category.label.toLowerCase()}
                   </p>
                   {latestScore.capReason && (
-                    <p className="mt-2 max-w-[min(36ch,calc(100vw-2.5rem))] text-[15px] leading-6 font-semibold break-words text-on-paint-muted sm:text-right">
+                    <p className="mt-2 max-w-[min(36ch,calc(100vw-2.5rem))] text-[0.9375rem] leading-6 font-semibold break-words text-on-paint-muted sm:text-right">
                       {latestScore.capReason}
                     </p>
                   )}
@@ -342,7 +342,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                     aria-hidden="true"
                     className="h-[112px] w-[180px] rounded-lg border-2 border-dashed border-on-paint"
                   />
-                  <p className="mt-4 text-[22px] font-bold text-on-paint">
+                  <p className="mt-4 text-[1.375rem] font-bold text-on-paint">
                     Belum diaudit
                   </p>
                 </>
@@ -426,7 +426,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
             >
               <h2
                 id="rincian-zona"
-                className="text-[26px] leading-tight font-extrabold tracking-[-0.02em]"
+                className="text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]"
               >
                 Rincian per zona
               </h2>
@@ -462,14 +462,14 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
                               <h3
                                 id={`skor-zona-${zoneIndex}`}
-                                className="text-[18px] font-bold break-words"
+                                className="text-[1.125rem] font-bold break-words"
                               >
                                 {zone.zoneName}
                               </h3>
-                              <span className="text-[28px] leading-none font-extrabold tabular-nums">
+                              <span className="text-[1.75rem] leading-none font-extrabold tabular-nums">
                                 {zoneScore}
                               </span>
-                              <p className="col-span-2 text-[15px] text-muted">
+                              <p className="col-span-2 text-[0.9375rem] text-muted">
                                 Skor zona {zoneScore} dari 100
                               </p>
                             </div>
@@ -534,7 +534,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
             >
               <h2
                 id="laporan-warga"
-                className="text-[26px] leading-tight font-extrabold tracking-[-0.02em]"
+                className="text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]"
               >
                 Laporan warga
               </h2>
@@ -578,17 +578,17 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                         <StatusBadge status={report.status} />
                         <h3
                           id={`laporan-${report.id}-deskripsi`}
-                          className="mt-3 text-[17px] leading-snug font-bold break-words"
+                          className="mt-3 text-[1.0625rem] leading-snug font-bold break-words"
                         >
                           {report.description}
                         </h3>
-                        <p className="mt-1.5 text-[15px] break-words text-muted">
+                        <p className="mt-1.5 text-[0.9375rem] break-words text-muted">
                           {locationLabel}
                           {createdDate
                             ? ` · ${createdDate}`
                             : " · Tanggal laporan tidak tersedia"}
                         </p>
-                        <p className="mt-1 text-[15px] text-muted tabular-nums">
+                        <p className="mt-1 text-[0.9375rem] text-muted tabular-nums">
                           {report.upvoteCount} dukungan
                         </p>
 

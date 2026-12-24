@@ -4,7 +4,6 @@ import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { LogoutButton } from "./logout-button";
 import { MetallicPaint } from "./MetallicPaint";
-import { ThemeToggle } from "./theme-toggle";
 
 type AdminSection =
   | "ringkasan"
@@ -58,14 +57,15 @@ export function AdminLayout({
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:self-start md:overflow-y-auto">
         <MetallicPaint variant="short" />
-        <div className="px-3.5">
+        <div className="flex items-center justify-between gap-2 px-3.5">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
+            className="inline-flex min-h-11 min-w-0 items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
           >
             <BrandMark />
             <span>EduTrax</span>
           </Link>
+          <AccessibilityMenu />
         </div>
         <nav
           aria-label="Menu admin"
@@ -88,8 +88,6 @@ export function AdminLayout({
           })}
         </nav>
         <div className="mt-6 space-y-3 px-3.5">
-          <ThemeToggle />
-          <AccessibilityMenu />
           <LogoutButton onPaint fullWidth />
           <p className="break-all text-xs leading-5 text-on-paint-muted">
             {email}

@@ -29,6 +29,7 @@ export function ScoreTape({
   const value = Math.min(100, Math.max(0, score));
   return (
     <div
+      className="score-tape"
       role="img"
       aria-label={`Skor ${value.toLocaleString("id-ID")} dari 100`}
       style={{

@@ -6,7 +6,6 @@ import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { LogoutButton } from "./logout-button";
 import { MetallicPaint } from "./MetallicPaint";
-import { ThemeToggle } from "./theme-toggle";
 
 export type AuditorSection =
   | "ringkasan"
@@ -72,18 +71,9 @@ export function AuditorLayout({
               <BrandMark />
               <span>EduTrax</span>
             </Link>
-            <button
-              type="button"
-              className="on-paint-control md:hidden"
-              aria-expanded={menuOpen}
-              aria-controls={menuId}
-              onClick={() => setMenuOpen((current) => !current)}
-            >
-              {menuOpen ? "Tutup menu" : "Menu"}
-            </button>
             <div
               id={menuId}
-              className={`${menuOpen ? "flex" : "hidden"} w-full min-w-0 flex-col gap-3 md:flex md:w-auto md:flex-row md:items-center md:gap-x-5`}
+              className={`${menuOpen ? "flex" : "hidden"} order-3 w-full min-w-0 flex-col gap-3 md:order-2 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-x-5`}
             >
               <nav
                 aria-label="Navigasi auditor"
@@ -107,14 +97,24 @@ export function AuditorLayout({
                 <span className="hidden max-w-[16rem] truncate text-xs text-on-paint-muted lg:inline">
                   {email}
                 </span>
-                <ThemeToggle />
-                <AccessibilityMenu />
                 <LogoutButton
                   onPaint
                   beforeLogout={beforeLogout}
                   onLogoutError={onLogoutError}
                 />
               </div>
+            </div>
+            <div className="order-2 flex shrink-0 items-center gap-2 md:order-3">
+              <button
+                type="button"
+                className="on-paint-control md:hidden"
+                aria-expanded={menuOpen}
+                aria-controls={menuId}
+                onClick={() => setMenuOpen((current) => !current)}
+              >
+                {menuOpen ? "Tutup menu" : "Menu"}
+              </button>
+              <AccessibilityMenu />
             </div>
           </div>
         </header>

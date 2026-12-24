@@ -29,6 +29,7 @@
   }
 
   html {
+    font-size: 100%;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: auto;
     scroll-padding-top: 5.5rem;
@@ -174,6 +175,15 @@
     opacity: 1;
   }
 
+  .on-paint-control.accessibility-trigger,
+  .btn-secondary.accessibility-trigger {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    flex: none;
+  }
+
   .on-paint-link {
     display: inline-flex;
     align-items: center;
@@ -244,7 +254,7 @@
     display: none;
   }
 
-  .paint-surface--sidebar .on-paint-control {
+  .paint-surface--sidebar .on-paint-control:not(.accessibility-trigger) {
     width: 100%;
   }
 
@@ -470,18 +480,6 @@
     }
   }
 
-  .theme-label-dark {
-    display: none;
-  }
-
-  html[data-theme="dark"] .theme-label-light {
-    display: none;
-  }
-
-  html[data-theme="dark"] .theme-label-dark {
-    display: inline;
-  }
-
   .link-inline {
     display: inline-flex;
     align-items: center;
@@ -635,6 +633,55 @@
     border-color: currentColor;
     background: var(--surface);
     color: var(--status-rejected-fg);
+  }
+
+  html[data-text-spacing="loose"] body {
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    word-spacing: 0.16em;
+  }
+
+  html[data-text-spacing="loose"]
+    body
+    *:not(.score-odometer):not(.score-odometer *):not(.score-odometer-frame):not(.score-odometer-frame *):not(.score-tape):not(.score-tape *) {
+    line-height: 1.5 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+  }
+
+  html[data-text-spacing="loose"] .score-odometer-frame,
+  html[data-text-spacing="loose"] .score-odometer-frame *,
+  html[data-text-spacing="loose"] .score-tape,
+  html[data-text-spacing="loose"] .score-tape * {
+    word-spacing: normal;
+  }
+
+  html[data-text-spacing="loose"] .score-odometer {
+    letter-spacing: -0.06em;
+    line-height: 0.82;
+    word-spacing: normal;
+  }
+
+  html[data-text-spacing="loose"] .score-tape,
+  html[data-text-spacing="loose"] .score-tape * {
+    letter-spacing: normal;
+    line-height: normal;
+    word-spacing: normal;
+  }
+
+  html[data-text-spacing="loose"] p + p {
+    margin-top: 2em !important;
+  }
+
+  html[data-underline-links="on"] a[href]:not([class*="btn-"]) {
+    text-decoration-line: underline !important;
+    text-decoration-color: currentColor !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  html[data-underline-links="on"] .on-paint-link[aria-current="page"] {
+    text-decoration-color: var(--score) !important;
   }
 }
 
