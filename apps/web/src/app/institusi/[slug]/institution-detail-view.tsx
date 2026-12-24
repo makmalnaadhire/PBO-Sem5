@@ -330,6 +330,11 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                   <p className="mt-6 text-[22px] font-bold text-on-paint">
                     Aksesibilitas {category.label.toLowerCase()}
                   </p>
+                  {latestScore.capReason && (
+                    <p className="mt-2 max-w-[min(36ch,calc(100vw-2.5rem))] text-[15px] leading-6 font-semibold break-words text-on-paint-muted sm:text-right">
+                      {latestScore.capReason}
+                    </p>
+                  )}
                 </>
               ) : (
                 <>
@@ -433,11 +438,6 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                       : "Tanggal terbit tidak tersedia"}
                     {" · "}Versi template {latestScore.templateVersionNumber}
                   </p>
-                  {latestScore.capReason && (
-                    <p className="mt-3 max-w-prose text-sm leading-6 font-semibold">
-                      {latestScore.capReason}
-                    </p>
-                  )}
                   {latestScore.zones.length === 0 ? (
                     <div className="surface-panel mt-6 p-5">
                       <p className="font-semibold">

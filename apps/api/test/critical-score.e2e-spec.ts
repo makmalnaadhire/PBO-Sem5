@@ -451,9 +451,12 @@ describe('Skor syarat kritis (e2e)', () => {
       .set('Cookie', cookie)
       .expect(200);
     const pdfText = (pdf.body as Buffer).toString('latin1');
+    expect(pdfText).toContain('Skor total: 49,00 / 100');
+    expect(pdfText).toContain('skor 100,00');
     expect(pdfText).toContain('Alasan pembatasan skor:');
     expect(pdfText).toContain('dibatasi menjadi 49');
     expect(pdfText).toContain('bernilai 0.');
+    expect(pdfText).not.toContain('Skor total: 49.00');
   });
 
   it('tidak memuat alasan pembatasan untuk skor yang tidak dibatasi', async () => {

@@ -1128,7 +1128,7 @@ describe('Audit assignment, execution, scoring, publication, and export (e2e)', 
     const pdfText = (pdf.body as Buffer).toString('latin1');
     expect(pdfText.startsWith('%PDF-1.4')).toBe(true);
     expect(pdfText).toContain(`Institusi Audit Satu ${runId}`);
-    expect(pdfText).toContain('75.00');
+    expect(pdfText).toContain('75,00');
     expect(pdfText).toContain('WITA');
     expect(pdfText).toContain('Tanggal audit:');
     expect(pdfText).toContain(noMonitorAuditDateLabel);
@@ -1589,7 +1589,7 @@ describe('Audit assignment, execution, scoring, publication, and export (e2e)', 
       .expect(200);
     expect(leadPdf.headers['content-type']).toContain('application/pdf');
     const leadPdfText = (leadPdf.body as Buffer).toString('latin1');
-    expect(leadPdfText).toContain('86.67');
+    expect(leadPdfText).toContain('86,67');
     expect(leadPdfText).toContain('Tanggal audit:');
     expect(leadPdfText).toContain(monitoredAuditDateLabel);
     expect(leadPdfText).toContain('Tanggal publikasi:');

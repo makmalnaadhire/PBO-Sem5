@@ -18,6 +18,9 @@
     "db:migrate": "npm --prefix apps/api run prisma:migrate",
     "db:migrate:deploy": "npm --prefix apps/api run prisma:migrate:deploy",
     "db:seed": "npm --prefix apps/api run prisma:seed",
+    "db:seed:demo": "npm --prefix apps/api run seed:demo",
+    "seed:demo": "npm --prefix apps/api run seed:demo",
+    "db:reset": "docker compose down -v && docker compose up -d postgres",
     "db:studio": "npm --prefix apps/api run prisma:studio"
   },
   "devDependencies": {

@@ -36,12 +36,15 @@ pnpm db:up
 pnpm db:migrate:deploy
 pnpm db:generate
 pnpm db:seed
+pnpm seed:demo
 pnpm dev
 ```
 
 `pnpm dev` menjalankan web di `http://localhost:3001` dan API di `http://localhost:3002` secara paralel. Web mem-proxy request `/api/*` ke API memakai `API_INTERNAL_URL`.
 
 Akun admin seed untuk pengembangan membaca `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` dari `apps/api/.env`. Nilai awal di `.env.example` hanya untuk lokal; ganti sebelum deploy.
+
+`pnpm seed:demo` dijalankan **setelah** `pnpm db:seed` dan dapat diulang tanpa membuat duplikat. Perintah ini mengisi institusi fiktif berdeskripsi "Data contoh", laporan dengan berbagai status, foto bukti buatan, akun `auditor.afiliasi@edutrax.local` (terafiliasi Taman Baca Contoh Damai) dan `monitor@edutrax.local`; kata sandi kedua auditor mengikuti `SEED_AUDITOR_PASSWORD` (default pengembangan ada di `.env.example`).
 
 ## Autentikasi PRD-01
 
@@ -224,6 +227,23 @@ Arah desain dan token tema ada di [DESIGN.md](./DESIGN.md).
 - Constraint khusus master audit: `weights.weight >= 0` dan indeks unik parsial yang membatasi satu versi `active` serta satu versi `draft`.
 - Constraint khusus moderasi: `reports.status = 'rejected'` wajib punya `rejection_reason`, `reports.status = 'archived'` wajib punya `archived_at`, `upvote_count >= 0`, dan alasan `moderation_actions` tidak boleh kosong.
 
+### Reset dan seed database lokal
+
+> **Perhatian:** reset bersifat destruktif dan menghapus seluruh data pada volume PostgreSQL Docker Compose (`edutrax_pgdata`). Hanya jalankan pada database pengembangan yang boleh dikosongkan. Perintah reset tidak dijalankan otomatis oleh dokumentasi ini.
+
+```bash
+# RESET database pengembangan (destruktif; jangan dijalankan bila data harus dipertahankan)
+pnpm db:reset
+
+# Terapkan migrasi dan siapkan data
+pnpm db:migrate:deploy
+pnpm db:generate
+pnpm db:seed
+pnpm seed:demo
+```
+
+Urutan seed: `pnpm db:seed` membuat akun demo serta zona/indikator/template aktif; `pnpm seed:demo` membuat data contoh dan memakai akun demo yang ada. `pnpm seed:demo` idempoten: menjalankannya berulang tidak membuat institusi, laporan, media, atau snapshot duplikat. Jangan jalankan `pnpm db:reset` pada database utama tanpa izin.
+
 Setelah mengubah schema:
 
 ```bash
@@ -247,5 +267,8 @@ pnpm db:generate
 | `pnpm db:generate` | Generate Prisma Client |
 | `pnpm db:migrate` | Jalankan `prisma migrate dev` untuk membuat migrasi baru |
 | `pnpm db:migrate:deploy` | Terapkan migrasi yang sudah ada |
-| `pnpm db:seed` | Seed atau perbarui akun admin lokal |
+| `pnpm db:seed` | Seed akun demo (admin, pengguna, auditor) dan master audit |
+| `pnpm seed:demo` | Seed data demo setelah `pnpm db:seed` (idempoten) |
+| `pnpm db:seed:demo` | Alias `pnpm seed:demo` |
+| `pnpm db:reset` | **Destruktif:** hapus volume PostgreSQL Compose lalu hidupkan ulang container |
 | `pnpm db:studio` | Buka Prisma Studio |

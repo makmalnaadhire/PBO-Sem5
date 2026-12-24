@@ -113,6 +113,7 @@ export class ExportsService {
       ? formatWita(auditDate)
       : 'Tidak tercatat';
     const totalScore = Number(snapshot.totalScore).toFixed(2);
+    const totalScorePdf = totalScore.replace('.', ',');
     const scoreSummary = summarizeScoreSnapshot(
       snapshot.computedScore === null ? null : Number(snapshot.computedScore),
       Number(snapshot.totalScore),
@@ -181,7 +182,7 @@ export class ExportsService {
         `Versi template: v${audit.templateVersion.versionNumber}`,
         `Lead auditor: ${leadName}`,
         `Monitor: ${monitorName}`,
-        `Skor total: ${totalScore} / 100`,
+        `Skor total: ${totalScorePdf} / 100`,
         ...(scoreSummary.capReason
           ? [`Alasan pembatasan skor: ${scoreSummary.capReason}`]
           : []),
@@ -189,8 +190,10 @@ export class ExportsService {
         'Rincian zona, indikator, dan temuan:',
       ];
       for (const item of snapshot.items) {
+        const itemScorePdf = Number(item.score).toFixed(2).replace('.', ',');
+        const itemWeightPdf = String(Number(item.weight)).replace('.', ',');
         lines.push(
-          `- ${item.zoneName} / ${item.indicatorName}: skor ${Number(item.score).toFixed(2)}, bobot ${Number(item.weight)}${item.finding ? `, temuan: ${item.finding}` : ''}`,
+          `- ${item.zoneName} / ${item.indicatorName}: skor ${itemScorePdf}, bobot ${itemWeightPdf}${item.finding ? `, temuan: ${item.finding}` : ''}`,
         );
       }
       lines.push(
