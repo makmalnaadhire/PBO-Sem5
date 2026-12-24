@@ -116,7 +116,7 @@ function AuditorTaskListContent() {
           ) : (
             <>
               <p role="status" className="text-sm text-muted">
-                {tasks.length} tugas aktif ditemukan.
+                {tasks.length} tugas ditemukan.
               </p>
               <div className="surface-panel mt-4 overflow-hidden">
                 <ol

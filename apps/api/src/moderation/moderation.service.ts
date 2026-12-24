@@ -138,13 +138,13 @@ export class ModerationService {
 
       if (report.status === 'archived') {
         throw this.notModeratable(
-          'Laporan sudah berstatus archived dan tidak dapat diarsipkan ulang.',
+          'Laporan sudah berstatus Arsip dan tidak dapat diarsipkan ulang.',
         );
       }
 
       if (report.status === 'published' || report.status === 'rejected') {
         throw this.notModeratable(
-          `Laporan berstatus ${report.status} tidak dapat diarsipkan pada MVP.`,
+          `Laporan berstatus ${report.status === 'published' ? 'Terbit' : 'Ditolak'} tidak dapat diarsipkan pada versi ini.`,
         );
       }
 

@@ -1411,7 +1411,12 @@ function AuditorTaskDetailContent({
   );
   const assignedAtLabel = formatDateTime(task?.createdAt ?? null);
   const startedAtLabel = formatDateTime(task?.startedAt ?? null);
-  const completedAtLabel = formatDateTime(task?.completedAt ?? null);
+  const auditFinished =
+    task?.report.status === "pending_monitor" ||
+    task?.report.status === "published";
+  const completedAtLabel = auditFinished
+    ? formatDateTime(task?.completedAt ?? null)
+    : null;
   const monitorApprovedAtLabel = formatDateTime(
     task?.monitorApprovedAt ?? null,
   );

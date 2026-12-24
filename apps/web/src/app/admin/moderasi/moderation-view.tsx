@@ -186,7 +186,7 @@ export function ModerationView() {
           active="moderasi"
           kicker="Moderasi laporan Kota Balikpapan"
           title="Moderasi laporan publik"
-          description="Tinjau laporan sebelum terbit dan arsipkan laporan spam, duplikat, atau melanggar aturan dengan alasan wajib. Laporan published dan rejected tidak dapat diarsipkan pada MVP."
+          description="Tinjau laporan sebelum terbit dan arsipkan laporan spam, duplikat, atau melanggar aturan dengan alasan wajib. Laporan berstatus Terbit dan Ditolak tidak dapat diarsipkan pada versi ini."
           email={session.user.email}
         >
           {notice && (
@@ -229,7 +229,7 @@ export function ModerationView() {
                   </p>
                   <p className="mt-1 max-w-prose text-sm leading-6 text-muted">
                     Laporan komunitas akan tampil di sini setelah pelapor
-                    mengirim kendala. Laporan yang sudah berstatus archived tidak
+                    mengirim kendala. Laporan yang sudah berstatus Arsip tidak
                     ditampilkan di antrean moderasi.
                   </p>
                 </div>
@@ -352,7 +352,7 @@ export function ModerationView() {
                                   <p className="max-w-[16rem] text-sm leading-6 text-muted">
                                     Laporan berstatus{" "}
                                     {STATUS_LABEL[report.status]} tidak dapat
-                                    diarsipkan pada MVP.
+                                    diarsipkan pada versi ini.
                                   </p>
                                 )}
                               </div>
@@ -377,7 +377,7 @@ export function ModerationView() {
                                   {STATUS_LABEL[report.status]} menjadi Arsip.
                                   Laporan keluar dari antrean, feed publik, dan
                                   tugas auditor. Pemulihan tidak tersedia di
-                                  MVP.
+                                  versi ini.
                                 </p>
                                 <div className="mt-4">
                                   <Field

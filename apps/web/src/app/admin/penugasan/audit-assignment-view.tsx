@@ -288,7 +288,7 @@ function AssignmentForm({
         ) : (
           <p className="mt-4 max-w-prose text-sm leading-6 text-muted">
             Lead bukan dari institusi yang diaudit. Monitor tidak wajib untuk
-            penugasan ini pada MVP.
+            penugasan ini.
           </p>
         ))}
 
@@ -497,7 +497,7 @@ export function AuditAssignmentView() {
           active="penugasan"
           kicker="Penugasan audit Kota Balikpapan"
           title="Penugasan audit laporan"
-          description="Pilih lead auditor untuk laporan komunitas berstatus Terkirim dan tentukan monitor eksternal bila lead terafiliasi dengan institusi yang diaudit. Daftar penugasan tersimpan menampilkan status laporan, hasil publish, dan unduhan laporan resmi. Reassign belum tersedia pada MVP."
+          description="Pilih lead auditor untuk laporan komunitas berstatus Terkirim dan tentukan monitor eksternal bila lead terafiliasi dengan institusi yang diaudit. Daftar penugasan tersimpan menampilkan status laporan, hasil penerbitan, dan unduhan laporan resmi. Penugasan ulang belum tersedia pada versi ini."
           email={session.user.email}
         >
           {notice && (
@@ -635,8 +635,8 @@ export function AuditAssignmentView() {
                     Penugasan tersimpan
                   </h2>
                   <p className="mt-1 max-w-prose text-sm leading-6 text-muted">
-                    Penugasan terbaru tampil lebih dulu. Reassign dan penghapusan
-                    belum tersedia pada MVP.
+                    Penugasan terbaru tampil lebih dulu. Penugasan ulang dan
+                    penghapusan belum tersedia pada versi ini.
                   </p>
                 </div>
 

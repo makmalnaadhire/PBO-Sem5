@@ -290,7 +290,7 @@ export class AuditsService {
         } else if (monitorId) {
           throw new BadRequestException({
             code: 'MONITOR_NOT_ALLOWED',
-            message: 'Monitor hanya diperlukan untuk self-audit pada MVP.',
+            message: 'Monitor hanya diperlukan jika lead terafiliasi dengan institusi yang diaudit.',
             fieldErrors: {
               monitorAuditorId: [
                 'Kosongkan monitor karena lead bukan dari institusi audit.',
@@ -441,10 +441,12 @@ export class AuditsService {
         revisionCount: audit.revisionCount,
         createdAt: audit.createdAt,
         startedAt: audit.startedAt,
-        completedAt: latestStageCompletion(
-          audit.stageResults,
-          configuredStages(audit.templateVersion.weights),
-        ),
+        completedAt: audit.completedAt
+          ? (latestStageCompletion(
+              audit.stageResults,
+              configuredStages(audit.templateVersion.weights),
+            ) ?? audit.completedAt)
+          : null,
         monitorApprovedAt: audit.monitorApprovedAt,
         publishedScore: audit.scoreSnapshot
           ? Number(audit.scoreSnapshot.totalScore)
@@ -613,10 +615,10 @@ export class AuditsService {
       audit.stageResults.map((result) => [result.stage, result]),
     );
     const requiredStages = configuredStages(audit.templateVersion.weights);
-    const auditCompletedAt = latestStageCompletion(
-      audit.stageResults,
-      requiredStages,
-    );
+    const auditCompletedAt = audit.completedAt
+      ? (latestStageCompletion(audit.stageResults, requiredStages) ??
+        audit.completedAt)
+      : null;
     const entryByIndicator = new Map(
       audit.checklistEntries.map((entry) => [entry.indicatorId, entry]),
     );

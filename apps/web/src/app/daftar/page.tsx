@@ -31,7 +31,7 @@ export default function DaftarPage() {
               {
                 title: "Status akun",
                 description:
-                  "Akun pengguna langsung aktif. Verifikasi email belum termasuk MVP.",
+                  "Akun pengguna langsung aktif. Verifikasi email belum tersedia pada versi ini.",
               },
             ]}
           />

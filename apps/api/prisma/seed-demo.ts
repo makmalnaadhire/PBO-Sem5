@@ -10,7 +10,7 @@ import {
   calculateFinalScore,
   type CalculatedScore,
 } from '../src/audits/scoring.util.js';
-import { PrismaClient } from '../src/generated/prisma/client.js';
+import { PrismaClient, type Prisma } from '../src/generated/prisma/client.js';
 import type { ReportStatus } from '../src/generated/prisma/enums.js';
 
 const connectionString = process.env.DATABASE_URL;
@@ -544,6 +544,13 @@ async function main() {
       );
     }
   }
+  const stageEntryCounts = new Map<number, number>();
+  for (const weight of activeTemplate.weights) {
+    stageEntryCounts.set(
+      weight.stage,
+      (stageEntryCounts.get(weight.stage) ?? 0) + 1,
+    );
+  }
 
   const adminId = admin.id;
   const demoAuditor = await upsertAuditorAccount(
@@ -773,6 +780,7 @@ async function main() {
         monitorNoteAt = nextDemoTime(10);
       }
       if (definition.status === 'published') {
+        completedAt = stageTimes[3] ?? auditStartedAt;
         publishedAt = nextDemoTime(25);
       }
     }
@@ -941,11 +949,10 @@ async function main() {
         const monitorId =
           definition.audit.monitor === 'monitor' ? monitorAccount.id : null;
         const auditCompletedAt =
-          definition.status === 'published'
-            ? publishedAt
-            : definition.status === 'pending_monitor'
-              ? completedAt
-              : null;
+          definition.status === 'published' ||
+          definition.status === 'pending_monitor'
+            ? completedAt
+            : null;
         const auditStartedDate = definition.audit.started
           ? definition.status === 'rejected'
             ? reviewAt
@@ -979,6 +986,170 @@ async function main() {
             updatedAt: auditUpdatedAt,
           },
         });
+
+        const auditLogs: Array<{
+          id: string;
+          actorId: string;
+          action: string;
+          entityType: string;
+          entityId: string;
+          metadata: Prisma.InputJsonObject;
+          createdAt: Date;
+        }> = [];
+        let auditLogIndex = 0;
+        const addAuditLog = (
+          actorId: string,
+          action: string,
+          entityType: string,
+          entityId: string,
+          metadata: Prisma.InputJsonObject,
+          createdAtLog: Date,
+        ) => {
+          auditLogs.push({
+            id: demoId(
+              `audit-log:${definition.key}:${action}:${auditLogIndex++}`,
+            ),
+            actorId,
+            action,
+            entityType,
+            entityId,
+            metadata,
+            createdAt: createdAtLog,
+          });
+        };
+
+        if (definition.status !== 'submitted') {
+          addAuditLog(
+            admin.id,
+            'audit.assigned',
+            'audit',
+            auditId,
+            {
+              reportId,
+              leadAuditorId: leadId,
+              monitorAuditorId: monitorId,
+              monitorRequired: definition.audit.monitorRequired ?? false,
+              templateVersionId: activeTemplate.id,
+              templateVersionNumber: activeTemplate.versionNumber,
+            },
+            assignedAt,
+          );
+        }
+
+        if (definition.status === 'rejected') {
+          addAuditLog(
+            demoAuditor.id,
+            'audit.review_started',
+            'audit',
+            auditId,
+            { reportId },
+            reviewAt,
+          );
+          addAuditLog(
+            demoAuditor.id,
+            'report.rejected',
+            'report',
+            reportId,
+            {
+              auditId,
+              reason: definition.rejectionReason ?? '',
+            },
+            rejectedAt,
+          );
+        } else if (definition.status !== 'submitted') {
+          if (definition.audit.started) {
+            addAuditLog(
+              leadId,
+              'audit.review_started',
+              'audit',
+              auditId,
+              { reportId },
+              reviewAt,
+            );
+          }
+          if (
+            definition.status === 'in_audit' ||
+            definition.status === 'pending_monitor' ||
+            definition.status === 'published'
+          ) {
+            addAuditLog(
+              leadId,
+              'audit.review_accepted',
+              'audit',
+              auditId,
+              { reportId },
+              auditStartedAt,
+            );
+          }
+        }
+
+        for (const stage of definition.audit.stages) {
+          const stageTime = stageTimes[stage - 1];
+          if (!stageTime) {
+            continue;
+          }
+          addAuditLog(
+            leadId,
+            'audit.stage_saved',
+            'audit',
+            auditId,
+            {
+              stage,
+              entryCount: stageEntryCounts.get(stage) ?? 0,
+            },
+            stageTime,
+          );
+        }
+
+        if (definition.status === 'pending_monitor') {
+          addAuditLog(
+            leadId,
+            'audit.submitted_to_monitor',
+            'audit',
+            auditId,
+            { reportId },
+            pendingAt,
+          );
+          addAuditLog(
+            monitorId ?? demoAuditor.id,
+            'monitor.note_added',
+            'audit',
+            auditId,
+            { reportId },
+            monitorNoteAt,
+          );
+        }
+
+        if (definition.status === 'published' && auditContent) {
+          const snapshotId = demoId(`snapshot:${definition.key}`);
+          addAuditLog(
+            leadId,
+            'report.published',
+            'report',
+            reportId,
+            {
+              auditId,
+              snapshotId,
+              totalScore: auditContent.calculation.finalScore,
+              computedScore: auditContent.calculation.computedScore,
+              criticalIndicatorIds: auditContent.calculation.criticalCauses.map(
+                (cause) => cause.indicatorId,
+              ),
+              templateVersionId: activeTemplate.id,
+            },
+            publishedAt,
+          );
+          addAuditLog(
+            leadId,
+            'audit.published_by_lead',
+            'audit',
+            auditId,
+            { reportId, snapshotId },
+            publishedAt,
+          );
+        }
+
+        await tx.auditLog.createMany({ data: auditLogs });
 
         for (const stage of definition.audit.stages) {
           await tx.auditStageResult.create({
