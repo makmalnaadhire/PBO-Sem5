@@ -52,8 +52,8 @@ const TEXT_SPACING_OPTIONS: Array<{
 function AccessibilityIcon() {
   return (
     <svg
-      width="22"
-      height="22"
+      width="1.375rem"
+      height="1.375rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -221,16 +221,16 @@ export function AccessibilityMenu({
           initialFocusSelector='input[type="radio"]:checked'
           panelClassName="surface-panel flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden p-0 text-text"
         >
-          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line px-5 py-4">
+          <div className="flex shrink-0 flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-line px-5 py-4">
             <h2
               id={titleId}
-              className="min-w-0 text-xl leading-tight font-extrabold tracking-[-0.02em] break-words"
+              className="min-w-0 flex-auto basis-full break-normal text-xl leading-tight font-extrabold tracking-[-0.02em] sm:basis-auto"
             >
               Tampilan dan aksesibilitas
             </h2>
             <button
               type="button"
-              className="btn-secondary btn-small shrink-0"
+              className="btn-secondary btn-small ml-auto shrink-0"
               onClick={() => setOpen(false)}
             >
               Tutup
@@ -366,7 +366,7 @@ export function AccessibilityMenu({
 
             <fieldset className="mt-5">
               <legend className="field-label">Jarak teks</legend>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
                 {TEXT_SPACING_OPTIONS.map((option) => (
                   <label
                     key={option.value}

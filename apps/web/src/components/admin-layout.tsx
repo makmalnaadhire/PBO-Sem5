@@ -55,17 +55,17 @@ export function AdminLayout({
 }: AdminLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:self-start md:overflow-y-auto">
+      <aside className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto">
         <MetallicPaint variant="short" />
-        <div className="flex items-center justify-between gap-2 px-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-3.5">
           <Link
             href="/"
-            className="inline-flex min-h-11 min-w-0 items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
+            className="inline-flex min-h-11 flex-none items-center gap-2.5 whitespace-nowrap text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
           >
             <BrandMark />
             <span>EduTrax</span>
           </Link>
-          <AccessibilityMenu />
+          <AccessibilityMenu className="ml-auto" />
         </div>
         <nav
           aria-label="Menu admin"

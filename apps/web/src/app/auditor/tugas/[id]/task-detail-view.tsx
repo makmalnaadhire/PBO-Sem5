@@ -1866,7 +1866,7 @@ function AuditorTaskDetailContent({
               <div
                 role="group"
                 aria-label="Pilih tahap audit"
-                className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4"
+                className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3"
               >
                 {orderedStages.map((stageInfo) => {
                   const items =
@@ -1915,8 +1915,8 @@ function AuditorTaskDetailContent({
                       >
                         {stageInfo.completed ? (
                           <svg
-                            width="16"
-                            height="16"
+                            width="1rem"
+                            height="1rem"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"

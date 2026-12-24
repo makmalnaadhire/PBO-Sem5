@@ -115,6 +115,8 @@ describe('Skor syarat kritis (e2e)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let auditorToken = '';
+  let auditorId = '';
+  let reporterId = '';
   let templateVersionId = '';
   let previousActiveVersionId: string | null = null;
   let previousActiveStatus: 'active' | null = null;
@@ -165,6 +167,7 @@ describe('Skor syarat kritis (e2e)', () => {
       },
     });
     createdUserIds.push(auditor.id);
+    auditorId = auditor.id;
 
     const rawToken = randomBytes(32).toString('base64url');
     auditorToken = rawToken;
@@ -186,6 +189,7 @@ describe('Skor syarat kritis (e2e)', () => {
       },
     });
     createdUserIds.push(reporter.id);
+    reporterId = reporter.id;
 
     const zone = await prisma.zone.create({
       data: {
@@ -476,6 +480,133 @@ describe('Skor syarat kritis (e2e)', () => {
       computedScore: 85,
       capped: false,
       capReason: null,
+    });
+  });
+
+  it('menerbitkan skor 49 untuk audit bermonitor dengan ramp 0 setelah disetujui monitor', async () => {
+    const runId = randomUUID();
+    const monitor = await prisma.user.create({
+      data: {
+        email: `e2e-critical-monitor-${runId}@edutrax.test`,
+        passwordHash: 'unused',
+        fullName: 'Monitor Critical Score',
+        role: 'auditor',
+        status: 'active',
+        auditorProfile: {
+          create: {
+            homeInstitutionId: null,
+            verifiedAt: new Date(),
+            verifiedBy: null,
+          },
+        },
+      },
+    });
+    createdUserIds.push(monitor.id);
+    const monitorToken = randomBytes(32).toString('base64url');
+    await prisma.session.create({
+      data: {
+        userId: monitor.id,
+        tokenHash: createHash('sha256').update(monitorToken).digest('hex'),
+        expiresAt: new Date(Date.now() + SESSION_TTL_MS),
+      },
+    });
+
+    const institution = await prisma.institution.create({
+      data: {
+        name: `Institusi Monitor Critical ${runId}`,
+        slug: `institusi-monitor-critical-${runId}`,
+        address: 'Jl. Monitor Critical',
+        city: 'Balikpapan',
+        description: 'Institusi uji publikasi skor setelah persetujuan monitor.',
+        isActive: true,
+      },
+    });
+    createdInstitutionIds.push(institution.id);
+
+    const report = await prisma.report.create({
+      data: {
+        institutionId: institution.id,
+        reporterId,
+        description: 'Laporan bermonitor dengan ramp bernilai nol',
+        locationDetail: 'Lokasi uji monitor critical',
+        status: 'pending_monitor',
+      },
+    });
+    createdReportIds.push(report.id);
+
+    const audit = await prisma.audit.create({
+      data: {
+        reportId: report.id,
+        institutionId: institution.id,
+        leadAuditorId: auditorId,
+        monitorAuditorId: monitor.id,
+        monitorRequired: true,
+        templateVersionId,
+        startedAt: new Date(),
+        completedAt: new Date(),
+      },
+    });
+    createdAuditIds.push(audit.id);
+
+    for (const definition of INDICATORS) {
+      await prisma.auditChecklistEntry.create({
+        data: {
+          auditId: audit.id,
+          indicatorId: indicatorIdByKey.get(definition.key)!,
+          stage: definition.stage,
+          valueNumeric: definition.key === 'ramp' ? 0 : 100,
+          finding: `Hasil ukur ${definition.name}`,
+        },
+      });
+    }
+    await prisma.auditStageResult.createMany({
+      data: [1, 2, 3, 4].map((stage) => ({
+        auditId: audit.id,
+        stage,
+        completedAt: new Date(),
+        completedBy: auditorId,
+      })),
+    });
+
+    const publicBeforeApprove = await request(app.getHttpServer())
+      .get(`/directory/institutions/${institution.slug}`)
+      .expect(200);
+    expect(publicBeforeApprove.body.latestScore).toBeNull();
+
+    const approved = await request(app.getHttpServer())
+      .post(`/auditor/tasks/${audit.id}/monitor-decision`)
+      .set('Cookie', `${SESSION_COOKIE}=${monitorToken}`)
+      .send({ decision: 'approve' })
+      .expect(201);
+    expect(approved.body).toMatchObject({
+      status: 'published',
+      scoreSnapshot: {
+        totalScore: 49,
+        computedScore: 80,
+        capped: true,
+        capReason:
+          'Skor hitungan 80, dibatasi menjadi 49 karena Ramp atau akses tanpa tangga bernilai 0.',
+      },
+    });
+
+    const stored = await prisma.scoreSnapshot.findUniqueOrThrow({
+      where: { auditId: audit.id },
+    });
+    expect(Number(stored.totalScore)).toBe(49);
+    expect(Number(stored.computedScore)).toBe(80);
+    expect(stored.criticalIndicatorIds).toEqual([
+      indicatorIdByKey.get('ramp'),
+    ]);
+
+    const publicAfterApprove = await request(app.getHttpServer())
+      .get(`/directory/institutions/${institution.slug}`)
+      .expect(200);
+    expect(publicAfterApprove.body.latestScore).toMatchObject({
+      totalScore: 49,
+      computedScore: 80,
+      capped: true,
+      capReason:
+        'Skor hitungan 80, dibatasi menjadi 49 karena Ramp atau akses tanpa tangga bernilai 0.',
     });
   });
 });

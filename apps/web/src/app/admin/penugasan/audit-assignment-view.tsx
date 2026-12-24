@@ -696,7 +696,9 @@ export function AuditAssignmentView() {
                                 <dt className="text-muted">
                                   Tanggal penugasan
                                 </dt>
-                                <dd>{formatDateWithZone(audit.createdAt)}</dd>
+                                <dd className="min-w-0 break-words">
+                                  {formatDateWithZone(audit.createdAt)}
+                                </dd>
                                 {audit.report.status === "published" &&
                                   audit.scoreSnapshot && (
                                     <>
@@ -712,7 +714,7 @@ export function AuditAssignmentView() {
                                   )}
                               </dl>
                             </div>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:justify-end">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:max-w-[16rem] lg:justify-end">
                               {canExport ? (
                                 <>
                                   <ExportButton

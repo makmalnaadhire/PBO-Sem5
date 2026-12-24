@@ -325,7 +325,7 @@ export function TemplateEditor({
               return (
                 <li
                   key={row.indicatorId}
-                  className="grid gap-3 py-4 md:grid-cols-[minmax(0,1fr)_9rem_12rem] md:items-start"
+                  className="grid gap-3 py-4 lg:grid-cols-[minmax(0,1fr)_9rem_12rem] lg:items-start"
                 >
                   <div className="min-w-0">
                     <p className="font-semibold">{row.indicatorName}</p>
@@ -489,7 +489,7 @@ export function TemplateEditor({
               return (
                 <li
                   key={version.id}
-                  className="grid gap-2 py-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-start md:gap-4"
+                  className="grid gap-2 py-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-start lg:gap-4"
                 >
                   <span className="font-serif text-xl leading-none text-accent tabular-nums">
                     V{String(version.versionNumber).padStart(2, "0")}
@@ -523,7 +523,7 @@ export function TemplateEditor({
                       </p>
                     )}
                   </div>
-                  <div className="md:text-right">
+                  <div className="lg:text-right">
                     <p className="text-sm text-muted">Total bobot</p>
                     <p className="font-semibold tabular-nums">
                       {formatWeight(version.totalWeight)}

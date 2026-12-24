@@ -114,7 +114,7 @@ function ZoneCreateForm({
       noValidate
       onSubmit={handleSubmit}
       aria-busy={submitting}
-      className="mt-4 grid gap-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_10rem] md:items-start"
+      className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_10rem] lg:items-start"
     >
       <Field id="zone-new-name" label="Nama zona" error={errors.name}>
         <input
@@ -188,12 +188,12 @@ function ZoneCreateForm({
       </Field>
 
       {formError && (
-        <p className="alert alert-error md:col-span-3" role="alert">
+        <p className="alert alert-error lg:col-span-3" role="alert">
           {formError}
         </p>
       )}
 
-      <div className="md:col-span-3">
+      <div className="lg:col-span-3">
         <button type="submit" className="btn-primary" disabled={submitting}>
           {submitting ? "Menambahkan..." : "Tambah zona"}
         </button>
@@ -253,7 +253,7 @@ function IndicatorCreateForm({
       noValidate
       onSubmit={handleSubmit}
       aria-busy={submitting}
-      className="mt-4 grid gap-4 border-t border-line pt-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_10rem] md:items-start"
+      className="mt-4 grid gap-4 border-t border-line pt-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_10rem] lg:items-start"
     >
       <Field id={`${prefix}-name`} label="Nama indikator" error={errors.name}>
         <input
@@ -330,7 +330,7 @@ function IndicatorCreateForm({
         />
       </Field>
 
-      <label className="flex items-center gap-2 text-sm font-semibold md:col-span-3">
+      <label className="flex items-center gap-2 text-sm font-semibold lg:col-span-3">
         <input
           type="checkbox"
           checked={isCritical}
@@ -342,12 +342,12 @@ function IndicatorCreateForm({
       </label>
 
       {formError && (
-        <p className="alert alert-error md:col-span-3" role="alert">
+        <p className="alert alert-error lg:col-span-3" role="alert">
           {formError}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-3 md:col-span-3">
+      <div className="flex flex-wrap gap-3 lg:col-span-3">
         <button type="submit" className="btn-primary" disabled={submitting}>
           {submitting ? "Menambahkan..." : "Simpan indikator"}
         </button>
@@ -453,7 +453,7 @@ function IndicatorRow({
           noValidate
           onSubmit={handleSave}
           aria-busy={busy === "save"}
-          className="grid gap-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_10rem] md:items-start"
+          className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_10rem] lg:items-start"
         >
           <Field id={`${prefix}-name`} label="Nama indikator" error={errors.name}>
             <input
@@ -522,7 +522,7 @@ function IndicatorRow({
             />
           </Field>
 
-          <label className="flex items-center gap-2 text-sm font-semibold md:col-span-3">
+          <label className="flex items-center gap-2 text-sm font-semibold lg:col-span-3">
             <input
               type="checkbox"
               checked={isCritical}
@@ -534,12 +534,12 @@ function IndicatorRow({
           </label>
 
           {formError && (
-            <p className="alert alert-error md:col-span-3" role="alert">
+            <p className="alert alert-error lg:col-span-3" role="alert">
               {formError}
             </p>
           )}
 
-          <div className="flex flex-wrap gap-3 md:col-span-3">
+          <div className="flex flex-wrap gap-3 lg:col-span-3">
             <button
               type="submit"
               className="btn-primary"
@@ -559,7 +559,7 @@ function IndicatorRow({
         </form>
       ) : (
         <>
-          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
             <div className="min-w-0">
               <p className="font-semibold">{indicator.name}</p>
               <p className="mt-0.5 text-sm text-muted">
@@ -696,7 +696,7 @@ function ZoneRow({
           noValidate
           onSubmit={handleSave}
           aria-busy={busy === "save"}
-          className="grid gap-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_10rem] md:items-start"
+          className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_10rem] lg:items-start"
         >
           <Field id={`${prefix}-name`} label="Nama zona" error={errors.name}>
             <input
@@ -766,12 +766,12 @@ function ZoneRow({
           </Field>
 
           {formError && (
-            <p className="alert alert-error md:col-span-3" role="alert">
+            <p className="alert alert-error lg:col-span-3" role="alert">
               {formError}
             </p>
           )}
 
-          <div className="flex flex-wrap gap-3 md:col-span-3">
+          <div className="flex flex-wrap gap-3 lg:col-span-3">
             <button
               type="submit"
               className="btn-primary"

@@ -28,7 +28,7 @@ function DirectorySkeleton() {
             key={item}
             className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-line py-6"
           >
-            <div className="h-[60px] w-[92px] flex-none rounded-md bg-track" />
+            <div className="h-[3.75rem] w-[10rem] flex-none rounded-md bg-track" />
             <div className="min-w-0 flex-[1_1_260px]">
               <div className="h-11 w-2/3 rounded-md bg-track" />
               <div className="mt-1 h-[23px] w-1/2 rounded-md bg-track" />
@@ -324,7 +324,7 @@ export default function Home() {
                           >
                             {institution.latestScore !== null ? (
                               <span
-                                className="min-w-[92px] flex-none text-[3.75rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
+                                className="w-[10rem] flex-none text-[3.75rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
                                 aria-label={`Skor ${formatScoreValue(institution.latestScore)} dari 100`}
                               >
                                 {formatScoreValue(institution.latestScore)}
@@ -332,7 +332,7 @@ export default function Home() {
                             ) : (
                               <span
                                 aria-hidden="true"
-                                className="h-[60px] w-[92px] flex-none rounded-md border-2 border-dashed border-input-line"
+                                className="h-[3.75rem] w-[10rem] flex-none rounded-md border-2 border-dashed border-input-line"
                               />
                             )}
 

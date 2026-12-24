@@ -23,7 +23,11 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 });
 
-const BASE_TIME = new Date('2026-11-20T09:00:00.000Z');
+const BASE_TIME = new Date(Date.UTC(2026, 10, 20, 0, 0, 0, 0));
+const WITA_DAY_START_MINUTES = 8 * 60;
+const WITA_DAY_END_MINUTES = 17 * 60;
+let demoDayOffset = 0;
+let demoMinuteOfDay = WITA_DAY_START_MINUTES;
 const DEFAULT_AUDITOR_PASSWORD = 'AuditorLokal123!';
 const MEASUREMENT_ORDER = [
   'Parkir disabilitas',
@@ -50,7 +54,7 @@ const DEMO_INSTITUTIONS: DemoInstitution[] = [
     key: 'perpustakaan',
     slug: 'perpustakaan-contoh-teluk',
     name: 'Perpustakaan Contoh Teluk',
-    address: 'Jl. Contoh Teluk No. 12, Balikpapan',
+    address: 'Jl. Contoh Teluk No. 12',
     description:
       'Data contoh: perpustakaan fiktif di kawasan Teluk Balikpapan untuk uji direktori, skor, dan laporan komunitas.',
   },
@@ -58,7 +62,7 @@ const DEMO_INSTITUTIONS: DemoInstitution[] = [
     key: 'puskesmas',
     slug: 'puskesmas-contoh-manggar',
     name: 'Puskesmas Contoh Manggar',
-    address: 'Jl. Contoh Manggar No. 8, Balikpapan',
+    address: 'Jl. Contoh Manggar No. 8',
     description:
       'Data contoh: puskesmas fiktif di kawasan Manggar dengan layanan rawat jalan dan ruang tunggu publik.',
   },
@@ -66,7 +70,7 @@ const DEMO_INSTITUTIONS: DemoInstitution[] = [
     key: 'kantor',
     slug: 'kantor-layanan-contoh-sepinggan',
     name: 'Kantor Layanan Contoh Sepinggan',
-    address: 'Jl. Contoh Sepinggan No. 21, Balikpapan',
+    address: 'Jl. Contoh Sepinggan No. 21',
     description:
       'Data contoh: kantor pelayanan fiktif di kawasan Sepinggan untuk uji alur audit dan pemeriksaan aksesibilitas.',
   },
@@ -74,7 +78,7 @@ const DEMO_INSTITUTIONS: DemoInstitution[] = [
     key: 'gedung',
     slug: 'gedung-serbaguna-contoh-klandasan',
     name: 'Gedung Serbaguna Contoh Klandasan',
-    address: 'Jl. Contoh Klandasan No. 5, Balikpapan',
+    address: 'Jl. Contoh Klandasan No. 5',
     description:
       'Data contoh: gedung serbaguna fiktif di kawasan Klandasan dengan ruang pertemuan dan toilet publik.',
   },
@@ -82,7 +86,7 @@ const DEMO_INSTITUTIONS: DemoInstitution[] = [
     key: 'taman',
     slug: 'taman-baca-contoh-damai',
     name: 'Taman Baca Contoh Damai',
-    address: 'Jl. Contoh Damai No. 3, Balikpapan',
+    address: 'Jl. Contoh Damai No. 3',
     description:
       'Data contoh: taman baca fiktif di kawasan Damai yang belum memiliki skor terbit dan sedang menunggu keputusan monitor.',
   },
@@ -306,8 +310,18 @@ function demoId(key: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
-function addHours(date: Date, hours: number): Date {
-  return new Date(date.getTime() + hours * 60 * 60 * 1000);
+function nextDemoTime(stepMinutes: number): Date {
+  let nextMinute = demoMinuteOfDay + stepMinutes;
+  if (nextMinute > WITA_DAY_END_MINUTES) {
+    demoDayOffset += 1;
+    nextMinute = WITA_DAY_START_MINUTES + stepMinutes;
+  }
+  demoMinuteOfDay = nextMinute;
+  return new Date(
+    BASE_TIME.getTime() +
+      demoDayOffset * 24 * 60 * 60 * 1000 +
+      (demoMinuteOfDay - WITA_DAY_START_MINUTES) * 60 * 1000,
+  );
 }
 
 function findingFor(indicatorName: string, value: number): string {
@@ -418,6 +432,7 @@ async function ensureCredential(auditorUserId: string): Promise<void> {
       originalName: 'kredensial-demo.pdf',
       mimeType: 'application/pdf',
       sizeBytes: demoPdf.length,
+      uploadedAt: BASE_TIME,
     },
   });
 }
@@ -438,12 +453,15 @@ async function upsertAuditorAccount(
       fullName,
       role: 'auditor',
       status: 'active',
+      createdAt: BASE_TIME,
+      updatedAt: BASE_TIME,
     },
     update: {
       passwordHash,
       fullName,
       role: 'auditor',
       status: 'active',
+      updatedAt: BASE_TIME,
     },
   });
   await prisma.auditorProfile.upsert({
@@ -454,12 +472,15 @@ async function upsertAuditorAccount(
       verifiedBy,
       verifiedAt: BASE_TIME,
       rejectionReason: null,
+      createdAt: BASE_TIME,
+      updatedAt: BASE_TIME,
     },
     update: {
       homeInstitutionId,
       verifiedBy,
       verifiedAt: BASE_TIME,
       rejectionReason: null,
+      updatedAt: BASE_TIME,
     },
   });
   await ensureCredential(user.id);
@@ -558,6 +579,8 @@ async function main() {
         city: 'Balikpapan',
         description: definition.description,
         isActive: true,
+        createdAt: BASE_TIME,
+        updatedAt: BASE_TIME,
       },
       update: {
         name: definition.name,
@@ -565,6 +588,7 @@ async function main() {
         city: 'Balikpapan',
         description: definition.description,
         isActive: true,
+        updatedAt: BASE_TIME,
       },
       select: { id: true, slug: true },
     });
@@ -593,7 +617,7 @@ async function main() {
   const reportsDir = path.join(storageDir, 'reports');
   await mkdir(reportsDir, { recursive: true });
 
-  for (const [reportIndex, definition] of DEMO_REPORTS.entries()) {
+  for (const definition of DEMO_REPORTS) {
     const reportId = demoId(`report:${definition.key}`);
     const existing = await prisma.report.findUnique({
       where: { id: reportId },
@@ -611,9 +635,7 @@ async function main() {
       );
     }
 
-    const createdAt = new Date(
-      BASE_TIME.getTime() + reportIndex * 12 * 60 * 60 * 1000,
-    );
+    const createdAt = nextDemoTime(15);
     const mediaFiles: Array<{
       key: string;
       storageKey: string;
@@ -715,19 +737,57 @@ async function main() {
       );
     }
 
+    const upvoteTimes = votersForReport.map(() => nextDemoTime(5));
     const auditId = definition.audit ? demoId(`audit:${definition.key}`) : null;
-    const assignedAt = addHours(createdAt, 1);
-    const reviewAt = addHours(createdAt, 2);
-    const auditStartedAt = addHours(createdAt, 3);
-    const stageTimes = [1, 2, 3, 4].map((stage) =>
-      addHours(createdAt, 24 + stage * 5),
-    );
-    const completedAt =
-      definition.audit?.stages.length === 4
-        ? stageTimes[3]
-        : null;
-    const publishedAt = addHours(stageTimes[3], 2);
-    const rejectedAt = addHours(reviewAt, 1);
+    let assignedAt = createdAt;
+    let reviewAt = createdAt;
+    let auditStartedAt = createdAt;
+    let stageTimes: Date[] = [];
+    let completedAt: Date | null = null;
+    let publishedAt = createdAt;
+    let rejectedAt = createdAt;
+    let pendingAt = createdAt;
+    let monitorNoteAt = createdAt;
+    if (definition.status !== 'submitted') {
+      assignedAt = nextDemoTime(20);
+    }
+    if (definition.status === 'rejected') {
+      reviewAt = nextDemoTime(20);
+      auditStartedAt = reviewAt;
+      rejectedAt = nextDemoTime(25);
+    } else {
+      if (definition.audit?.started) {
+        reviewAt = nextDemoTime(20);
+      }
+      if (
+        definition.status === 'in_audit' ||
+        definition.status === 'pending_monitor' ||
+        definition.status === 'published'
+      ) {
+        auditStartedAt = nextDemoTime(20);
+        stageTimes = definition.audit!.stages.map(() => nextDemoTime(45));
+      }
+      if (definition.status === 'pending_monitor') {
+        pendingAt = nextDemoTime(20);
+        completedAt = stageTimes[3] ?? pendingAt;
+        monitorNoteAt = nextDemoTime(10);
+      }
+      if (definition.status === 'published') {
+        publishedAt = nextDemoTime(25);
+      }
+    }
+    const reportUpdatedAt =
+      definition.status === 'published'
+        ? publishedAt
+        : definition.status === 'pending_monitor'
+          ? monitorNoteAt
+          : definition.status === 'rejected'
+            ? rejectedAt
+            : definition.status === 'in_audit'
+              ? (stageTimes[stageTimes.length - 1] ?? auditStartedAt)
+              : definition.status === 'assigned'
+                ? assignedAt
+                : createdAt;
 
     let historyIndex = 0;
     const histories: Array<{
@@ -796,7 +856,7 @@ async function main() {
           toStatus: 'pending_monitor',
           changedBy: affiliatedAuditor.id,
           reason: null,
-          createdAt: addHours(stageTimes[3], 1),
+          createdAt: pendingAt,
         });
       }
       if (definition.status === 'published') {
@@ -849,6 +909,7 @@ async function main() {
           upvoteCount: votersForReport.length,
           rejectionReason: definition.rejectionReason ?? null,
           createdAt,
+          updatedAt: reportUpdatedAt,
           media: {
             create: mediaFiles.map((media, index) => ({
               id: demoId(media.key),
@@ -863,7 +924,7 @@ async function main() {
           upvotes: {
             create: votersForReport.map((voter, index) => ({
               userId: voter.id,
-              createdAt: addHours(createdAt, 1 + index),
+              createdAt: upvoteTimes[index],
             })),
           },
         },
@@ -879,11 +940,29 @@ async function main() {
             : demoAuditor.id;
         const monitorId =
           definition.audit.monitor === 'monitor' ? monitorAccount.id : null;
+        const auditCompletedAt =
+          definition.status === 'published'
+            ? publishedAt
+            : definition.status === 'pending_monitor'
+              ? completedAt
+              : null;
         const auditStartedDate = definition.audit.started
-          ? definition.audit.lead === 'affiliated'
-            ? auditStartedAt
-            : reviewAt
+          ? definition.status === 'rejected'
+            ? reviewAt
+            : auditStartedAt
           : null;
+        const auditUpdatedAt =
+          definition.status === 'published'
+            ? publishedAt
+            : definition.status === 'pending_monitor'
+              ? pendingAt
+              : definition.status === 'rejected'
+                ? rejectedAt
+                : definition.status === 'in_audit'
+                  ? (stageTimes[stageTimes.length - 1] ?? auditStartedAt)
+                  : definition.status === 'assigned'
+                    ? assignedAt
+                    : createdAt;
         await tx.audit.create({
           data: {
             id: auditId,
@@ -894,14 +973,10 @@ async function main() {
             monitorRequired: definition.audit.monitorRequired ?? false,
             templateVersionId: activeTemplate.id,
             startedAt: auditStartedDate,
-            completedAt:
-              definition.status === 'published'
-                ? publishedAt
-                : definition.status === 'pending_monitor'
-                  ? completedAt
-                  : null,
+            completedAt: auditCompletedAt,
             monitorApprovedAt: null,
             createdAt,
+            updatedAt: auditUpdatedAt,
           },
         });
 
@@ -913,6 +988,7 @@ async function main() {
               stage,
               completedAt: stageTimes[stage - 1],
               completedBy: leadId,
+              updatedAt: stageTimes[stage - 1],
             },
           });
         }
@@ -929,6 +1005,11 @@ async function main() {
                 valueNumeric: entry.value,
                 finding: entry.finding,
                 updatedBy: leadId,
+                updatedAt:
+                  stageTimes[entry.stage - 1] ??
+                  (stageTimes.length > 0
+                    ? stageTimes[stageTimes.length - 1]
+                    : (auditStartedAt ?? createdAt)),
               },
             });
           }
@@ -940,7 +1021,7 @@ async function main() {
               auditId,
               authorId: monitorId ?? demoAuditor.id,
               note: 'Data contoh: catatan monitor, kesiapan ramp perlu dipastikan sebelum publikasi.',
-              createdAt: addHours(stageTimes[3], 0.5),
+              createdAt: monitorNoteAt,
             },
           });
         }
@@ -958,6 +1039,7 @@ async function main() {
                   (cause) => cause.indicatorId,
                 ),
               publishedAt,
+              createdAt: publishedAt,
               items: { create: auditContent.snapshotItems },
             },
           });

@@ -194,8 +194,8 @@ describe("Tombol ikon dan tooltip", () => {
     expect(trigger.textContent?.trim()).toBe("");
     const icon = trigger.querySelector("svg");
     expect(icon?.getAttribute("aria-hidden")).toBe("true");
-    expect(icon?.getAttribute("width")).toBe("22");
-    expect(icon?.getAttribute("height")).toBe("22");
+    expect(icon?.getAttribute("width")).toBe("1.375rem");
+    expect(icon?.getAttribute("height")).toBe("1.375rem");
   });
 
   it("menampilkan tooltip saat hover dan fokus, lalu menutupnya dengan Esc", async () => {

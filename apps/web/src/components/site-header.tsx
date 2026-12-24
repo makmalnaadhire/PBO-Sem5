@@ -41,17 +41,17 @@ export function SiteHeader({
         }
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-3 sm:px-6 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-start md:gap-x-5 md:gap-y-2">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline"
+          className="order-1 inline-flex min-h-11 flex-none items-center gap-2.5 whitespace-nowrap text-xl font-extrabold tracking-[-0.02em] text-on-paint no-underline md:col-start-1 md:row-start-1"
         >
           <BrandMark />
           <span>EduTrax</span>
         </Link>
         <div
           id={menuId}
-          className={`${menuOpen ? "flex" : "hidden"} order-3 w-full min-w-0 flex-col items-stretch gap-3 md:order-2 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-x-5`}
+          className={`${menuOpen ? "flex" : "hidden"} order-3 w-full min-w-0 flex-col items-stretch gap-3 md:order-2 md:col-start-2 md:row-start-1 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-5 md:gap-y-1`}
         >
           <nav
             aria-label="Navigasi utama"
@@ -93,7 +93,7 @@ export function SiteHeader({
             )}
           </nav>
         </div>
-        <div className="order-2 flex shrink-0 items-center gap-2 md:order-3">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-2 md:order-3 md:col-start-3 md:row-start-1 md:ml-0">
           <button
             type="button"
             className="on-paint-control md:hidden"
