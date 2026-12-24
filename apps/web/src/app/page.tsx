@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { MetallicPaint } from "@/components/MetallicPaint";
 import { ScoreTape } from "@/components/ScoreTape";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -115,10 +114,9 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="paint-surface paint-surface--tall">
-        <MetallicPaint variant="tall" />
+      <div className="paint-surface">
         <SiteHeader embedded />
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-14">
+        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10">
           <h1
             id="home-title"
             className="max-w-[17ch] text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-on-paint"
@@ -144,7 +142,7 @@ export default function Home() {
                 type="search"
                 value={inputValue}
                 onChange={(event) => setInputValue(event.target.value)}
-                className="min-h-14 w-full rounded-lg border-0 bg-surface px-[18px] text-[1.125rem] text-text placeholder:text-muted"
+                className="hero-search-input min-h-14 w-full rounded-lg bg-surface px-[18px] text-[1.125rem] text-text placeholder:text-muted"
                 placeholder="Nama atau lokasi"
                 autoComplete="off"
               />

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { MetallicPaint } from "@/components/MetallicPaint";
 import { ScoreOdometer } from "@/components/score-odometer";
 import { ScoreTape } from "@/components/ScoreTape";
 import { SiteFooter } from "@/components/site-footer";
@@ -254,11 +253,10 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="paint-surface paint-surface--tall paint-surface--detail">
-        <MetallicPaint variant="tall" />
+      <div className="paint-surface">
         <SiteHeader embedded />
 
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-10 sm:px-6 sm:pb-12">
+        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
             <div className="min-w-0 flex-[1_1_480px]">
               <h1 className="max-w-[24ch] text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] break-words text-balance text-on-paint">

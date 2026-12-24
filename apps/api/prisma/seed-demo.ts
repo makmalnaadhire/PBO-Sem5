@@ -351,14 +351,14 @@ function pngChunk(type: string, data: Buffer): Buffer {
   return Buffer.concat([length, typeBuffer, data, checksum]);
 }
 
-function createDemoPng(seedKey: string, variant: number): Buffer {
+function createDemoPng(variant: number): Buffer {
   const width = 480;
   const height = 320;
-  const digest = createHash('sha256').update(seedKey).digest();
-  const sky = [digest[0], digest[1], digest[2]];
-  const building = [digest[3], digest[4], digest[5]];
-  const ground = [70 + (digest[6] % 80), 80 + (digest[7] % 70), 70 + (digest[8] % 60)];
-  const accent = [180 + (digest[9] % 70), 110 + (digest[10] % 80), 60 + (digest[11] % 80)];
+  const sky = [203, 213, 225];
+  const building = variant % 2 === 0 ? [232, 227, 214] : [214, 218, 224];
+  const ground = [148, 156, 168];
+  const ramp = [168, 175, 184];
+  const door = [121, 85, 61];
   const raw = Buffer.alloc((width * 3 + 1) * height);
   const doorLeft = 170 + (variant % 2) * 90;
   const doorRight = doorLeft + 62;
@@ -374,7 +374,7 @@ function createDemoPng(seedKey: string, variant: number): Buffer {
       } else if (x > 120 && x < 370 && y > 70) {
         color = building;
         if (x >= doorLeft && x <= doorRight && y > 125) {
-          color = accent;
+          color = door;
         }
         if (y > 210 && y <= 235 && x > 110 && x < 380) {
           color = ground;
@@ -385,7 +385,7 @@ function createDemoPng(seedKey: string, variant: number): Buffer {
         x > Math.min(rampStart, 440) &&
         x < Math.max(rampStart, 440)
       ) {
-        color = accent;
+        color = ramp;
       }
       const offset = row + 1 + x * 3;
       raw[offset] = color[0];
@@ -644,7 +644,7 @@ async function main() {
     }> = [];
     for (let index = 0; index < 2; index += 1) {
       const fileName = `demo-${definition.key}-${index + 1}.png`;
-      const buffer = createDemoPng(`${definition.key}:${index}`, index);
+      const buffer = createDemoPng(index);
       await writeFile(path.join(reportsDir, fileName), buffer);
       mediaFiles.push({
         key: `media:${definition.key}:${index}`,

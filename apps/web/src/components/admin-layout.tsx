@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { LogoutButton } from "./logout-button";
-import { MetallicPaint } from "./MetallicPaint";
 
 type AdminSection =
   | "ringkasan"
@@ -56,7 +55,6 @@ export function AdminLayout({
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto">
-        <MetallicPaint variant="short" />
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-3.5">
           <Link
             href="/"

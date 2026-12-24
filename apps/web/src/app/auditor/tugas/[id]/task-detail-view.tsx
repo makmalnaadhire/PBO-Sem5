@@ -1900,14 +1900,14 @@ function AuditorTaskDetailContent({
                       className={`flex min-h-[76px] w-full items-center gap-3.5 rounded-xl border-2 bg-surface p-4 text-left motion-full:transition-[color,background-color,border-color] ${
                         isActive
                           ? "border-primary"
-                          : "border-line hover:border-input-line"
+                          : "border-input-line hover:border-primary"
                       }`}
                     >
                       <span
                         aria-hidden="true"
                         className={`grid h-8 w-8 flex-none place-items-center rounded-full border-2 text-sm font-bold ${
                           stageInfo.completed
-                            ? "border-primary bg-primary text-on-primary"
+                            ? "border-[color:var(--status-published-bg)] bg-[color:var(--status-published-bg)] text-[color:var(--status-published-fg)]"
                             : isActive
                               ? "border-primary text-primary"
                               : "border-input-line text-text"
@@ -2034,7 +2034,7 @@ function AuditorTaskDetailContent({
                     ? formatScoreValue(displayedScore)
                     : "0"}
                 </p>
-                <div className="mt-2">
+                <div className="mt-6">
                   <ScoreTape score={displayedScore ?? 0} height={40} />
                 </div>
                 <p role="status" className="mt-3 text-muted">

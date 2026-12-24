@@ -1,23 +1,23 @@
-/* EduTrax: hijau metalik. Impor di globals.css setelah @import "tailwindcss". */
+/* EduTrax: Biru Tua dan Kuning Meteran. Impor di globals.css setelah @import "tailwindcss". */
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #F4F6F2;
+  --bg: #F5F7FA;
   --surface: #FFFFFF;
-  --line: #D6DED0;
-  --input-line: #66755F;
-  --text: #14230F;
-  --text-muted: #4B5A45;
-  --primary: #3F6B1F;
+  --line: #D8DEE8;
+  --input-line: #66718A;
+  --text: #131C2B;
+  --text-muted: #4A5568;
+  --primary: #1F4B8F;
   --on-primary: #FFFFFF;
-  --primary-button: linear-gradient(180deg,#557D28 0%,#3F6B1F 48%,#33591A 52%,#3F6B1F 100%);
-  --paint-base: #355E1E;
-  --track: #E2E8DC;
-  --focus: #14230F;
-  --paint-shadow: #1D3D13;
-  --paint-body: #355E1E;
-  --paint-lit: #4E7524;
-  --paint-glint: #D3EF9E;
+  --primary-button: #1F4B8F;
+  --paint-base: #16305A;
+  --track: #E1E6EE;
+  --focus: #131C2B;
+  --paint-shadow: #0F2344;
+  --paint-body: #16305A;
+  --paint-lit: #183C74;
+  --paint-glint: #8CA3C7;
   --status-submitted-bg: #EEF2F4;
   --status-submitted-fg: #3D4F58;
   --status-assigned-bg: #E8F0FB;
@@ -38,29 +38,29 @@
   --status-archived-fg: #555555;
   --status-border: transparent;
   --score: #EFC91F;
-  --on-score: #14230F;
+  --on-score: #131C2B;
   --on-paint: #FFFFFF;
-  --on-paint-muted: #F0F7E9;
+  --on-paint-muted: #E1E8F3;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0F150D;
-  --surface: #192217;
-  --line: #2D3A28;
-  --input-line: #71866A;
-  --text: #EAF0E5;
-  --text-muted: #A9B8A1;
-  --primary: #97CC55;
-  --on-primary: #0F150D;
-  --primary-button: linear-gradient(180deg,#BFE882 0%,#97CC55 48%,#84B945 52%,#97CC55 100%);
-  --paint-base: #223F18;
-  --track: #2D3A28;
+  --bg: #0D1219;
+  --surface: #161D28;
+  --line: #2A3444;
+  --input-line: #72809A;
+  --text: #EDF1F7;
+  --text-muted: #A7B2C3;
+  --primary: #9DBDF0;
+  --on-primary: #0D1420;
+  --primary-button: #9DBDF0;
+  --paint-base: #172A4A;
+  --track: #2A3444;
   --focus: #FFD23F;
-  --paint-shadow: #12240D;
-  --paint-body: #1F3B15;
-  --paint-lit: #416722;
-  --paint-glint: #A6CF6A;
+  --paint-shadow: #101E36;
+  --paint-body: #172A4A;
+  --paint-lit: #86AAE3;
+  --paint-glint: #6F88B0;
   --status-submitted-bg: transparent;
   --status-submitted-fg: #A9B8A1;
   --status-assigned-bg: transparent;
@@ -127,7 +127,6 @@
   outline-offset: 2px;
 }
 
-/* Di atas cat metalik, fokus selalu kuning. */
 .paint-surface {
   position: relative;
   isolation: isolate;
@@ -136,12 +135,5 @@
   color: var(--on-paint);
 }
 .paint-surface :focus-visible {
-  outline-color: #FFD23F;
-}
-
-/* Garis pantulan dihilangkan di layar sempit karena akan lewat di belakang teks. */
-@media (max-width: 760px) {
-  .paint-glint-line {
-    display: none;
-  }
+  outline-color: var(--score);
 }

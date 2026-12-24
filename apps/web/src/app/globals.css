@@ -124,8 +124,12 @@
 }
 
 @layer components {
-  .paint-surface--tall {
-    min-height: clamp(25rem, 47vw, 34rem);
+  .hero-search-input {
+    border: 0;
+  }
+
+  html[data-theme="dark"] .hero-search-input {
+    border: 1px solid var(--input-line);
   }
 
   .paint-surface--header {
@@ -134,11 +138,6 @@
 
   .paint-surface--sidebar {
     min-height: 100%;
-  }
-
-  .paint-surface--sidebar > svg {
-    height: 100vh;
-    min-height: 100vh;
   }
 
   .on-paint-control {
@@ -246,12 +245,6 @@
       padding: 0 0.625rem;
       font-size: 0.875rem;
     }
-  }
-
-  .paint-surface--sidebar .paint-glint-line,
-  .paint-surface--summary .paint-glint-line,
-  .paint-surface--detail .paint-glint-line {
-    display: none;
   }
 
   .paint-surface--sidebar .on-paint-control:not(.accessibility-trigger) {
@@ -409,8 +402,7 @@
     transition:
       background-color 150ms ease,
       border-color 150ms ease,
-      color 150ms ease,
-      filter 150ms ease;
+      color 150ms ease;
   }
 
   .btn-primary {
@@ -420,7 +412,8 @@
   }
 
   .btn-primary:hover:not(:disabled) {
-    filter: brightness(0.92);
+    background: var(--paint-lit);
+    color: var(--on-primary);
   }
 
   .btn-secondary {
@@ -702,8 +695,7 @@ html[data-motion="full"] button:not(:disabled) {
     scale 120ms ease,
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease,
-    filter 150ms ease;
+    color 150ms ease;
 }
 
 html[data-motion="full"] button:not(:disabled):active {
@@ -726,7 +718,7 @@ html[data-motion="full"] .field-error {
 }
 
 .modal-overlay {
-  background: rgba(15, 21, 13, 0.55);
+  background: color-mix(in srgb, var(--paint-shadow) 70%, transparent);
 }
 
 html[data-motion="full"] .modal-overlay {
@@ -805,6 +797,7 @@ html[data-motion="full"] .btn-spinner--active {
 
 .success-checkmark {
   flex: none;
+  color: var(--status-published-fg);
 }
 
 .success-checkmark-circle,

@@ -10,7 +10,7 @@ type Props = {
   /** 0 sampai 100 */
   score: number;
   height?: number;
-  /** true bila berada di atas cat metalik */
+  /** true bila berada di atas permukaan biru tua */
   onPaint?: boolean;
   /** untuk lebar di bawah 200px: hanya garis tiap 10% */
   compact?: boolean;

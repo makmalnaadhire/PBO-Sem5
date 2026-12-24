@@ -1,18 +1,28 @@
 export function BrandMark({ size = 28 }: { size?: number }) {
+  const dimension = `${size / 16}rem`;
+
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox="0 0 28 28"
+      width={dimension}
+      height={dimension}
+      viewBox="0 0 64 64"
       aria-hidden="true"
       style={{ flex: "none" }}
     >
-      <rect width="28" height="28" rx="6" fill="var(--score)" />
+      <rect width="64" height="64" rx="14" fill="#3B7BE0" />
       <path
-        d="M7 6v16M7 7h13M7 11h6M7 14h10M7 17h6M7 21h13"
-        stroke="var(--on-score)"
+        d="M26 28H46V36H29.5V44H54V52H26Z"
+        fill="#BFD7FF"
+        stroke="#BFD7FF"
         strokeWidth="2"
-        fill="none"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 12H54V20H29.5V52H21.5V20H10Z"
+        fill="#FFFFFF"
+        stroke="#FFFFFF"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
     </svg>
   );

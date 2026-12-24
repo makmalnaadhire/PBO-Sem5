@@ -5,7 +5,6 @@ import { useId, useState, type ReactNode } from "react";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { LogoutButton } from "./logout-button";
-import { MetallicPaint } from "./MetallicPaint";
 
 export type AuditorSection =
   | "ringkasan"
@@ -55,7 +54,6 @@ export function AuditorLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <div className="paint-surface paint-surface--header">
-        <MetallicPaint variant="short" />
         <header
           onKeyDown={(event) => {
             if (event.key === "Escape" && menuOpen) {

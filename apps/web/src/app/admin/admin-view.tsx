@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdminLayout } from "@/components/admin-layout";
-import { MetallicPaint } from "@/components/MetallicPaint";
 import { SessionGate } from "@/components/session-gate";
 import { StatusBadge } from "@/components/status-badge";
 import { ApiError } from "@/lib/api";
@@ -121,9 +120,8 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
         <>
           <section
             aria-label="Ringkasan angka penting"
-            className="paint-surface paint-surface--summary rounded-xl p-7 sm:p-8"
+            className="paint-surface rounded-xl p-7 sm:p-8"
           >
-            <MetallicPaint variant="short" />
             <div className="flex flex-wrap items-center gap-x-12 gap-y-6">
               <div className="flex min-w-0 flex-[1_1_340px] items-center gap-6">
                 <span className="text-[5.75rem] leading-[0.85] font-extrabold tracking-[-0.05em] text-score tabular-nums">

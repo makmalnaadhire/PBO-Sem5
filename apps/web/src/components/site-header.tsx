@@ -11,7 +11,6 @@ import {
 import { useCurrentUser } from "@/lib/use-current-user";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
-import { MetallicPaint } from "./MetallicPaint";
 
 interface SiteHeaderProps {
   minimal?: boolean;
@@ -115,7 +114,6 @@ export function SiteHeader({
 
   return (
     <div className="paint-surface paint-surface--header">
-      <MetallicPaint variant="short" />
       {content}
     </div>
   );
