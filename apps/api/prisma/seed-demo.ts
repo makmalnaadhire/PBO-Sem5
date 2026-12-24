@@ -175,8 +175,8 @@ const DEMO_REPORTS: DemoReportDefinition[] = [
     institutionKey: 'perpustakaan',
     status: 'published',
     description:
-      'Data contoh: petugas menemukan sebagian jalur pemandu dan informasi braille belum terpasang pada area baca.',
-    locationDetail: 'Lobi dan area baca lantai 1',
+      'Data contoh: tombol darurat di toilet disabilitas tidak ada dan penunjuk arah ke fasilitas disabilitas sulit ditemukan.',
+    locationDetail: 'Toilet dan lobi lantai 1',
     upvoteCount: 4,
     audit: {
       lead: 'demo',
@@ -290,11 +290,11 @@ const DEMO_REPORTS: DemoReportDefinition[] = [
     institutionKey: 'gedung',
     status: 'rejected',
     description:
-      'Data contoh: foto yang dikirim memperlihatkan area parkir, bukan pintu masuk yang dikeluhkan.',
-    locationDetail: 'Area parkir belakang',
+      'Data contoh: pintu masuk belakang terlalu sempit untuk kursi roda.',
+    locationDetail: 'Pintu masuk belakang',
     upvoteCount: 0,
     rejectionReason:
-      'Data contoh: lokasi dan kondisi pada bukti tidak sesuai dengan fasilitas yang dilaporkan.',
+      'Data contoh: foto bukti memperlihatkan area parkir, bukan pintu masuk yang dilaporkan.',
     audit: {
       lead: 'demo',
       started: true,
