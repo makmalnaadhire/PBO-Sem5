@@ -132,6 +132,157 @@
     border: 1px solid var(--input-line);
   }
 
+  /* Ilustrasi hero direktori. Tampil mulai 1024px, sisi kiri mulai 1280px. */
+  .hero-scene {
+    --hero-content-edge: min(50% + 536px, 100% - 24px);
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero-scene-ground {
+    position: absolute;
+    inset: auto 0 0;
+    height: 36px;
+    border-top: 2px solid var(--paint-glint);
+    background: var(--paint-shadow);
+  }
+
+  .hero-scene-left,
+  .hero-scene-right {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    height: 306px;
+    max-width: none;
+  }
+
+  .hero-scene-left {
+    display: none;
+    right: calc(50% + 536px);
+  }
+
+  .hero-scene-right {
+    left: calc(var(--hero-content-edge) - 340px);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-scene {
+      display: block;
+    }
+  }
+
+  /* Di bawah 1200px gambar diperkecil 10% agar pintu tidak terpotong. */
+  @media (min-width: 1200px) {
+    .hero-scene-ground {
+      height: 40px;
+    }
+
+    .hero-scene-left,
+    .hero-scene-right {
+      height: 340px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-scene-left {
+      display: block;
+    }
+  }
+
+  .hero-scene-wall {
+    fill: color-mix(in srgb, var(--paint-glint) 34%, var(--paint-base));
+  }
+
+  .hero-scene-roof {
+    fill: color-mix(in srgb, var(--paint-glint) 62%, var(--paint-base));
+  }
+
+  .hero-scene-far,
+  .hero-scene-leaf {
+    fill: color-mix(in srgb, var(--paint-glint) 20%, var(--paint-base));
+  }
+
+  .hero-scene-glass {
+    fill: var(--paint-base);
+  }
+
+  .hero-scene-door {
+    fill: var(--paint-shadow);
+    stroke: var(--on-paint-muted);
+    stroke-width: 3;
+  }
+
+  .hero-scene-trunk,
+  .hero-scene-rail,
+  .hero-scene-guide,
+  .hero-scene-handle,
+  .hero-scene-tick,
+  .hero-scene-person path,
+  .hero-scene-chair {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hero-scene-trunk {
+    stroke: color-mix(in srgb, var(--paint-glint) 48%, var(--paint-base));
+    stroke-width: 5;
+  }
+
+  .hero-scene-rail {
+    stroke: var(--on-paint-muted);
+    stroke-width: 2.5;
+  }
+
+  .hero-scene-handle {
+    stroke: var(--on-paint);
+    stroke-width: 3;
+  }
+
+  .hero-scene-guide {
+    stroke: var(--score);
+    stroke-width: 1.5;
+  }
+
+  .hero-scene-tape {
+    fill: var(--score);
+  }
+
+  .hero-scene-tick {
+    stroke: var(--on-score);
+    stroke-width: 1;
+    stroke-linecap: butt;
+  }
+
+  .hero-scene-label {
+    fill: var(--on-paint);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .hero-scene-torso {
+    stroke: var(--on-paint);
+  }
+
+  .hero-scene-limb {
+    stroke: var(--paint-glint);
+  }
+
+  .hero-scene-head {
+    fill: var(--on-paint-muted);
+  }
+
+  .hero-scene-head-line {
+    stroke: var(--on-paint-muted);
+  }
+
+  .hero-scene-chair {
+    stroke: var(--on-paint-muted);
+  }
+
   .paint-surface--header {
     min-height: 4.75rem;
   }

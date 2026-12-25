@@ -36,9 +36,7 @@ export function ReportDetailView({ reportId }: { reportId: string }) {
           description="Lihat status terkini, lokasi, bukti foto, dan riwayat perjalanan laporan yang Anda kirim. Catatan internal moderator tetap tidak ditampilkan."
           email={session.user.email}
         >
-          <div className="mx-auto w-full max-w-[640px]">
-            <ReportDetailContent reportId={reportId} />
-          </div>
+          <ReportDetailContent reportId={reportId} />
         </UserLayout>
       )}
     </SessionGate>
@@ -69,9 +67,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
         }
         if (
           error instanceof ApiError &&
-          (error.status === 400 ||
-            error.status === 403 ||
-            error.status === 404)
+          (error.status === 400 || error.status === 403 || error.status === 404)
         ) {
           setState("not-found");
           return;
@@ -151,7 +147,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
           <StatusBadge status={report.status} />
           <h2
             id="report-title"
-            className="mt-3 text-[clamp(1.75rem,4vw,2.125rem)] leading-[1.15] font-extrabold tracking-[-0.02em] break-words text-balance"
+            className="mt-3 max-w-[40ch] text-[clamp(1.75rem,4vw,2.125rem)] leading-[1.15] font-extrabold tracking-[-0.02em] break-words text-balance"
           >
             {report.description}
           </h2>
@@ -210,166 +206,169 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
           </section>
         )}
 
-        <section aria-labelledby="riwayat-status" className="mt-9">
-          <h2
-            id="riwayat-status"
-            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
-          >
-            Perjalanan laporan
-          </h2>
-          {report.timeline.length === 0 ? (
-            <p className="mt-3 max-w-prose text-muted">
-              Belum ada riwayat status yang tercatat untuk laporan ini.
-            </p>
-          ) : (
-            <ol className="mt-5">
-              {report.timeline.map((entry, index) => {
-                const dateLabel = formatDateTime(entry.createdAt);
-                const reason = entry.reason?.trim() ?? "";
-                const isLast = index === report.timeline.length - 1;
+        <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+          <section aria-labelledby="riwayat-status" className="min-w-0">
+            <h2
+              id="riwayat-status"
+              className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
+            >
+              Perjalanan laporan
+            </h2>
+            {report.timeline.length === 0 ? (
+              <p className="mt-3 max-w-prose text-muted">
+                Belum ada riwayat status yang tercatat untuk laporan ini.
+              </p>
+            ) : (
+              <ol className="mt-5">
+                {report.timeline.map((entry, index) => {
+                  const dateLabel = formatDateTime(entry.createdAt);
+                  const reason = entry.reason?.trim() ?? "";
+                  const isLast = index === report.timeline.length - 1;
 
-                return (
-                  <li
-                    key={entry.id}
-                    className={`relative grid grid-cols-[40px_minmax(0,1fr)] gap-3.5 ${
-                      isLast ? "" : "pb-7"
-                    }`}
-                  >
-                    {!isLast && (
+                  return (
+                    <li
+                      key={entry.id}
+                      className={`relative grid grid-cols-[40px_minmax(0,1fr)] gap-3.5 ${
+                        isLast ? "" : "pb-7"
+                      }`}
+                    >
+                      {!isLast && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-10 bottom-0 left-[19px] w-0.5 bg-primary"
+                        />
+                      )}
                       <span
                         aria-hidden="true"
-                        className="absolute top-10 bottom-0 left-[19px] w-0.5 bg-primary"
-                      />
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className="relative z-10 grid h-10 w-10 place-items-center rounded-full border-2 border-primary bg-bg text-primary"
-                    >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                        className="relative z-10 grid h-10 w-10 place-items-center rounded-full border-2 border-primary bg-bg text-primary"
                       >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <StatusBadge status={entry.toStatus} />
-                        {dateLabel && (
-                          <span className="text-sm text-muted">
-                            {dateLabel} WITA
-                          </span>
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <StatusBadge status={entry.toStatus} />
+                          {dateLabel && (
+                            <span className="text-sm text-muted">
+                              {dateLabel} WITA
+                            </span>
+                          )}
+                        </div>
+                        {entry.fromStatus && (
+                          <p className="mt-1.5 text-sm leading-6 text-muted">
+                            Perubahan dari {reportStatusLabel(entry.fromStatus)}{" "}
+                            menjadi {reportStatusLabel(entry.toStatus)}.
+                          </p>
+                        )}
+                        {reason !== "" && (
+                          <p className="mt-1.5 max-w-prose leading-7 break-words whitespace-pre-line">
+                            Alasan: {reason}
+                          </p>
                         )}
                       </div>
-                      {entry.fromStatus && (
-                        <p className="mt-1.5 text-sm leading-6 text-muted">
-                          Perubahan dari{" "}
-                          {reportStatusLabel(entry.fromStatus)} menjadi{" "}
-                          {reportStatusLabel(entry.toStatus)}.
-                        </p>
-                      )}
-                      {reason !== "" && (
-                        <p className="mt-1.5 max-w-prose leading-7 break-words whitespace-pre-line">
-                          Alasan: {reason}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-        </section>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </section>
 
-        <section aria-labelledby="bukti-foto" className="mt-10">
-          <h2
-            id="bukti-foto"
-            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
-          >
-            Foto Anda
-          </h2>
-          {report.media.length === 0 ? (
-            <p className="mt-3 max-w-prose text-muted">
-              Laporan ini tidak memiliki foto bukti yang dapat ditampilkan.
-            </p>
-          ) : (
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">
-              {report.media.map((media, index) => (
-                <figure key={media.id} className="min-w-0">
-                  <img
-                    src={media.url}
-                    alt={`Foto bukti ${index + 1}: ${media.originalName}`}
-                    width={640}
-                    height={480}
-                    loading="lazy"
-                    decoding="async"
-                    className="block aspect-[4/3] w-full rounded-lg border border-line bg-track object-contain"
-                  />
-                  <figcaption className="mt-2 text-sm leading-6 text-muted">
-                    <p className="break-all font-medium text-text">
-                      {media.originalName}
-                    </p>
-                    <p>{formatFileSize(media.sizeBytes)}</p>
-                    <a
-                      href={media.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-inline mt-1 inline-flex min-h-11 items-center"
-                      aria-label={`Buka foto ${index + 1} (${media.originalName}) di tab baru`}
-                    >
-                      Buka foto
-                    </a>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-        </section>
+          <div className="min-w-0">
+            <section aria-labelledby="bukti-foto">
+              <h2
+                id="bukti-foto"
+                className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
+              >
+                Foto Anda
+              </h2>
+              {report.media.length === 0 ? (
+                <p className="mt-3 max-w-prose text-muted">
+                  Laporan ini tidak memiliki foto bukti yang dapat ditampilkan.
+                </p>
+              ) : (
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  {report.media.map((media, index) => (
+                    <figure key={media.id} className="min-w-0">
+                      <img
+                        src={media.url}
+                        alt={`Foto bukti ${index + 1}: ${media.originalName}`}
+                        width={640}
+                        height={480}
+                        loading="lazy"
+                        decoding="async"
+                        className="block aspect-[4/3] w-full rounded-lg border border-line bg-track object-contain"
+                      />
+                      <figcaption className="mt-2 text-sm leading-6 text-muted">
+                        <p className="break-all font-medium text-text">
+                          {media.originalName}
+                        </p>
+                        <p>{formatFileSize(media.sizeBytes)}</p>
+                        <a
+                          href={media.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-inline mt-1 inline-flex min-h-11 items-center"
+                          aria-label={`Buka foto ${index + 1} (${media.originalName}) di tab baru`}
+                        >
+                          Buka foto
+                        </a>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </section>
 
-        <section aria-labelledby="ringkasan-laporan" className="mt-10">
-          <h2
-            id="ringkasan-laporan"
-            className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
-          >
-            Detail laporan
-          </h2>
-          <dl className="mt-4 divide-y divide-line border-y border-line">
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-              <dt className="font-semibold">Lokasi detail</dt>
-              <dd className="max-w-prose break-words whitespace-pre-line">
-                {report.locationDetail}
-              </dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-              <dt className="font-semibold">Institusi</dt>
-              <dd className="break-words">{report.institution.name}</dd>
-            </div>
-            {createdLabel && (
-              <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt className="font-semibold">Dikirim</dt>
-                <dd>{createdLabel} WITA</dd>
-              </div>
-            )}
-            {updatedLabel && (
-              <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt className="font-semibold">Diperbarui</dt>
-                <dd>{updatedLabel} WITA</dd>
-              </div>
-            )}
-            {archivedLabel && (
-              <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt className="font-semibold">Diarsipkan</dt>
-                <dd>{archivedLabel} WITA</dd>
-              </div>
-            )}
-          </dl>
-        </section>
+            <section aria-labelledby="ringkasan-laporan" className="mt-10">
+              <h2
+                id="ringkasan-laporan"
+                className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
+              >
+                Detail laporan
+              </h2>
+              <dl className="mt-4 divide-y divide-line border-y border-line">
+                <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                  <dt className="font-semibold">Lokasi detail</dt>
+                  <dd className="max-w-prose break-words whitespace-pre-line">
+                    {report.locationDetail}
+                  </dd>
+                </div>
+                <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                  <dt className="font-semibold">Institusi</dt>
+                  <dd className="break-words">{report.institution.name}</dd>
+                </div>
+                {createdLabel && (
+                  <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt className="font-semibold">Dikirim</dt>
+                    <dd>{createdLabel} WITA</dd>
+                  </div>
+                )}
+                {updatedLabel && (
+                  <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt className="font-semibold">Diperbarui</dt>
+                    <dd>{updatedLabel} WITA</dd>
+                  </div>
+                )}
+                {archivedLabel && (
+                  <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt className="font-semibold">Diarsipkan</dt>
+                    <dd>{archivedLabel} WITA</dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          </div>
+        </div>
       </div>
     );
   }

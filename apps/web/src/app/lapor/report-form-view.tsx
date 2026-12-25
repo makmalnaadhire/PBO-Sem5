@@ -9,6 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import { Field, fieldDescribedBy } from "@/components/form-field";
+import { LedgerList } from "@/components/ledger-list";
 import { ProgressContent } from "@/components/progress-button";
 import { SessionGate } from "@/components/session-gate";
 import { SuccessCheckmark } from "@/components/success-checkmark";
@@ -60,6 +61,27 @@ const LOCATION_HINT =
   "Contoh: Lantai 2, dekat loket 3. Sebutkan lantai, ruang, atau patokan terdekat. 3 sampai 500 karakter.";
 const PHOTO_HINT =
   "Contoh: foto tangga tanpa pegangan tangan. Wajib 1 sampai 5 foto. Format JPEG, PNG, atau WebP, maksimal 5 MB per foto.";
+
+const REPORT_FLOW = [
+  {
+    title: "Admin menugaskan auditor",
+    description:
+      "Laporan dengan dukungan terbanyak didahulukan, lalu yang paling lama menunggu.",
+  },
+  {
+    title: "Auditor meninjau bukti",
+    description:
+      "Foto dan lokasi diperiksa lebih dulu. Laporan dapat ditolak jika buktinya tidak sesuai.",
+  },
+  {
+    title: "Audit empat tahap",
+    description: "Auditor memeriksa gedung dan memberi nilai di setiap tahap.",
+  },
+  {
+    title: "Skor terbit",
+    description: "Skor tampil di halaman institusi dan dapat dilihat siapa saja.",
+  },
+];
 
 interface OptionsState {
   status: "loading" | "error" | "ready";
@@ -170,8 +192,26 @@ export function ReportFormView({
           description="Pilih institusi aktif di Kota Balikpapan, jelaskan kendala aksesibilitas yang Anda temui, dan unggah foto bukti. Laporan baru tercatat dengan status Terkirim."
           email={session.user.email}
         >
-          <div className="mx-auto w-full max-w-[640px]">
-            <ReportFormContent initialInstitutionId={initialInstitutionId} />
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-14">
+            <div className="min-w-0">
+              <ReportFormContent initialInstitutionId={initialInstitutionId} />
+            </div>
+            <aside
+              aria-labelledby="alur-laporan-title"
+              className="min-w-0 max-w-[640px]"
+            >
+              <h2
+                id="alur-laporan-title"
+                className="mb-4 text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]"
+              >
+                Setelah laporan dikirim
+              </h2>
+              <LedgerList items={REPORT_FLOW} />
+              <p className="mt-2 border-t border-line pt-4 text-sm leading-6 text-muted">
+                Nama dan foto bukti Anda tidak tampil di halaman publik. Pantau
+                perkembangannya di Laporan saya.
+              </p>
+            </aside>
           </div>
         </UserLayout>
       )}

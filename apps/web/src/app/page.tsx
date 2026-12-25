@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
+import { HeroScene } from "@/components/hero-scene";
 import { ScoreTape } from "@/components/ScoreTape";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -115,8 +116,9 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="paint-surface">
+        <HeroScene />
         <SiteHeader embedded />
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10">
+        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 lg:pr-[384px] lg:pb-[4.5rem]">
           <h1
             id="home-title"
             className="max-w-[17ch] text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-on-paint"
