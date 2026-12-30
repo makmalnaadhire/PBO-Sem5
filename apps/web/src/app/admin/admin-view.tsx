@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdminLayout } from "@/components/admin-layout";
+import { ScoreOdometer } from "@/components/score-odometer";
 import { SessionGate } from "@/components/session-gate";
 import { StatusBadge } from "@/components/status-badge";
 import { ApiError } from "@/lib/api";
@@ -124,8 +125,8 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
           >
             <div className="flex flex-wrap items-center gap-x-12 gap-y-6">
               <div className="flex min-w-0 flex-[1_1_340px] items-center gap-6">
-                <span className="text-[5.75rem] leading-[0.85] font-extrabold tracking-[-0.05em] text-score tabular-nums">
-                  {queue.length}
+                <span className="score-odometer-frame text-[5.75rem] leading-[0.85] font-extrabold tracking-[-0.05em] text-score tabular-nums">
+                  <ScoreOdometer score={queue.length} />
                 </span>
                 <p className="max-w-[16ch] text-[1.25rem] leading-[1.35] font-bold text-on-paint">
                   laporan belum punya auditor
@@ -263,7 +264,7 @@ function AdminDashboard({ session }: { session: SessionResponse }) {
                       className="block h-2.5 overflow-hidden rounded-full bg-track"
                     >
                       <span
-                        className="block h-full rounded-full bg-primary"
+                        className="status-bar-fill block h-full rounded-full bg-primary"
                         style={{ width }}
                       />
                     </span>

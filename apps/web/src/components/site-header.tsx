@@ -12,6 +12,11 @@ import { useCurrentUser } from "@/lib/use-current-user";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 
+const INFO_LINKS = [
+  { href: "/cara-kerja", label: "Cara kerja" },
+  { href: "/tentang", label: "Tentang" },
+];
+
 interface SiteHeaderProps {
   minimal?: boolean;
   embedded?: boolean;
@@ -63,6 +68,17 @@ export function SiteHeader({
             >
               Direktori
             </Link>
+            {!minimal &&
+              INFO_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="on-paint-link"
+                >
+                  {link.label}
+                </Link>
+              ))}
             {session.status === "loading" && (
               <span
                 className="inline-flex min-h-11 items-center text-[0.9375rem] text-on-paint-muted"

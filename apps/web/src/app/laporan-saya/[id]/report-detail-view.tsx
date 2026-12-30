@@ -219,7 +219,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
                 Belum ada riwayat status yang tercatat untuk laporan ini.
               </p>
             ) : (
-              <ol className="mt-5">
+              <ol className="timeline mt-5">
                 {report.timeline.map((entry, index) => {
                   const dateLabel = formatDateTime(entry.createdAt);
                   const reason = entry.reason?.trim() ?? "";
@@ -235,7 +235,7 @@ function ReportDetailContent({ reportId }: { reportId: string }) {
                       {!isLast && (
                         <span
                           aria-hidden="true"
-                          className="absolute top-10 bottom-0 left-[19px] w-0.5 bg-primary"
+                          className="timeline-line absolute top-10 bottom-0 left-[19px] w-0.5 bg-primary"
                         />
                       )}
                       <span
