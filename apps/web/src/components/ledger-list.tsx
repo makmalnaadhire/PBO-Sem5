@@ -5,7 +5,7 @@ interface LedgerItem {
 
 export function LedgerList({ items }: { items: LedgerItem[] }) {
   return (
-    <ol className="divide-y divide-line border-t border-line">
+    <ol className="ledger-list divide-y divide-line border-t border-line">
       {items.map((item, index) => (
         <li
           key={item.title}

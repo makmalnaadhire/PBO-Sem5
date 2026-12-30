@@ -16,7 +16,7 @@ const rampY = (x: number) => GROUND - (x - RAMP_START) / 12;
 function MeasureTape({ x, y, width }: { x: number; y: number; width: number }) {
   const ticks = Math.floor(width / 7);
   return (
-    <g>
+    <g className="hero-scene-measure">
       <rect
         x={x}
         y={y}
@@ -39,13 +39,15 @@ function MeasureTape({ x, y, width }: { x: number; y: number; width: number }) {
 function Tree({ x, scale = 1 }: { x: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${GROUND}) scale(${scale})`}>
-      <path
-        d="M0 0V-112M0 -62L20 -86M0 -48L-18 -70"
-        className="hero-scene-trunk"
-      />
-      <circle cx={-20} cy={-96} r={28} className="hero-scene-leaf" />
-      <circle cx={22} cy={-104} r={30} className="hero-scene-leaf" />
-      <circle cx={0} cy={-134} r={34} className="hero-scene-leaf" />
+      <g className="hero-scene-tree">
+        <path
+          d="M0 0V-112M0 -62L20 -86M0 -48L-18 -70"
+          className="hero-scene-trunk"
+        />
+        <circle cx={-20} cy={-96} r={28} className="hero-scene-leaf" />
+        <circle cx={22} cy={-104} r={30} className="hero-scene-leaf" />
+        <circle cx={0} cy={-134} r={34} className="hero-scene-leaf" />
+      </g>
     </g>
   );
 }
@@ -190,7 +192,7 @@ export function HeroScene() {
           <path
             d="M-21 -60L-43 -1"
             strokeWidth={2.5}
-            className="hero-scene-torso"
+            className="hero-scene-torso hero-scene-cane"
           />
         </g>
 
@@ -205,41 +207,48 @@ export function HeroScene() {
           transform={`translate(134 ${rampY(134)}) rotate(-4.76)`}
           className="hero-scene-person"
         >
-          <path
-            d="M3 -38H26L33 -12H41"
-            strokeWidth={8}
-            className="hero-scene-limb"
-          />
-          <path
-            d="M0 -42L2 -66"
-            strokeWidth={17}
-            className="hero-scene-torso"
-          />
-          <circle cx={6} cy={-87} r={9.5} className="hero-scene-head" />
-          <path
-            d="M-21 -64H-13L-9 -30H24L31 -7"
-            strokeWidth={3}
-            className="hero-scene-chair"
-          />
-          <circle
-            cx={0}
-            cy={-21}
-            r={19.5}
-            strokeWidth={3}
-            className="hero-scene-chair"
-          />
-          <circle
-            cx={30}
-            cy={-6}
-            r={4.5}
-            strokeWidth={3}
-            className="hero-scene-chair"
-          />
-          <path
-            d="M3 -66L15 -50L9 -39"
-            strokeWidth={6}
-            className="hero-scene-head-line"
-          />
+          <g className="hero-scene-rider">
+            <path
+              d="M3 -38H26L33 -12H41"
+              strokeWidth={8}
+              className="hero-scene-limb"
+            />
+            <path
+              d="M0 -42L2 -66"
+              strokeWidth={17}
+              className="hero-scene-torso"
+            />
+            <circle cx={6} cy={-87} r={9.5} className="hero-scene-head" />
+            <path
+              d="M-21 -64H-13L-9 -30H24L31 -7"
+              strokeWidth={3}
+              className="hero-scene-chair"
+            />
+            <circle
+              cx={0}
+              cy={-21}
+              r={19.5}
+              strokeWidth={3}
+              className="hero-scene-chair"
+            />
+            <path
+              d="M0 -40V-2M-19 -21H19M-13.4 -34.4L13.4 -7.6M-13.4 -7.6L13.4 -34.4"
+              strokeWidth={1}
+              className="hero-scene-chair hero-scene-spokes"
+            />
+            <circle
+              cx={30}
+              cy={-6}
+              r={4.5}
+              strokeWidth={3}
+              className="hero-scene-chair"
+            />
+            <path
+              d="M3 -66L15 -50L9 -39"
+              strokeWidth={6}
+              className="hero-scene-head-line"
+            />
+          </g>
         </g>
 
         {/* Pegangan setinggi 65 dan 80 cm */}

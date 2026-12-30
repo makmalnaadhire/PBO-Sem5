@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { Reveal } from "@/components/reveal";
 import { ScoreOdometer } from "@/components/score-odometer";
 import { ScoreTape } from "@/components/ScoreTape";
 import { SiteFooter } from "@/components/site-footer";
@@ -258,7 +259,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
 
         <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
-            <div className="min-w-0 flex-[1_1_480px]">
+            <div className="enter-stagger min-w-0 flex-[1_1_480px]">
               <h1 className="max-w-[24ch] text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] break-words text-balance text-on-paint">
                 {institution.name}
               </h1>
@@ -452,7 +453,8 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                         const zoneScore = formatScoreValue(zone.score);
                         const barWidth = `${Math.min(100, Math.max(0, zone.score))}%`;
                         return (
-                          <section
+                          <Reveal
+                            as="section"
                             key={`${zone.zoneName}-${zoneIndex}`}
                             aria-labelledby={`skor-zona-${zoneIndex}`}
                             className="border-b border-line py-5"
@@ -476,7 +478,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                               className="mt-3 h-2.5 overflow-hidden rounded-sm bg-track"
                             >
                               <div
-                                className="h-full bg-primary"
+                                className="zone-bar-fill h-full bg-primary"
                                 style={{ width: barWidth }}
                               />
                             </div>
@@ -507,7 +509,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                                 Belum ada indikator pada zona ini.
                               </p>
                             )}
-                          </section>
+                          </Reveal>
                         );
                       })}
                     </div>
@@ -568,7 +570,8 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                       report.locationDetail || "Lokasi belum dirinci.";
 
                     return (
-                      <article
+                      <Reveal
+                        as="article"
                         key={report.id}
                         aria-labelledby={`laporan-${report.id}-deskripsi`}
                         className="surface-panel p-5"
@@ -667,7 +670,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
                             </Link>
                           )}
                         </div>
-                      </article>
+                      </Reveal>
                     );
                   })}
                 </div>

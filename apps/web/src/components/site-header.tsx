@@ -50,7 +50,7 @@ export function SiteHeader({
         </Link>
         <div
           id={menuId}
-          className={`${menuOpen ? "flex" : "hidden"} order-3 w-full min-w-0 flex-col items-stretch gap-3 md:order-2 md:col-start-2 md:row-start-1 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-5 md:gap-y-1`}
+          className={`${menuOpen ? "site-menu--open flex" : "hidden"} order-3 w-full min-w-0 flex-col items-stretch gap-3 md:order-2 md:col-start-2 md:row-start-1 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-5 md:gap-y-1`}
         >
           <nav
             aria-label="Navigasi utama"

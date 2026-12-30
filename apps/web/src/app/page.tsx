@@ -1,15 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 import { HeroScene } from "@/components/hero-scene";
+import { ScoreOdometer } from "@/components/score-odometer";
 import { ScoreTape } from "@/components/ScoreTape";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ApiError } from "@/lib/api";
 import { fetchDirectory } from "@/lib/directory";
 import { formatDate } from "@/lib/format";
-import { formatScoreValue, scoreCategory } from "@/lib/score";
+import { scoreCategory } from "@/lib/score";
 import { areaLabelForUser, homeForUser } from "@/lib/session";
 import type { DirectoryInstitutionSummary } from "@/lib/types";
 import { useCurrentUser } from "@/lib/use-current-user";
@@ -118,7 +124,7 @@ export default function Home() {
       <div className="paint-surface">
         <HeroScene />
         <SiteHeader embedded />
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 lg:pr-[384px] lg:pb-[4.5rem]">
+        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 lg:pr-[384px] lg:pb-[4.5rem] enter-stagger">
           <h1
             id="home-title"
             className="max-w-[17ch] text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-on-paint"
@@ -308,7 +314,7 @@ export default function Home() {
                       aria-label="Daftar institusi aktif"
                       className="border-t-2 border-text"
                     >
-                      {institutions.map((institution) => {
+                      {institutions.map((institution, index) => {
                         const category =
                           institution.latestScore !== null
                             ? scoreCategory(institution.latestScore)
@@ -320,14 +326,22 @@ export default function Home() {
                         return (
                           <li
                             key={institution.id}
-                            className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-line py-6"
+                            className="directory-row flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-line py-6"
+                            style={
+                              {
+                                "--row": Math.min(index, 7),
+                              } as CSSProperties
+                            }
                           >
                             {institution.latestScore !== null ? (
                               <span
-                                className="w-[10rem] flex-none text-[3.75rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
-                                aria-label={`Skor ${formatScoreValue(institution.latestScore)} dari 100`}
+                                className="score-odometer-frame w-[10rem] flex-none text-[3.75rem] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
                               >
-                                {formatScoreValue(institution.latestScore)}
+                                <span className="sr-only">Skor </span>
+                                <ScoreOdometer
+                                  score={institution.latestScore}
+                                />
+                                <span className="sr-only"> dari 100</span>
                               </span>
                             ) : (
                               <span
@@ -356,6 +370,7 @@ export default function Home() {
                                   <ScoreTape
                                     score={institution.latestScore}
                                     height={26}
+                                    animated
                                   />
                                   <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[0.9375rem]">
                                     <strong>{category.label}</strong>
