@@ -129,7 +129,7 @@ export default function Home() {
             id="home-title"
             className="max-w-[17ch] text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-on-paint"
           >
-            Cek aksesibilitas gedung publik di Balikpapan
+            Cek aksesibilitas fasilitas publik di Balikpapan
           </h1>
 
           <form

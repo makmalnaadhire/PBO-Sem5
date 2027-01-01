@@ -50,7 +50,7 @@ export function areaLabelForUser(
   if (user.role === "auditor") {
     return user.status === "active" ? "Area auditor" : "Status auditor";
   }
-  return "Area pengguna";
+  return "Akun";
 }
 
 export function decideAccess(

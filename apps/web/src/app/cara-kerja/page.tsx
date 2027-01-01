@@ -27,7 +27,7 @@ const STEPS = [
     body: "Laporan yang tidak valid ditolak, dan alasannya disampaikan ke pelapor.",
   },
   {
-    title: "Gedung diaudit dalam empat tahap",
+    title: "Lokasi diaudit dalam empat tahap",
     body: "Setiap indikator diberi nilai 0 sampai 100 beserta temuannya.",
   },
   {
@@ -40,7 +40,7 @@ export default function CaraKerjaPage() {
   return (
     <InfoPage
       title="Dari laporan warga menjadi skor"
-      lead="Skor EduTrax berasal dari sembilan hal yang diukur langsung di gedung. Pintu masuk berbobot paling besar, karena fasilitas di dalam tidak berguna kalau orang tidak bisa masuk."
+      lead="Skor EduTrax berasal dari sembilan hal yang diukur langsung di lokasi. Pintu masuk berbobot paling besar, karena fasilitas di dalam tidak berguna kalau orang tidak bisa masuk."
       heroExtra={<StageTape />}
     >
       <section aria-labelledby="alur">

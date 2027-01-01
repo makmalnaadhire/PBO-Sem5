@@ -75,7 +75,7 @@ const REPORT_FLOW = [
   },
   {
     title: "Audit empat tahap",
-    description: "Auditor memeriksa gedung dan memberi nilai di setiap tahap.",
+    description: "Auditor memeriksa lokasi dan memberi nilai di setiap tahap.",
   },
   {
     title: "Skor terbit",

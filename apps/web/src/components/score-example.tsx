@@ -16,7 +16,7 @@ export function ScoreExample() {
     <div className="surface-panel grid gap-x-12 gap-y-8 p-5 sm:p-7 lg:grid-cols-2">
       <fieldset className="min-w-0">
         <legend className="text-lg font-bold">
-          Berapa nilai ramp gedung ini?
+          Berapa nilai ramp tempat ini?
         </legend>
         <p className="mt-1 text-[0.9375rem] leading-6 text-muted">
           Delapan indikator lain dianggap sempurna, yaitu 100.

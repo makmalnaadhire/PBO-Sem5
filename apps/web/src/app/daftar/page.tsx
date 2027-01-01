@@ -36,7 +36,7 @@ export default function DaftarPage() {
             ]}
           />
           <p className="mt-4 text-sm leading-6 text-muted">
-            Setelah akun dibuat, Anda langsung masuk ke area pengguna atau
+            Setelah akun dibuat, Anda langsung masuk ke akun Anda atau
             kembali ke halaman yang Anda tuju.
           </p>
         </div>

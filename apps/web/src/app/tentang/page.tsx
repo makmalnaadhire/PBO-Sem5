@@ -16,7 +16,7 @@ const ROLES = [
   },
   {
     name: "Auditor",
-    task: "Memeriksa bukti laporan, mengukur gedung dalam empat tahap, lalu mengonfirmasi penerbitan skor.",
+    task: "Memeriksa bukti laporan, mengukur lokasi dalam empat tahap, lalu mengonfirmasi penerbitan skor.",
   },
   {
     name: "Monitor",

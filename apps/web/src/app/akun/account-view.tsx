@@ -38,7 +38,7 @@ export function AccountView() {
       {(session) => (
         <UserLayout
           active="ringkasan"
-          kicker="Area pengguna"
+          kicker="Akun"
           title={`Halo, ${session.user.fullName}`}
           description="Laporkan kendala aksesibilitas di institusi dan fasilitas publik Kota Balikpapan, pantau status laporan yang Anda kirim, dan kelola institusi yang Anda simpan."
           email={session.user.email}
