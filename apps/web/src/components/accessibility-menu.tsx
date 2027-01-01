@@ -23,6 +23,8 @@ import { ModalDialog } from "./modal-dialog";
 interface AccessibilityMenuProps {
   onPaint?: boolean;
   className?: string;
+  /** Tampilkan tulisan "Tampilan" di samping ikon mulai 900px. */
+  showLabel?: boolean;
 }
 
 const THEME_OPTIONS: Array<{ value: ThemePreference; label: string }> = [
@@ -77,6 +79,7 @@ function AccessibilityIcon() {
 export function AccessibilityMenu({
   onPaint = true,
   className = "",
+  showLabel = false,
 }: AccessibilityMenuProps) {
   const [open, setOpen] = useState(false);
   const [tooltipVisible, setTooltipVisible] = useState(false);
@@ -188,7 +191,7 @@ export function AccessibilityMenu({
       <button
         ref={triggerRef}
         type="button"
-        className={`accessibility-trigger${onPaint ? " on-paint-control" : " btn-secondary btn-small"}${className ? ` ${className}` : ""}`}
+        className={`accessibility-trigger${showLabel ? " accessibility-trigger--labelled" : ""}${onPaint ? " on-paint-control" : " btn-secondary btn-small"}${className ? ` ${className}` : ""}`}
         aria-label="Tampilan dan aksesibilitas"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -208,6 +211,9 @@ export function AccessibilityMenu({
         onBlur={closeTooltip}
       >
         <AccessibilityIcon />
+        {showLabel && (
+          <span className="accessibility-trigger-label">Tampilan</span>
+        )}
       </button>
       {tooltip}
 

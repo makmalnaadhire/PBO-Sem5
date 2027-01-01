@@ -19,7 +19,7 @@ export function homeForUser(
   if (user.role === "auditor") {
     return user.status === "active" ? "/auditor" : "/auditor/status";
   }
-  return "/akun";
+  return "/laporan-saya";
 }
 
 export function isAreaPathForUser(
@@ -50,7 +50,7 @@ export function areaLabelForUser(
   if (user.role === "auditor") {
     return user.status === "active" ? "Area auditor" : "Status auditor";
   }
-  return "Akun";
+  return "Laporan saya";
 }
 
 export function decideAccess(

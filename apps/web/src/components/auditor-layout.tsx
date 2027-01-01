@@ -75,7 +75,7 @@ export function AuditorLayout({
             >
               <nav
                 aria-label="Navigasi auditor"
-                className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-1"
+                className="site-nav"
               >
                 {NAV_ITEMS.map((item) => {
                   const isActive = item.section === active;

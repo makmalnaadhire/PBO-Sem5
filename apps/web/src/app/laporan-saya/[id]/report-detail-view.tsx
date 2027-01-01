@@ -28,13 +28,15 @@ function formatFileSize(bytes: number): string {
 export function ReportDetailView({ reportId }: { reportId: string }) {
   return (
     <SessionGate allow="user">
-      {(session) => (
+      {() => (
         <UserLayout
-          active="laporan"
-          kicker="Pantau status laporan"
           title="Detail laporan"
           description="Lihat status terkini, lokasi, bukti foto, dan riwayat perjalanan laporan yang Anda kirim. Catatan internal moderator tetap tidak ditampilkan."
-          email={session.user.email}
+          back={
+            <Link href="/laporan-saya" className="link-inline">
+              Kembali ke Laporan saya
+            </Link>
+          }
         >
           <ReportDetailContent reportId={reportId} />
         </UserLayout>

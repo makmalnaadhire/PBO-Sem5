@@ -413,7 +413,7 @@ export class AuthService {
         ? '/admin'
         : user.role === 'auditor'
           ? '/auditor'
-          : '/akun';
+          : '/laporan-saya';
 
     return sanitizeNextPath(next) ?? homePath;
   }

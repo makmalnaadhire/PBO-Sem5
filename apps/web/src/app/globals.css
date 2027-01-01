@@ -139,6 +139,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
     pointer-events: none;
   }
 
@@ -361,6 +362,475 @@
     text-decoration-color: var(--score);
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
+  }
+
+  /*
+   * Header publik. Di atas halaman menyatu dengan latar, lalu mengecil menjadi
+   * kapsul melayang saat digulir.
+   */
+  .paint-surface:has(> .site-bar) {
+    padding-top: 4.75rem;
+  }
+
+  .site-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .site-bar-inner {
+    max-height: 100dvh;
+    padding: 0.9375rem 1.25rem;
+    overflow-y: auto;
+    border: 1px solid transparent;
+    border-radius: 0;
+    pointer-events: auto;
+  }
+
+  .site-bar[data-floating],
+  .site-bar[data-menu-open] {
+    padding: 0.5rem 0.75rem 0;
+  }
+
+  .site-bar[data-floating] .site-bar-inner,
+  .site-bar[data-menu-open] .site-bar-inner {
+    max-height: calc(100dvh - 1rem);
+    padding: 0.4375rem 0.75rem 0.4375rem 1rem;
+    border-color: color-mix(in srgb, var(--paint-glint) 60%, transparent);
+    border-radius: 1.75rem;
+    background: color-mix(in srgb, var(--paint-base) 96%, transparent);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 28%);
+    backdrop-filter: blur(12px);
+  }
+
+  .site-bar[data-menu-open] .site-bar-inner {
+    padding-bottom: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-bar-inner {
+      max-height: none;
+      padding-inline: 1.5rem;
+      overflow: visible;
+    }
+
+    .site-bar[data-floating] {
+      padding: 0.625rem 1.5rem 0;
+    }
+
+    .site-bar[data-menu-open]:not([data-floating]) {
+      padding: 0;
+    }
+
+    .site-bar[data-floating] .site-bar-inner {
+      max-height: none;
+      padding: 0.375rem 0.75rem 0.375rem 1.25rem;
+    }
+
+    .site-bar[data-menu-open]:not([data-floating]) .site-bar-inner {
+      max-height: none;
+      padding: 0.9375rem 1.5rem;
+      border-color: transparent;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .site-bar .site-nav .on-paint-link,
+    .site-bar .site-guest .on-paint-link,
+    .site-bar .site-guest-register,
+    .site-bar .accessibility-trigger,
+    .site-bar .user-menu-trigger {
+      border-radius: 999px;
+    }
+
+    .site-bar .site-nav .on-paint-link {
+      padding-inline: 0.75rem;
+    }
+
+    .site-bar .site-nav .on-paint-link[aria-current="page"] {
+      background: color-mix(in srgb, var(--on-paint) 14%, transparent);
+      text-decoration-color: transparent;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-bar-inner {
+      padding-inline: 2rem;
+    }
+  }
+
+  html[data-motion="full"] .site-bar {
+    transition: padding 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-motion="full"] .site-bar-inner {
+    transition:
+      padding 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  @media print {
+    .site-bar {
+      position: absolute;
+    }
+  }
+
+  .site-nav .on-paint-link {
+    gap: 0.5rem;
+  }
+
+  .site-nav-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
+  /*
+   * Isi header diringkas bertahap supaya tetap satu baris. Batasnya memakai rem
+   * pada container query, jadi ikut berubah saat teks diperbesar.
+   */
+  .site-bar {
+    container: site-bar / inline-size;
+  }
+
+  @container site-bar (max-width: 21rem) {
+    .site-wordmark {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @container site-bar (max-width: 25rem) {
+    html[data-text-spacing="loose"] .site-wordmark {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .site-bar .site-nav {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    @container site-bar (max-width: 62rem) {
+      .site-nav-icon {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 54rem) {
+      .site-bar .accessibility-trigger-label {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 43rem) {
+      .user-menu-name,
+      .site-wordmark,
+      .site-guest-extra {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .site-bar .site-nav {
+        gap: 0;
+      }
+
+      .site-bar .site-nav .on-paint-link {
+        padding-inline: 0.5rem;
+      }
+
+      /* Tautan Tentang tetap ada di kaki halaman. */
+      .site-bar[data-guest] .site-nav > :last-child {
+        display: none;
+      }
+    }
+
+    /* Jarak huruf longgar membuat teks lebih lebar, jadi batasnya dinaikkan. */
+    @container site-bar (max-width: 76rem) {
+      html[data-text-spacing="loose"] .site-nav-icon {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 66rem) {
+      html[data-text-spacing="loose"] .accessibility-trigger-label {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 54rem) {
+      html[data-text-spacing="loose"] .user-menu-name,
+      html[data-text-spacing="loose"] .site-wordmark,
+      html[data-text-spacing="loose"] .site-guest-extra {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      html[data-text-spacing="loose"] .site-bar .site-nav {
+        gap: 0;
+      }
+
+      html[data-text-spacing="loose"] .site-bar .site-nav .on-paint-link {
+        padding-inline: 0.5rem;
+      }
+
+      /* Tautan Tentang tetap ada di kaki halaman. */
+      html[data-text-spacing="loose"] .site-bar[data-guest] .site-nav > :last-child {
+        display: none;
+      }
+    }
+  }
+
+  .on-paint-link[aria-current="page"] .site-nav-icon {
+    color: var(--score);
+  }
+
+  /* Navigasi header. Lebar total tiap tautan sama dengan sebelumnya. */
+  .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .site-nav .on-paint-link {
+    padding-inline: 0;
+  }
+
+  @media (min-width: 768px) {
+    .on-paint-control.accessibility-trigger--labelled {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .site-nav {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+
+    .site-nav .on-paint-link,
+    .site-guest .on-paint-link {
+      padding-inline: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .site-nav .on-paint-link:not([aria-current="page"]) {
+      color: var(--on-paint-muted);
+    }
+
+    .site-nav .on-paint-link:not([aria-current="page"]):hover,
+    .site-guest .on-paint-link:hover {
+      background: var(--paint-shadow);
+      color: var(--on-paint);
+      text-decoration-color: transparent;
+    }
+  }
+
+  .site-guest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .site-guest-register {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 8px;
+    background: var(--on-paint);
+    color: var(--paint-base);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-guest-register:hover {
+    background: var(--on-paint-muted);
+    color: var(--paint-base);
+  }
+
+  @media (min-width: 768px) {
+    .site-guest {
+      gap: 0.25rem;
+    }
+
+    .site-account-loading {
+      width: 9rem;
+      height: 2.75rem;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--paint-shadow) 58%, transparent);
+    }
+  }
+
+  .accessibility-trigger-label {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .on-paint-control.accessibility-trigger--labelled {
+      width: auto;
+      gap: 0.5rem;
+      padding: 0 0.75rem;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .on-paint-control.accessibility-trigger--labelled:hover {
+      border-color: transparent;
+    }
+
+    .accessibility-trigger-label {
+      display: inline;
+    }
+  }
+
+  .user-menu {
+    position: relative;
+    z-index: 40;
+    min-width: 0;
+  }
+
+  .user-menu-trigger {
+    display: none;
+    gap: 0.5rem;
+    padding: 0 0.75rem 0 0.5rem;
+  }
+
+  .on-paint-control.user-menu-trigger {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .on-paint-control.user-menu-trigger[data-active],
+  .on-paint-control.user-menu-trigger:hover,
+  .on-paint-control.user-menu-trigger[aria-expanded="true"] {
+    border-color: transparent;
+    background: var(--paint-shadow);
+  }
+
+  .user-menu-chevron {
+    flex: none;
+  }
+
+  .user-menu-trigger[aria-expanded="true"] .user-menu-chevron {
+    transform: rotate(180deg);
+  }
+
+  html[data-motion="full"] .user-menu-chevron {
+    transition: transform 200ms ease-out;
+  }
+
+  .user-menu-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--on-paint);
+    color: var(--paint-base);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .user-menu-panel {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--paint-glint);
+    color: var(--on-paint);
+  }
+
+  .user-menu-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .user-menu-links .on-paint-link {
+    padding-inline: 0;
+  }
+
+  .user-menu-logout {
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .user-menu-trigger {
+      display: inline-flex;
+    }
+
+    .user-menu-panel {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      transform-origin: top right;
+      position: absolute;
+      top: calc(100% + 0.875rem);
+      right: 0;
+      width: 16rem;
+      max-width: calc(100vw - 2rem);
+      padding: 1rem;
+      border: 1px solid var(--paint-glint);
+      border-radius: 12px;
+      background: var(--paint-base);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+    }
+
+    .user-menu-panel[data-open="true"] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Menutup lebih cepat daripada membuka. Mati saat "Kurangi animasi". */
+    html[data-motion="full"] .user-menu-panel {
+      transition:
+        opacity 120ms ease-in,
+        transform 120ms ease-in,
+        visibility 0s linear 120ms;
+    }
+
+    html[data-motion="full"] .user-menu-panel[data-open="true"] {
+      transition:
+        opacity 180ms ease-out,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
+    }
+
+    .user-menu-links {
+      align-items: stretch;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--paint-glint);
+    }
+
+    .user-menu-logout {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--paint-glint);
+    }
   }
 
   .admin-nav-link {

@@ -17,13 +17,10 @@ const PRIVACY_NOTE =
 export function BookmarkView() {
   return (
     <SessionGate allow="user">
-      {(session) => (
+      {() => (
         <UserLayout
-          active="bookmark"
-          kicker="Institusi yang dipantau"
           title="Bookmark institusi"
           description="Institusi dan fasilitas publik yang Anda simpan untuk dipantau kembali, lengkap dengan skor terbaru yang sudah terbit. Daftar bookmark bersifat privat dan hanya terlihat oleh akun Anda."
-          email={session.user.email}
         >
           <BookmarkContent />
         </UserLayout>

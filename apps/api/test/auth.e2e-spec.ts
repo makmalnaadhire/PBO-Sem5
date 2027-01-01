@@ -124,7 +124,7 @@ describe('Auth (e2e)', () => {
       status: 'active',
     });
     expect(response.body.auditorProfile).toBeNull();
-    expect(response.body.redirectTo).toBe('/akun');
+    expect(response.body.redirectTo).toBe('/laporan-saya');
     expect(response.body.user).not.toHaveProperty('passwordHash');
     expect(String(response.headers['set-cookie'])).toContain(
       'edutrax_session=',
@@ -243,14 +243,14 @@ describe('Auth (e2e)', () => {
         next: 'https://evil.example/phishing',
       })
       .expect(200);
-    expect(external.body.redirectTo).toBe('/akun');
+    expect(external.body.redirectTo).toBe('/laporan-saya');
 
     const doubleSlashAgent = request.agent(app.getHttpServer());
     const doubleSlash = await doubleSlashAgent
       .post('/auth/login')
       .send({ email, password, next: '//evil.example' })
       .expect(200);
-    expect(doubleSlash.body.redirectTo).toBe('/akun');
+    expect(doubleSlash.body.redirectTo).toBe('/laporan-saya');
   });
 
   it('mendaftarkan auditor pending, menyimpan kredensial privat, dan menolak area auditor', async () => {

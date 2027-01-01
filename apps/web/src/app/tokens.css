@@ -134,6 +134,11 @@
   background: var(--paint-base);
   color: var(--on-paint);
 }
+/* Header tetap di atas isi halaman saat digulir, dan panel menu akun boleh keluar darinya. */
+.paint-surface:has(.site-bar) {
+  z-index: 30;
+  overflow: visible;
+}
 .paint-surface :focus-visible {
   outline-color: var(--score);
 }

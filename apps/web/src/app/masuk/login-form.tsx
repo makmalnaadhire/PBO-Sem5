@@ -52,7 +52,7 @@ export function LoginForm() {
           next: next ?? undefined,
         },
       });
-      const destination = sanitizeNextPath(result.redirectTo) ?? "/akun";
+      const destination = sanitizeNextPath(result.redirectTo) ?? "/laporan-saya";
       window.location.assign(destination);
     } catch (error: unknown) {
       if (error instanceof ApiError) {

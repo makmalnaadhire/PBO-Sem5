@@ -8,18 +8,41 @@ import { StatusBadge } from "@/components/status-badge";
 import { ApiError } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { fetchUserReports } from "@/lib/reports";
-import type { UserReportListItem } from "@/lib/types";
+import { REPORT_STATUS_MEANING } from "@/lib/report-status";
+import type { ReportStatus, UserReportListItem } from "@/lib/types";
+
+const FINISHED_STATUSES: ReportStatus[] = ["published", "rejected", "archived"];
+
+function summarizeReports(reports: UserReportListItem[]): string {
+  const count = (status: ReportStatus) =>
+    reports.filter((report) => report.status === status).length;
+  const inProgress = reports.filter(
+    (report) => !FINISHED_STATUSES.includes(report.status),
+  ).length;
+  const parts = [
+    [inProgress, "sedang diproses"],
+    [count("published"), "sudah terbit"],
+    [count("rejected"), "ditolak"],
+    [count("archived"), "diarsipkan"],
+  ] as const;
+  const detail = parts
+    .filter(([total]) => total > 0)
+    .map(([total, label]) => `${total} ${label}`)
+    .join(", ");
+  return `${reports.length} laporan: ${detail}.`;
+}
 
 export function ReportListView() {
   return (
     <SessionGate allow="user">
-      {(session) => (
+      {() => (
         <UserLayout
-          active="laporan"
-          kicker="Pantau status laporan"
           title="Laporan saya"
-          description="Daftar laporan kendala yang Anda kirim ke institusi di Kota Balikpapan, lengkap dengan status terkini dan tanggal pembaruan. Urutan mengikuti laporan yang paling baru diperbarui."
-          email={session.user.email}
+          action={
+            <Link href="/lapor" className="btn-primary">
+              Lapor kendala
+            </Link>
+          }
         >
           <ReportListContent />
         </UserLayout>
@@ -104,9 +127,7 @@ function ReportListContent() {
 
       {loadState === "ready" && reports && reports.length > 0 && (
         <div>
-          <p className="text-sm text-muted">
-            Menampilkan {reports.length} laporan.
-          </p>
+          <p className="text-muted">{summarizeReports(reports)}</p>
           <ol
             aria-label="Daftar laporan yang Anda kirim"
             className="mt-4 divide-y divide-line border-y border-line"
@@ -116,7 +137,7 @@ function ReportListContent() {
               return (
                 <li
                   key={report.id}
-                  className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-4"
+                  className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-4 py-5 md:grid-cols-[auto_minmax(0,1fr)_17rem] md:gap-x-4 lg:grid-cols-[auto_minmax(0,1fr)_20rem]"
                 >
                   <span
                     aria-hidden="true"
@@ -124,16 +145,8 @@ function ReportListContent() {
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <StatusBadge status={report.status} />
-                      {updatedLabel && (
-                        <span className="text-sm text-muted">
-                          Diperbarui {updatedLabel} WITA
-                        </span>
-                      )}
-                    </div>
-                    <h2 className="mt-2 font-serif text-xl break-words">
+                  <div className="min-w-0 md:pr-6">
+                    <h2 className="font-serif text-xl leading-tight break-words">
                       {report.institution.name}
                     </h2>
                     <p className="mt-2 max-w-prose whitespace-pre-line leading-7">
@@ -142,18 +155,23 @@ function ReportListContent() {
                     <p className="mt-1 max-w-prose whitespace-pre-line text-sm leading-6 text-muted">
                       {report.locationDetail}
                     </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span className="text-sm text-muted">
-                        {report.upvoteCount} dukungan
-                      </span>
-                      <Link
-                        href={`/laporan-saya/${report.id}`}
-                        className="btn-secondary btn-small"
-                        aria-label={`Lihat detail laporan ${report.institution.name}`}
-                      >
-                        Lihat detail
-                      </Link>
-                    </div>
+                  </div>
+                  <div className="col-start-2 min-w-0 md:col-start-3 md:border-l md:border-line md:pl-5">
+                    <StatusBadge status={report.status} />
+                    <p className="mt-2 text-sm leading-6">
+                      {REPORT_STATUS_MEANING[report.status]}
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-muted">
+                      {updatedLabel && <>Diperbarui {updatedLabel} WITA. </>}
+                      {report.upvoteCount} dukungan.
+                    </p>
+                    <Link
+                      href={`/laporan-saya/${report.id}`}
+                      className="btn-secondary btn-small mt-3"
+                      aria-label={`Lihat detail laporan ${report.institution.name}`}
+                    >
+                      Lihat detail
+                    </Link>
                   </div>
                 </li>
               );

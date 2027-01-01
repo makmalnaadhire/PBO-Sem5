@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReportFormView } from "@/app/lapor/report-form-view";
 import { ReportDetailView } from "@/app/laporan-saya/[id]/report-detail-view";
@@ -96,43 +96,23 @@ function mockFetch() {
   );
 }
 
-function expectUserNavigation(activeLabel: string) {
-  return screen
-    .findByRole(
-      "navigation",
-      { name: "Navigasi pengguna" },
-      { timeout: 5000 },
-    )
-    .then((nav) => {
-      const links = [
-        ["Ringkasan", "/akun"],
-        ["Lapor kendala", "/lapor"],
-        ["Laporan saya", "/laporan-saya"],
-        ["Bookmark", "/bookmark"],
-      ] as const;
-      for (const [label, href] of links) {
-        const link = within(nav).getByRole("link", { name: label });
-        expect(link.getAttribute("href")).toBe(href);
-      }
-      const active = within(nav).getByRole("link", { name: activeLabel });
-      expect(active.getAttribute("aria-current")).toBe("page");
-    });
-}
-
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Menu pengguna pada halaman laporan", () => {
-  it("menampilkan Ringkasan, Lapor kendala, Laporan saya, dan Bookmark di /lapor", async () => {
+describe("Halaman laporan pengguna", () => {
+  it("menampilkan formulir di /lapor", async () => {
     mockFetch();
     render(<ReportFormView initialInstitutionId="" />);
-    await expectUserNavigation("Lapor kendala");
+    await screen.findByRole("heading", { level: 1, name: "Laporkan kendala" });
   });
 
-  it("menampilkan Ringkasan, Lapor kendala, Laporan saya, dan Bookmark di /laporan-saya/[id]", async () => {
+  it("menyediakan jalan kembali dari /laporan-saya/[id]", async () => {
     mockFetch();
     render(<ReportDetailView reportId="report-1" />);
-    await expectUserNavigation("Laporan saya");
+    const back = await screen.findByRole("link", {
+      name: "Kembali ke Laporan saya",
+    });
+    expect(back.getAttribute("href")).toBe("/laporan-saya");
   });
 });

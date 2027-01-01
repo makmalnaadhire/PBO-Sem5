@@ -184,13 +184,10 @@ export function ReportFormView({
 }) {
   return (
     <SessionGate allow="user">
-      {(session) => (
+      {() => (
         <UserLayout
-          active="lapor"
-          kicker="Lapor kendala aksesibilitas"
           title="Laporkan kendala"
           description="Pilih institusi aktif di Kota Balikpapan, jelaskan kendala aksesibilitas yang Anda temui, dan unggah foto bukti. Laporan baru tercatat dengan status Terkirim."
-          email={session.user.email}
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-14">
             <div className="min-w-0">

@@ -3,7 +3,7 @@ import { AppShell } from "@/components/app-shell";
 import { AccountView } from "./account-view";
 
 export const metadata: Metadata = {
-  title: "Akun",
+  title: "Profil",
 };
 
 export default function AkunPage() {
