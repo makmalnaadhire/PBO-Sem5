@@ -12,6 +12,19 @@ export const REPORT_STATUS_LABEL: Record<ReportStatus, string> = {
   archived: "Arsip",
 };
 
+/** Arti status untuk pelapor, tanpa istilah internal alur audit. */
+export const REPORT_STATUS_MEANING: Record<ReportStatus, string> = {
+  submitted: "Menunggu admin menunjuk auditor.",
+  assigned: "Auditor sudah ditunjuk dan akan meninjau bukti Anda.",
+  in_review: "Auditor sedang meninjau bukti Anda.",
+  in_audit: "Auditor sedang menilai lokasi ini.",
+  pending_monitor: "Penilaian selesai dan sedang diperiksa pengawas.",
+  revision_required: "Auditor sedang memperbaiki hasil penilaian.",
+  published: "Hasil penilaian sudah terbit.",
+  rejected: "Laporan tidak dilanjutkan. Alasannya ada di detail laporan.",
+  archived: "Laporan sudah diarsipkan.",
+};
+
 export const REPORT_STATUS_ORDER: ReportStatus[] = [
   "submitted",
   "assigned",

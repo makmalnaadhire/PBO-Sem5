@@ -13,7 +13,7 @@ interface UserLayoutProps {
   kicker: string;
   title: string;
   description: string;
-  email: string;
+  email?: string;
   children: ReactNode;
 }
 
@@ -69,9 +69,11 @@ export function UserLayout({
             </Link>
           );
         })}
-        <span className="ml-auto min-w-0 break-all px-2 text-sm text-muted">
-          {email}
-        </span>
+        {email && (
+          <span className="ml-auto min-w-0 break-all px-2 text-sm text-muted">
+            {email}
+          </span>
+        )}
       </nav>
 
       <p className="mt-5 max-w-prose text-muted">{description}</p>
