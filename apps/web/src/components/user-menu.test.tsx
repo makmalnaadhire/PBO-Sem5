@@ -52,4 +52,26 @@ describe("Menu akun pengguna", () => {
     fireEvent.pointerDown(document.body);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
+
+  it("tetap terbuka saat dialog konfirmasi keluar mengambil fokus", () => {
+    render(
+      <>
+        <UserMenu user={USER} links={[]} beforeLogout={() => false} />
+        <div role="dialog" aria-modal="true">
+          <button type="button">Tetap di sini</button>
+        </div>
+      </>,
+    );
+    expect(
+      screen.queryByRole("navigation", { name: "Navigasi pengguna" }),
+    ).toBeNull();
+    const trigger = screen.getByRole("button", { name: /Pengguna Uji/ });
+    fireEvent.click(trigger);
+    const inDialog = screen.getByRole("button", { name: "Tetap di sini" });
+    fireEvent.blur(screen.getByRole("button", { name: "Keluar" }), {
+      relatedTarget: inDialog,
+    });
+    fireEvent.pointerDown(inDialog);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  });
 });

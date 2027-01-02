@@ -25,7 +25,7 @@ export function InfoPage({
         {scene && <HeroScene />}
         <SiteHeader embedded />
         <div
-          className={`enter-stagger mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 ${
+          className={`enter-stagger page-container pt-8 pb-12 sm:pt-10 ${
             scene ? "lg:min-h-[21rem] lg:pr-[384px] lg:pb-[4.5rem]" : ""
           }`}
         >
@@ -39,7 +39,7 @@ export function InfoPage({
         </div>
       </div>
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] space-y-14 px-5 py-10 sm:px-6 sm:py-14">
+        <div className="page-container space-y-14 py-10 sm:py-14">
           {children}
         </div>
       </main>

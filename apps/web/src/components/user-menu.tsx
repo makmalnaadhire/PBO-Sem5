@@ -7,7 +7,12 @@ import { isAreaPathForUser } from "@/lib/session";
 import type { AuthUser } from "@/lib/types";
 import { LogoutButton } from "./logout-button";
 
-const USER_LINKS = [
+export interface UserMenuLink {
+  href: string;
+  label: string;
+}
+
+const USER_LINKS: UserMenuLink[] = [
   { href: "/lapor", label: "Lapor kendala" },
   { href: "/laporan-saya", label: "Laporan saya" },
   { href: "/bookmark", label: "Bookmark" },
@@ -21,24 +26,43 @@ function initialsOf(fullName: string): string {
   return `${first}${last}`.toUpperCase();
 }
 
+/** Dialog konfirmasi keluar mengembalikan fokus ke menu, jadi menu tetap terbuka. */
+function isInDialog(element: Element): boolean {
+  return element.closest('[aria-modal="true"], .modal-overlay') !== null;
+}
+
 /**
- * Menu akun pengguna di header. Mulai 768px berupa tombol nama yang membuka
+ * Menu akun di header publik dan auditor. Mulai 768px berupa tombol nama yang membuka
  * panel; di layar lebih kecil isinya langsung tampil di dalam menu utama.
  */
-export function UserMenu({ user }: { user: AuthUser }) {
+export function UserMenu({
+  user,
+  links = USER_LINKS,
+  markArea = true,
+  beforeLogout,
+  onLogoutError,
+}: {
+  user: AuthUser;
+  links?: UserMenuLink[];
+  /** Tandai tombol nama saat berada di area akun. */
+  markArea?: boolean;
+  beforeLogout?: () => boolean | Promise<boolean>;
+  onLogoutError?: () => void;
+}) {
   const pathname = usePathname() ?? "/";
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const areaActive = isAreaPathForUser(user, pathname);
+  const areaActive = markArea && isAreaPathForUser(user, pathname);
 
   useEffect(() => {
     if (!open) {
       return;
     }
     function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      const target = event.target as Element;
+      if (!rootRef.current?.contains(target) && !isInDialog(target)) {
         setOpen(false);
       }
     }
@@ -59,7 +83,11 @@ export function UserMenu({ user }: { user: AuthUser }) {
       }}
       onBlur={(event) => {
         const next = event.relatedTarget;
-        if (next && !event.currentTarget.contains(next)) {
+        if (
+          next &&
+          !event.currentTarget.contains(next) &&
+          !isInDialog(next)
+        ) {
           setOpen(false);
         }
       }}
@@ -102,25 +130,32 @@ export function UserMenu({ user }: { user: AuthUser }) {
             {user.email}
           </p>
         </div>
-        <nav aria-label="Navigasi pengguna" className="user-menu-links">
-          {USER_LINKS.map((link) => {
-            const active =
-              pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className="on-paint-link"
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        {links.length > 0 && (
+          <nav aria-label="Navigasi pengguna" className="user-menu-links">
+            {links.map((link) => {
+              const active =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className="on-paint-link"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
         <div className="user-menu-logout">
-          <LogoutButton onPaint fullWidth />
+          <LogoutButton
+            onPaint
+            fullWidth
+            beforeLogout={beforeLogout}
+            onLogoutError={onLogoutError}
+          />
         </div>
       </div>
     </div>

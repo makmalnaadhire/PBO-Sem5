@@ -455,7 +455,7 @@ export function AuditLogView({ scope }: AuditLogViewProps) {
             kicker="Jejak aktivitas auditor"
             title="Aktivitas saya"
             description="Catatan audit yang dibuat oleh akun auditor Anda sendiri. Aktivitas pengguna lain tidak ditampilkan, dan data internal pelapor tidak disertakan."
-            email={session.user.email}
+            user={session.user}
           >
             <AuditLogContent />
           </AuditorLayout>

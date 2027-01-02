@@ -2,7 +2,8 @@
  * Ilustrasi hero direktori: gedung dengan ramp dan pintu lebar.
  * Skala 0,7px per cm, sehingga ramp (252 x 21) benar-benar 1:12 dan
  * pintu (63) setara 90 cm, sesuai indikator audit EduTrax.
- * Kedua sisi menempel pada tepi kolom isi lalu melebar ke tepi layar.
+ * Sisi kiri menempel pada tepi kolom isi; gedung di kanan dijaga tetap utuh,
+ * jadi tidak ikut bergeser ke tepi kolom.
  */
 
 const GROUND = 300;

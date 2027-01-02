@@ -8,19 +8,19 @@ import { ApiError } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { fetchAuditorMasterAudit } from "@/lib/master-audit";
 import { formatWeight } from "@/lib/master-audit-format";
-import type { TemplateVersionDetail } from "@/lib/types";
+import type { AuthUser, TemplateVersionDetail } from "@/lib/types";
 
 export function AuditorMasterAuditView() {
   return (
     <SessionGate allow="auditor-active">
       {(session) => (
-        <AuditorMasterAuditContent email={session.user.email} />
+        <AuditorMasterAuditContent user={session.user} />
       )}
     </SessionGate>
   );
 }
 
-function AuditorMasterAuditContent({ email }: { email: string }) {
+function AuditorMasterAuditContent({ user }: { user: AuthUser }) {
   const [template, setTemplate] = useState<TemplateVersionDetail | null>(null);
   const [loadState, setLoadState] = useState<"loading" | "error" | "ready">(
     "loading",
@@ -62,7 +62,7 @@ function AuditorMasterAuditContent({ email }: { email: string }) {
       kicker="Area auditor"
       title="Master audit aktif"
       description="Master zona, indikator, dan bobot yang berlaku untuk audit. Halaman ini hanya dapat dibaca di area auditor; perubahan dilakukan admin melalui versi template baru."
-      email={email}
+      user={user}
     >
       {loadState === "loading" && (
         <p role="status" className="text-muted">

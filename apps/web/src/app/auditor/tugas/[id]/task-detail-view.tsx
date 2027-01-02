@@ -40,6 +40,7 @@ import type {
   AuditorTaskScoreItem,
   AuditorTaskStage,
   AuditorTaskTemplateItem,
+  AuthUser,
   ReportStatus,
 } from "@/lib/types";
 
@@ -749,7 +750,7 @@ export function AuditorTaskDetailView({ taskId }: { taskId: string }) {
       {(session) => (
         <AuditorTaskDetailContent
           taskId={taskId}
-          email={session.user.email}
+          user={session.user}
         />
       )}
     </SessionGate>
@@ -758,10 +759,10 @@ export function AuditorTaskDetailView({ taskId }: { taskId: string }) {
 
 function AuditorTaskDetailContent({
   taskId,
-  email,
+  user,
 }: {
   taskId: string;
-  email: string;
+  user: AuthUser;
 }) {
   const router = useRouter();
   const [task, setTask] = useState<AuditorTaskDetail | null>(null);
@@ -1531,7 +1532,7 @@ function AuditorTaskDetailContent({
           ? `${task.institution.address}, ${task.institution.city} · Versi template ${task.template.versionNumber}`
           : "Tinjau bukti laporan, jalankan seluruh tahap audit, dan ikuti keputusan monitor."
       }
-      email={email}
+      user={user}
     >
       <div className="space-y-6">
         {leaveConfirm && (

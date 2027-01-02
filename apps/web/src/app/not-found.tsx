@@ -15,7 +15,7 @@ export default function NotFound() {
         <HeroScene />
         <SiteHeader embedded />
         <main id="konten" className="flex-1">
-          <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 lg:pr-[384px] lg:pb-[4.5rem]">
+          <div className="page-container pt-8 pb-12 sm:pt-10 lg:pr-[clamp(384px,calc(50%-176px),500px)] lg:pb-[4.5rem]">
             <p className="kicker">404 · Halaman tidak ditemukan</p>
             <h1 className="mt-3 max-w-3xl text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-on-paint">
               Halaman yang Anda cari tidak tersedia

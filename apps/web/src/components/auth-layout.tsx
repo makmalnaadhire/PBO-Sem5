@@ -21,7 +21,7 @@ export function AuthLayout({
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] px-5 py-8 sm:px-6 sm:py-12">
+        <div className="page-container py-8 sm:py-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
             <section
               aria-labelledby="auth-title"

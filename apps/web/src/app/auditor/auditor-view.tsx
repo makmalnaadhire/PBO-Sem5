@@ -37,7 +37,7 @@ export function AuditorView() {
             kicker="Area auditor"
             title={`Halo, ${session.user.fullName}`}
             description="Ringkasan akun auditor aktif. Buka daftar tugas untuk menjalankan penugasan atau baca master audit aktif untuk melihat zona, indikator, dan bobot yang berlaku."
-            email={session.user.email}
+            user={session.user}
           >
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
               <div className="min-w-0">

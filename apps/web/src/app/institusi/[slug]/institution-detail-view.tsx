@@ -30,7 +30,7 @@ function StatePage({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] px-5 py-10 sm:px-6 sm:py-12">
+        <div className="page-container py-10 sm:py-12">
           {children}
         </div>
       </main>
@@ -257,7 +257,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
       <div className="paint-surface">
         <SiteHeader embedded />
 
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6">
+        <div className="page-container pt-8 pb-12">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
             <div className="enter-stagger min-w-0 flex-[1_1_480px]">
               <h1 className="max-w-[24ch] text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] break-words text-balance text-on-paint">
@@ -387,7 +387,7 @@ export function InstitutionDetailView({ slug }: { slug: string }) {
       </div>
 
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] px-5 py-10 sm:px-6 sm:py-12">
+        <div className="page-container py-10 sm:py-12">
           <Link href="/" className="link-inline">
             Kembali ke direktori
           </Link>

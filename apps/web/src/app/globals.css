@@ -124,6 +124,26 @@
 }
 
 @layer components {
+  /* Lebar isi halaman. Jarak tepinya sama dengan header (.site-bar-inner). */
+  .page-container {
+    width: 100%;
+    max-width: 1352px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-container {
+      padding-inline: 2rem;
+    }
+  }
+
   .hero-search-input {
     border: 0;
   }
@@ -132,7 +152,7 @@
     border: 1px solid var(--input-line);
   }
 
-  /* Ilustrasi hero direktori. Tampil mulai 1024px, sisi kiri mulai 1280px. */
+  /* Ilustrasi hero direktori. Tampil mulai 1024px, sisi kiri mulai 1536px. */
   .hero-scene {
     --hero-content-edge: min(50% + 536px, 100% - 24px);
     display: none;
@@ -162,7 +182,7 @@
 
   .hero-scene-left {
     display: none;
-    right: calc(50% + 536px);
+    right: calc(50% + 644px);
   }
 
   .hero-scene-right {
@@ -187,7 +207,7 @@
     }
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 1536px) {
     .hero-scene-left {
       display: block;
     }
@@ -598,6 +618,89 @@
       /* Tautan Tentang tetap ada di kaki halaman. */
       html[data-text-spacing="loose"] .site-bar[data-guest] .site-nav > :last-child {
         display: none;
+      }
+    }
+
+    /* Menu auditor lebih panjang, jadi diringkas lebih awal. */
+    @container site-bar (max-width: 76rem) {
+      .site-bar[data-area="auditor"] .site-nav-icon {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 68rem) {
+      .site-bar[data-area="auditor"] .accessibility-trigger-label {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 57rem) {
+      .site-bar[data-area="auditor"] .user-menu-name,
+      .site-bar[data-area="auditor"] .site-wordmark {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .site-bar[data-area="auditor"] .site-nav {
+        gap: 0;
+      }
+
+      .site-bar[data-area="auditor"] .site-nav .on-paint-link {
+        padding-inline: 0.5rem;
+      }
+    }
+
+    @container site-bar (max-width: 92rem) {
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .site-nav-icon {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 82rem) {
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .accessibility-trigger-label {
+        display: none;
+      }
+    }
+
+    @container site-bar (max-width: 70rem) {
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .user-menu-name,
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .site-wordmark {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .site-nav {
+        gap: 0;
+      }
+
+      html[data-text-spacing="loose"] .site-bar[data-area="auditor"] .site-nav .on-paint-link {
+        padding-inline: 0.5rem;
+      }
+    }
+
+    @container site-bar (max-width: 42rem) {
+      .site-nav-extra {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container site-bar (max-width: 47rem) {
+      html[data-text-spacing="loose"] .site-nav-extra {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
       }
     }
   }

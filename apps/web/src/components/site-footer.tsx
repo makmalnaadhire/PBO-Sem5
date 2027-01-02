@@ -10,7 +10,7 @@ const FOOTER_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-5 text-sm text-muted sm:px-6">
+      <div className="page-container flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5 text-sm text-muted">
         <p>
           EduTrax, catatan aksesibilitas institusi dan fasilitas publik Kota
           Balikpapan.

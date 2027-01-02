@@ -22,7 +22,7 @@ export function AuditorTaskListView() {
           kicker="Area auditor"
           title="Tugas audit"
           description="Daftar penugasan audit dari admin untuk laporan masyarakat Kota Balikpapan. Hanya tugas yang ditugaskan kepada akun Anda yang tampil di halaman ini."
-          email={session.user.email}
+          user={session.user}
         >
           <AuditorTaskListContent />
         </AuditorLayout>

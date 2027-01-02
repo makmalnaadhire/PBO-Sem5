@@ -124,7 +124,7 @@ export default function Home() {
       <div className="paint-surface">
         <HeroScene />
         <SiteHeader embedded />
-        <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-12 sm:px-6 sm:pt-10 lg:pr-[384px] lg:pb-[4.5rem] enter-stagger">
+        <div className="page-container pt-8 pb-12 sm:pt-10 lg:pr-[clamp(384px,calc(50%-176px),500px)] lg:pb-[4.5rem] enter-stagger">
           <h1
             id="home-title"
             className="max-w-[17ch] text-[clamp(2.125rem,5vw,3.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-on-paint"
@@ -196,7 +196,7 @@ export default function Home() {
       </div>
 
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] px-5 py-10 sm:px-6 sm:py-12">
+        <div className="page-container py-10 sm:py-12">
           <section aria-labelledby="direktori-title">
             <h2 id="direktori-title" className="sr-only">
               Direktori institusi

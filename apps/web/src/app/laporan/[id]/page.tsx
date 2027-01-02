@@ -17,7 +17,7 @@ export default async function LaporanResmiPage({
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main id="konten" className="flex-1">
-        <div className="mx-auto w-full max-w-[1120px] px-5 py-10 sm:px-6 sm:py-12">
+        <div className="page-container py-10 sm:py-12">
           <OfficialReportView key={id} reportId={id} />
         </div>
       </main>
