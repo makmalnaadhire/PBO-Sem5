@@ -31,7 +31,7 @@ export default function DaftarAuditorPage() {
               {
                 title: "Dokumen kredensial",
                 description:
-                  "PDF, JPEG, PNG, atau WebP, maksimal 5 MB. Disimpan privat untuk verifikasi admin.",
+                  "Sampai 3 berkas PDF, JPEG, PNG, atau WebP, masing-masing maksimal 5 MB. Disimpan privat untuk verifikasi admin.",
               },
               {
                 title: "Status awal",

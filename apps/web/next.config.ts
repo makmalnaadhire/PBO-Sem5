@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
+  experimental: {
+    // Form lapor boleh mengirim 5 foto x 5 MB; bawaan Next.js hanya 10 MB.
+    proxyClientMaxBodySize: "30mb",
+  },
   turbopack: {
     rules: {
       "*.css": {

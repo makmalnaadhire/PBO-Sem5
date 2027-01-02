@@ -107,7 +107,7 @@ export class AuthService {
 
   async registerAuditor(
     input: RegisterAuditorInput,
-    file?: Express.Multer.File,
+    files?: Express.Multer.File[],
   ): Promise<AuthResult> {
     await this.ensureEmailAvailable(input.email);
     const homeInstitutionId = input.homeInstitutionId?.trim() || null;
@@ -130,11 +130,15 @@ export class AuthService {
       }
     }
 
-    const credential = this.credentials.validate(file);
+    const credentials = this.credentials.validateAll(files);
     const passwordHash = await hashPassword(input.password);
-    const saved = await this.credentials.save(credential);
+    const storageKeys: string[] = [];
 
     try {
+      for (const credential of credentials) {
+        const saved = await this.credentials.save(credential);
+        storageKeys.push(saved.storageKey);
+      }
       const created = await this.prisma.$transaction(async (tx) => {
         const user = await tx.user.create({
           data: {
@@ -151,15 +155,19 @@ export class AuthService {
             homeInstitutionId,
           },
         });
-        const storedCredential = await tx.auditorCredential.create({
-          data: {
-            auditorUserId: user.id,
-            storageKey: saved.storageKey,
-            originalName: credential.originalName,
-            mimeType: credential.mimeType,
-            sizeBytes: credential.sizeBytes,
-          },
-        });
+        const credentialIds: string[] = [];
+        for (const [index, credential] of credentials.entries()) {
+          const stored = await tx.auditorCredential.create({
+            data: {
+              auditorUserId: user.id,
+              storageKey: storageKeys[index],
+              originalName: credential.originalName,
+              mimeType: credential.mimeType,
+              sizeBytes: credential.sizeBytes,
+            },
+          });
+          credentialIds.push(stored.id);
+        }
         await tx.auditLog.create({
           data: {
             actorId: user.id,
@@ -169,7 +177,7 @@ export class AuthService {
             metadata: {
               role: 'auditor',
               homeInstitutionId,
-              credentialId: storedCredential.id,
+              credentialIds,
             },
           },
         });
@@ -188,9 +196,9 @@ export class AuthService {
         sessionToken,
       };
     } catch (error) {
-      await this.credentials
-        .remove(saved.storageKey)
-        .catch(() => undefined);
+      for (const storageKey of storageKeys) {
+        await this.credentials.remove(storageKey).catch(() => undefined);
+      }
       if (this.isUniqueConstraintError(error)) {
         throw this.emailTaken();
       }

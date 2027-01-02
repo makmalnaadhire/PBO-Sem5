@@ -1070,9 +1070,44 @@
     color: var(--text);
   }
 
-  .input-file {
-    padding: 0.5rem;
+  .upload-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border: 2px dashed var(--input-line);
+    border-radius: 8px;
+    color: var(--primary);
     font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .upload-box:hover {
+    border-color: var(--primary);
+    background: var(--track);
+  }
+
+  .peer:focus-visible ~ .upload-box {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .peer[aria-invalid="true"] ~ .upload-box {
+    border-color: var(--status-rejected-fg);
+  }
+
+  .peer:disabled ~ .upload-box {
+    border-color: var(--input-line);
+    background: var(--track);
+    color: var(--text-muted);
+    cursor: not-allowed;
   }
 
   .input-with-action {

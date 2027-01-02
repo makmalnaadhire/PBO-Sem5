@@ -7,11 +7,11 @@ import {
   Post,
   Req,
   Res,
-  UploadedFile,
+  UploadedFiles,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FilesInterceptor } from '@nestjs/platform-express';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { memoryStorage } from 'multer';
@@ -24,6 +24,10 @@ import {
   type RegisterUserInput,
 } from './auth.schemas.js';
 import { AuthService } from './auth.service.js';
+import {
+  MAX_CREDENTIAL_BYTES,
+  MAX_CREDENTIAL_FILES,
+} from './credential-storage.service.js';
 import type { AuthContext, AuthUser } from './auth.types.js';
 import { CurrentAuth } from './decorators/current-auth.decorator.js';
 import { AuthGuard } from './guards/auth.guard.js';
@@ -57,18 +61,21 @@ export class AuthController {
   @Post('register/auditor')
   @UseGuards(ThrottlerGuard)
   @UseInterceptors(
-    FileInterceptor('credential', {
+    FilesInterceptor('credential', MAX_CREDENTIAL_FILES + 1, {
       storage: memoryStorage(),
-      limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+      limits: {
+        fileSize: MAX_CREDENTIAL_BYTES,
+        files: MAX_CREDENTIAL_FILES + 1,
+      },
     }),
   )
   async registerAuditor(
     @Body(new ZodValidationPipe(registerAuditorSchema))
     body: RegisterAuditorInput,
-    @UploadedFile() file: Express.Multer.File | undefined,
+    @UploadedFiles() files: Express.Multer.File[] | undefined,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const result = await this.authService.registerAuditor(body, file);
+    const result = await this.authService.registerAuditor(body, files);
     setSessionCookie(response, result.sessionToken);
     return {
       user: result.user,

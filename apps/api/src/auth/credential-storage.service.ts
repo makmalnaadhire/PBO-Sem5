@@ -8,6 +8,7 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export const MAX_CREDENTIAL_BYTES = 5 * 1024 * 1024;
+export const MAX_CREDENTIAL_FILES = 3;
 
 interface CredentialType {
   mimeType: string;
@@ -27,6 +28,20 @@ export class CredentialStorageService {
   private readonly baseDir = path.resolve(
     process.env.STORAGE_DIR ?? 'storage',
   );
+
+  validateAll(files: Express.Multer.File[] = []): ValidatedCredential[] {
+    if (files.length > MAX_CREDENTIAL_FILES) {
+      throw this.invalidCredential(
+        `Maksimal ${MAX_CREDENTIAL_FILES} dokumen kredensial.`,
+        'CREDENTIAL_TOO_MANY',
+        'credential',
+      );
+    }
+    if (files.length === 0) {
+      return [this.validate()];
+    }
+    return files.map((file) => this.validate(file));
+  }
 
   validate(file?: Express.Multer.File): ValidatedCredential {
     if (!file || !file.buffer || file.buffer.length === 0) {

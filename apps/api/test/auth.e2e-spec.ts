@@ -321,6 +321,42 @@ describe('Auth (e2e)', () => {
     expect(login.body.redirectTo).toBe('/auditor/status');
   });
 
+  it('menyimpan sampai tiga dokumen kredensial dan menolak yang keempat', async () => {
+    const register = (email: string, total: number) => {
+      const pending = request(app.getHttpServer())
+        .post('/auth/register/auditor')
+        .field('fullName', 'Auditor Banyak Dokumen')
+        .field('email', email)
+        .field('password', 'Rahasia123!');
+      for (let index = 1; index <= total; index += 1) {
+        pending.attach('credential', pdfBuffer, {
+          filename: `dokumen-${index}.pdf`,
+          contentType: 'application/pdf',
+        });
+      }
+      return pending;
+    };
+
+    const accepted = await register(uniqueEmail('tiga'), 3).expect(201);
+    trackCreated(accepted.body);
+    const stored = await prisma.auditorCredential.findMany({
+      where: { auditorUserId: accepted.body.user.id },
+      orderBy: { originalName: 'asc' },
+    });
+    expect(stored.map((item) => item.originalName)).toEqual([
+      'dokumen-1.pdf',
+      'dokumen-2.pdf',
+      'dokumen-3.pdf',
+    ]);
+
+    const rejectedEmail = uniqueEmail('empat');
+    const rejected = await register(rejectedEmail, 4).expect(400);
+    expect(rejected.body.fieldErrors.credential).toBeDefined();
+    expect(
+      await prisma.user.findUnique({ where: { email: rejectedEmail } }),
+    ).toBeNull();
+  });
+
   it('menolak auditor rejected dari area auditor dan menampilkan alasannya', async () => {
     const email = uniqueEmail('rejected');
     const password = 'Rahasia123!';
