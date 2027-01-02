@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { AccessibilityMenu } from "./accessibility-menu";
 import { BrandMark } from "./brand-mark";
 import { LogoutButton } from "./logout-button";
@@ -52,9 +54,19 @@ export function AdminLayout({
   email,
   children,
 }: AdminLayoutProps) {
+  const menuId = useId();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto">
+      <aside
+        className="paint-surface paint-surface--sidebar flex flex-col p-5 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menuOpen) {
+            setMenuOpen(false);
+          }
+        }}
+      >
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-3.5">
           <Link
             href="/"
@@ -63,33 +75,49 @@ export function AdminLayout({
             <BrandMark />
             <span>EduTrax</span>
           </Link>
-          <AccessibilityMenu className="ml-auto" />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              className="on-paint-control w-auto! md:hidden"
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              onClick={() => setMenuOpen((current) => !current)}
+            >
+              {menuOpen ? "Tutup menu" : "Menu"}
+            </button>
+            <AccessibilityMenu />
+          </div>
         </div>
-        <nav
-          aria-label="Menu admin"
-          className="mt-5 grid grid-cols-2 gap-1 md:grid-cols-1"
+        <div
+          id={menuId}
+          className={`${menuOpen ? "block" : "hidden"} md:block`}
         >
-          {NAV_ITEMS.map((item) => {
-            const isActive = item.section === active;
-            return (
-              <Link
-                key={item.section}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`admin-nav-link${
-                  isActive ? " admin-nav-link--active" : ""
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="mt-6 space-y-3 px-3.5">
-          <LogoutButton onPaint fullWidth />
-          <p className="break-all text-xs leading-5 text-on-paint-muted">
-            {email}
-          </p>
+          <nav
+            aria-label="Menu admin"
+            className="mt-5 grid grid-cols-2 gap-1 md:grid-cols-1"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = item.section === active;
+              return (
+                <Link
+                  key={item.section}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`admin-nav-link${
+                    isActive ? " admin-nav-link--active" : ""
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="mt-6 space-y-3 px-3.5">
+            <LogoutButton onPaint fullWidth />
+            <p className="break-all text-xs leading-5 text-on-paint-muted">
+              {email}
+            </p>
+          </div>
         </div>
       </aside>
 
