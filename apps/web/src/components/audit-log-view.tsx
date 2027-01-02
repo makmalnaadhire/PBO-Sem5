@@ -12,9 +12,9 @@ import type { AuditLogItem, AuditLogListResponse, UserRole } from "@/lib/types";
 
 const PAGE_SIZE = 20;
 const DATE_FROM_HINT =
-  "Contoh: 2026-12-23 (tahun-bulan-hari). Mengikuti hari kalender WITA dan tidak boleh setelah tanggal akhir.";
+  "Mengikuti hari kalender WITA; tanggal awal tidak boleh setelah tanggal akhir.";
 const DATE_TO_HINT =
-  "Contoh: 2026-12-23 (tahun-bulan-hari). Mengikuti hari kalender WITA dan tidak boleh sebelum tanggal awal.";
+  "Mengikuti hari kalender WITA; tanggal akhir tidak boleh sebelum tanggal awal.";
 
 const ACTION_LABELS: Record<string, string> = {
   "user.registered": "Registrasi pengguna",
